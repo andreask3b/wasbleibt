@@ -160,7 +160,7 @@
             "minHousingCostPercent": 0.20
         },
         "lowerAustria": {
-            "_source": "https://www.noe.gv.at/noe/Wohnen/Wohnbeihilfe.html",
+            "_source": "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html",
             "_status": "2026 nicht verifiziert",
             "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Niederösterreich",
@@ -176,9 +176,9 @@
             "minHousingCostPercent": 0.25
         },
         "salzburg": {
-            "_source": "https://www.salzburg.gv.at/themen/bauen-wohnen/wohnen/wohnbeihilfe",
-            "_status": "2026 nicht verifiziert",
-            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. Richtwerte (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_source": "https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe",
+            "_status": "teilweise verifiziert 2026",
+            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. €/m²-Richtwerte 2026 verifiziert; Einkommensgrenzen/Deckel sind Richtwerte (Befund E, offen), unverändert aus Rechenstand 2025.",
             "name": "Salzburg",
             "incomeLimits": {
                 "1": 1400.00,
@@ -187,13 +187,14 @@
                 "4": 2700.00,
                 "5": 3000.00
             },
-            "maxRatePerSqm": 12.45,
-            "maxRatePerSqmRural": 11.06,
+            "maxRatePerSqm": 12.57,
+            "maxRatePerSqmRural": 11.17,
+            "_maxRatePerSqmNote": "Richtwerte inkl. Aufschlag per 1. April 2026 (Stadt Salzburg u. a. 12,57 €/m², sonstige Gemeinden 11,17 €/m²), verifiziert auf salzburg.gv.at. Übrige Werte nicht verifiziert.",
             "maxBenefit": 350,
             "minHousingCostPercent": 0.25
         },
         "tyrol": {
-            "_source": "https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/wohnbeihilfe/",
+            "_source": "https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/",
             "_status": "2026 nicht verifiziert",
             "_note": "Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Tirol",
@@ -256,9 +257,9 @@
             "noContributionBelow": 1000
         },
         "burgenland": {
-            "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe/",
-            "_status": "2026 nicht verifiziert",
-            "_note": "Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
+            "_status": "teilweise verifiziert 2026",
+            "_note": "maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E, offen). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).",
             "name": "Burgenland",
             "incomeLimits": {
                 "1": 1400.00,
@@ -285,7 +286,7 @@
             "_note": "Städtische Kindergärten beitragsfrei; Essen ab September 2026: 99,49 €/Monat (Befreiung über MA 11 möglich)."
         },
         "burgenland": {
-            "_source": "https://www.burgenland.at/themen/familie/kinderbetreuung/",
+            "_source": "https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/",
             "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 0,
@@ -303,7 +304,7 @@
             "_note": "Betreuung seit 2023 kostenfrei, nur Verpflegung + Material (Schätzwert)."
         },
         "steiermark": {
-            "_source": "https://www.graz.at/cms/beitrag/10034082/7757922/Eltern_und_Elternbeitraege.html",
+            "_source": "https://www.graz.at/cms/beitrag/10460440/9229453/Elternfoerderung_Kinderkrippen_Kindergaerten_Horte.html",
             "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 294,
@@ -313,6 +314,7 @@
         },
         "upperAustria": {
             "_source": "https://www.land-oberoesterreich.gv.at/kinderbetreuung.htm",
+            "_sourceStatus": "Quelle liefert HTTP 404 (Link-Check 2026-11-29); kein gleichwertiger offizieller Ersatz gefunden",
             "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 73,
@@ -330,7 +332,7 @@
             "_note": "Vormittag bis 13 Uhr gratis, Nachmittag ~217 €/Monat lt. AK."
         },
         "tyrol": {
-            "_source": "https://www.tirol.gv.at/gesellschaft-soziales/kinder-und-jugendhilfe/kinderbetreuung/",
+            "_source": "https://www.tirol.gv.at/bildung/elementarbildung/wissenswertes-fuer-eltern/",
             "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 53,
@@ -339,7 +341,7 @@
             "_note": "Innsbruck Ganztag 52,50–60 €/Monat, Essen 4,40 €/Tag."
         },
         "salzburg": {
-            "_source": "https://www.stadt-salzburg.at/kinderbetreuung/",
+            "_source": "https://www.stadt-salzburg.at/kinderbildungundkinderbetreuung",
             "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 113,
