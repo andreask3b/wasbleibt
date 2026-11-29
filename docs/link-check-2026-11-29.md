@@ -69,7 +69,8 @@ Erzeugt mit `node scripts/check-links.mjs --report <datei>` (GET, Redirects folg
   - 404 → neu: NÖ Wohnbeihilfe, Salzburg Wohnbeihilfe, Tirol Mietzins-/Annuitätenbeihilfe, Burgenland Wohnbeihilfe,
     Burgenland Gratiskindergarten, Graz Elternförderung 2026/27, Tirol Elementarbildung, Stadt Salzburg Kinderbetreuung.
   - `https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/…Seite.080714.html` und
-    `…/soziales/armut/2/Seite.1693914.html` (alte Quellen) → ersetzt durch BKA- bzw. RIS-Primärquellen.
+    `…/soziales/armut/2/Seite.1693914.html` (Sekundärquellen, Erreichbarkeit nicht geprüft) → durch BKA- bzw.
+    RIS-Primärquellen ersetzt.
 - **Nicht behebbar:** `https://www.land-oberoesterreich.gv.at/kinderbetreuung.htm` (404). Kein gleichwertiger
   offizieller Ersatz gefunden; nur in `benefits-data.json` als Quelle eines ohnehin „2026 nicht verifizierten“
   Schätzwerts verwendet und dort mit `_sourceStatus` gekennzeichnet. Nicht auf einer Seite verlinkt.
