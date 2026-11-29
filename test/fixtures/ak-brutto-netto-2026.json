@@ -1,0 +1,283 @@
+{
+ "_source": "https://bruttonetto.arbeiterkammer.at/",
+ "_retrieved": "2026-11-29",
+ "_stand": "Jänner 2026 (laut Fußzeile des AK-Rechners)",
+ "_inputs": "Arbeiter(in)/Angestellte(r), monatliches Brutto, 14 gleich hohe Bezüge, kein Sachbezug, kein Pendlerpauschale, kein Freibetrag",
+ "cases": [
+  {
+   "brutto": 1000,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 153.7,
+    "sz13": 141.2,
+    "sz14": 141.2,
+    "jahr": 2126.8
+   },
+   "lohnsteuer": {
+    "laufend": 0.0,
+    "sz13": 0.0,
+    "sz14": 0.0,
+    "jahr": 0.0
+   },
+   "netto": {
+    "laufend": 846.3,
+    "sz13": 858.8,
+    "sz14": 858.8,
+    "jahr": 11873.2
+   }
+  },
+  {
+   "brutto": 1500,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 230.55,
+    "sz13": 211.8,
+    "sz14": 211.8,
+    "jahr": 3190.2
+   },
+   "lohnsteuer": {
+    "laufend": 0.0,
+    "sz13": 40.09,
+    "sz14": 77.29,
+    "jahr": 117.38
+   },
+   "netto": {
+    "laufend": 1269.45,
+    "sz13": 1248.11,
+    "sz14": 1210.91,
+    "jahr": 17692.42
+   }
+  },
+  {
+   "brutto": 2000,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 307.4,
+    "sz13": 282.4,
+    "sz14": 282.4,
+    "jahr": 4253.6
+   },
+   "lohnsteuer": {
+    "laufend": 69.34,
+    "sz13": 65.86,
+    "sz14": 103.05,
+    "jahr": 1000.99
+   },
+   "netto": {
+    "laufend": 1623.26,
+    "sz13": 1651.74,
+    "sz14": 1614.55,
+    "jahr": 22745.41
+   }
+  },
+  {
+   "brutto": 2500,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 434.25,
+    "sz13": 403.0,
+    "sz14": 403.0,
+    "jahr": 6017.0
+   },
+   "lohnsteuer": {
+    "laufend": 166.18,
+    "sz13": 88.62,
+    "sz14": 125.82,
+    "jahr": 2208.6
+   },
+   "netto": {
+    "laufend": 1899.57,
+    "sz13": 2008.38,
+    "sz14": 1971.18,
+    "jahr": 26774.4
+   }
+  },
+  {
+   "brutto": 2700,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 494.64,
+    "sz13": 460.89,
+    "sz14": 460.89,
+    "jahr": 6857.46
+   },
+   "lohnsteuer": {
+    "laufend": 208.06,
+    "sz13": 97.15,
+    "sz14": 134.34,
+    "jahr": 2728.21
+   },
+   "netto": {
+    "laufend": 1997.3,
+    "sz13": 2141.96,
+    "sz14": 2104.77,
+    "jahr": 28214.33
+   }
+  },
+  {
+   "brutto": 3500,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 641.2,
+    "sz13": 597.45,
+    "sz14": 597.45,
+    "jahr": 8889.3
+   },
+   "lohnsteuer": {
+    "laufend": 404.09,
+    "sz13": 136.95,
+    "sz14": 174.16,
+    "jahr": 5160.19
+   },
+   "netto": {
+    "laufend": 2454.71,
+    "sz13": 2765.6,
+    "sz14": 2728.39,
+    "jahr": 34950.51
+   }
+  },
+  {
+   "brutto": 5000,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 916.0,
+    "sz13": 853.5,
+    "sz14": 853.5,
+    "jahr": 12699.0
+   },
+   "lohnsteuer": {
+    "laufend": 875.13,
+    "sz13": 211.59,
+    "sz14": 248.79,
+    "jahr": 10961.94
+   },
+   "netto": {
+    "laufend": 3208.87,
+    "sz13": 3934.91,
+    "sz14": 3897.71,
+    "jahr": 46339.06
+   }
+  },
+  {
+   "brutto": 7000,
+   "federalState": "vienna",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 1269.58,
+    "sz13": 1194.9,
+    "sz14": 1171.0,
+    "jahr": 17600.86
+   },
+   "lohnsteuer": {
+    "laufend": 1533.7,
+    "sz13": 311.11,
+    "sz14": 349.74,
+    "jahr": 19065.25
+   },
+   "netto": {
+    "laufend": 4196.72,
+    "sz13": 5493.99,
+    "sz14": 5479.26,
+    "jahr": 61333.89
+   }
+  },
+  {
+   "brutto": 2700,
+   "federalState": "lowerAustria",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 487.89,
+    "sz13": 460.89,
+    "sz14": 460.89,
+    "jahr": 6776.46
+   },
+   "lohnsteuer": {
+    "laufend": 210.08,
+    "sz13": 97.15,
+    "sz14": 134.34,
+    "jahr": 2752.45
+   },
+   "netto": {
+    "laufend": 2002.03,
+    "sz13": 2141.96,
+    "sz14": 2104.77,
+    "jahr": 28271.09
+   }
+  },
+  {
+   "brutto": 5000,
+   "federalState": "lowerAustria",
+   "alleinerzieher": false,
+   "familienbonusVoll": false,
+   "kinderUnter18": 0,
+   "sv": {
+    "laufend": 903.5,
+    "sz13": 853.5,
+    "sz14": 853.5,
+    "jahr": 12549.0
+   },
+   "lohnsteuer": {
+    "laufend": 880.13,
+    "sz13": 211.59,
+    "sz14": 248.79,
+    "jahr": 11021.94
+   },
+   "netto": {
+    "laufend": 3216.37,
+    "sz13": 3934.91,
+    "sz14": 3897.71,
+    "jahr": 46429.06
+   }
+  },
+  {
+   "brutto": 2000,
+   "federalState": "vienna",
+   "alleinerzieher": true,
+   "familienbonusVoll": true,
+   "kinderUnter18": 2,
+   "sv": {
+    "laufend": 307.4,
+    "sz13": 282.4,
+    "sz14": 282.4,
+    "jahr": 4253.6
+   },
+   "lohnsteuer": {
+    "laufend": 0.0,
+    "sz13": 65.86,
+    "sz14": 103.05,
+    "jahr": 168.91
+   },
+   "netto": {
+    "laufend": 1692.6,
+    "sz13": 1651.74,
+    "sz14": 1614.55,
+    "jahr": 23577.49
+   }
+  }
+ ]
+}
