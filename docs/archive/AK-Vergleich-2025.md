@@ -1,3 +1,9 @@
+> **Archiv (Stand 2026-06).** Historische Aufzeichnung, nicht mehr aktuell. Nachfolger:
+> [`docs/AK-Vergleich-2026.md`](../AK-Vergleich-2026.md).
+> Nachträglicher Befund vom 2026-11-29: Der hier verwendete AK-Rechner zeigte bereits den **Rechenstand
+> Jänner 2026** (gleiche Werte wie die AK-Abfrage vom 2026-11-29, z. B. 2.700 € → 1.997,30 € netto laufend).
+> Daher passten HBG 6.930 € und 18,32 % (Wien, WBF 0,75 % ab 2026), während der App-Tarif noch 2025 war.
+
 # Verifikation: was-bleibt.at Brutto-Netto vs. AK-Brutto-Netto-Rechner
 
 **Datum:** 2026-05-14 (Verifikation & SV-Fixes), 2026-05-15 (laufendes Netto app-weit)

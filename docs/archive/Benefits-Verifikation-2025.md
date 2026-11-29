@@ -1,3 +1,6 @@
+> **Archiv (Stand 2026-06).** Historische Aufzeichnung für den Rechenstand 2025. Nachfolger:
+> [`docs/Benefits-Verifikation-2026.md`](../Benefits-Verifikation-2026.md).
+
 # Verifikation: was-bleibt.at Sozialleistungen (`benefits.js`) — Stand 2025
 
 **Datum:** 2026-06-02
