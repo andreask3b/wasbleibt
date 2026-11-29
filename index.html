@@ -15,6 +15,10 @@
     <meta property="og:description"
         content="Berechnen Sie Ihr tatsächliches Haushaltseinkommen in Österreich inkl. aller Sozialleistungen.">
     <meta property="og:image" content="https://was-bleibt.at/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="was bleibt – Haushaltsrechner für Österreich">
+    <meta property="og:locale" content="de_AT">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -24,8 +28,11 @@
         content="Berechnen Sie Ihr tatsächliches Haushaltseinkommen in Österreich inkl. aller Sozialleistungen.">
     <meta name="twitter:image" content="https://was-bleibt.at/og-image.png">
 
-    <link rel="stylesheet" href="css/main.css?v=20260514-ui11">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="canonical" href="https://was-bleibt.at/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/main.css?v=20261129-launch">
+    <!-- Chart.js 4.6.2 (MIT), lokal ausgeliefert: kein Drittanbieter-Request -->
+    <script src="js/vendor/chart.umd.min.js?v=4.6.2"></script>
 </head>
 
 <body>
@@ -36,7 +43,7 @@
                 <div class="logo">
                     <h1>was-bleibt.at</h1>
                 </div>
-                <p class="data-year-badge" id="dataYearBadge">Rechenstand 2025</p>
+                <p class="data-year-badge" id="dataYearBadge">Rechenstand 2026</p>
             </div>
             <p class="tagline">Ihr tatsächliches Haushaltseinkommen in Österreich</p>
         </header>
@@ -380,7 +387,7 @@
 
             <details class="trust-strip">
                 <summary>
-                    <span>Schätzung mit offiziellen 2025-Regeln</span>
+                    <span>Schätzung mit offiziellen 2026-Regeln</span>
                     <span>Quellen & Details</span>
                 </summary>
                 <p>
@@ -488,29 +495,30 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>
-                was-bleibt.at © 2026
+            <p class="footer-links">
+                <a href="index.html">Rechner</a> ·
+                <a href="berechnungen.html">Berechnungen</a> ·
+                <a href="armutsfalle.html">Armutsfalle</a> ·
+                <a href="impressum.html">Impressum</a> ·
+                <a href="datenschutz.html">Datenschutz</a>
             </p>
             <p class="footer-disclaimer">
-                Keine Gewähr für Richtigkeit. Alle Angaben ohne Gewähr.
-            </p>
-            <p class="footer-impressum">
-                <strong>Impressum:</strong> Andreas K. | Privates Informationsprojekt
+                was-bleibt.at · Rechenstand 2026 · Keine Gewähr für Richtigkeit. Alle Angaben ohne Gewähr.
             </p>
         </footer>
     </div>
 
     <!-- Scripts -->
-    <script src="js/calculator.js?v=20260515-laufend"></script>
-    <script src="js/benefits.js?v=20260602-cf"></script>
-    <script src="js/presets.js?v=20260430-ui9"></script>
-    <script src="js/chart.js?v=20260515-laufend"></script>
-    <script src="js/ui-state.js?v=20260430-ui9"></script>
-    <script src="js/children.js?v=20260430-ui9"></script>
-    <script src="js/url-handler.js?v=20260430-ui9"></script>
-    <script src="js/form.js?v=20260515-laufend"></script>
-    <script src="js/recommendations.js?v=20260515-laufend"></script>
-    <script src="js/app.js?v=20260430-ui9"></script>
+    <script src="js/calculator.js?v=20261129-launch"></script>
+    <script src="js/benefits.js?v=20261129-launch"></script>
+    <script src="js/presets.js?v=20261129-launch"></script>
+    <script src="js/chart.js?v=20261129-launch"></script>
+    <script src="js/ui-state.js?v=20261129-launch"></script>
+    <script src="js/children.js?v=20261129-launch"></script>
+    <script src="js/url-handler.js?v=20261129-launch"></script>
+    <script src="js/form.js?v=20261129-launch"></script>
+    <script src="js/recommendations.js?v=20261129-launch"></script>
+    <script src="js/app.js?v=20261129-launch"></script>
 </body>
 
 </html>
