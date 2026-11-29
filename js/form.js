@@ -191,7 +191,7 @@ const FormManager = {
             this.setInputValue('grossIncome', Math.round(formData.monthlyGross));
             this.setInputValue('grossIncomeSlider', Math.round(formData.monthlyGross));
         }
-        const taxResult = TaxCalculator.calculateMonthlyNet(formData.monthlyGross);
+        const taxResult = TaxCalculator.calculateMonthlyNet(formData.monthlyGross, { federalState: formData.federalState });
 
         let partnerTaxResult = null;
         // Anzeige (Hero + Breakdown): echtes laufendes Netto wie auf der
@@ -199,7 +199,7 @@ const FormManager = {
         let combinedMonthlyNet = taxResult.netLaufend;
 
         if (formData.familyStatus === 'married' && formData.partnerIncome > 0) {
-            partnerTaxResult = TaxCalculator.calculateMonthlyNet(formData.partnerIncome);
+            partnerTaxResult = TaxCalculator.calculateMonthlyNet(formData.partnerIncome, { federalState: formData.federalState });
             combinedMonthlyNet = taxResult.netLaufend + partnerTaxResult.netLaufend;
         }
 
@@ -208,7 +208,9 @@ const FormManager = {
             monthlyNet: taxResult.netLaufend,
             partnerNetIncome: partnerTaxResult ? partnerTaxResult.netLaufend : 0,
             combinedMonthlyNet,
-            annualTax: taxResult.annualTax
+            annualTax: taxResult.annualTax,
+            annualTaxLaufend: taxResult.annualTaxLaufend,
+            tariffTax: taxResult.tariffTax
         });
 
         document.getElementById('disposableIncome').textContent = this.formatCurrency(benefits.disposableIncome);
