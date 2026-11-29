@@ -4,13 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Berechnungen - was-bleibt.at</title>
+    <title>Berechnungen 2026 - was-bleibt.at</title>
     <meta name="description"
-        content="Detaillierte Erklärung der Berechnungsmethoden für Steuern, Sozialversicherung und Sozialleistungen.">
-    <link rel="stylesheet" href="css/main.css?v=20260514-ui11">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        content="So rechnet was-bleibt.at: Lohnsteuer, Sozialversicherung, Familienbeihilfe, Familienbonus Plus, Wohnbeihilfe und Mindestsicherung mit den Werten 2026 und Quellen.">
+    <link rel="canonical" href="https://was-bleibt.at/berechnungen.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://was-bleibt.at/berechnungen.html">
+    <meta property="og:title" content="Berechnungsmethoden 2026 - was-bleibt.at">
+    <meta property="og:description" content="Formeln, Werte 2026 und Quellen hinter dem Rechner.">
+    <meta property="og:image" content="https://was-bleibt.at/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://was-bleibt.at/og-image.png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/main.css?v=20261129-launch">
 </head>
 
 <body>
@@ -23,7 +29,7 @@
                     <h1>was-bleibt.at</h1>
                 </a>
             </div>
-            <p class="tagline">Berechnungsmethoden & Formeln</p>
+            <p class="tagline">Berechnungsmethoden & Formeln · Rechenstand 2026</p>
         </header>
 
         <!-- Back Link -->
@@ -33,19 +39,22 @@
 
         <main class="main-content">
             <!-- Lohnsteuer Section -->
-            <section class="info-section glass-card">
-                <h2>Lohnsteuer 2025</h2>
+            <section class="info-section glass-card" id="lohnsteuer">
+                <h2>Lohnsteuer 2026</h2>
                 <p class="section-intro">
                     Die Lohnsteuer wird <strong>nicht</strong> auf das Bruttoeinkommen berechnet, sondern auf die
-                    <strong>Bemessungsgrundlage</strong> = Brutto minus Sozialversicherungsbeiträge.
+                    <strong>Bemessungsgrundlage</strong> = Brutto minus Sozialversicherungsbeiträge minus
+                    Werbungskostenpauschale (132 €/Jahr). Das 13. und 14. Gehalt werden getrennt mit festen Sätzen
+                    besteuert.
                 </p>
 
                 <div class="info-note">
-                    <strong>Berechnungsreihenfolge:</strong><br>
-                    1. Brutto → 2. SV abziehen → 3. <strong>Bemessungsgrundlage</strong> → 4. Lohnsteuer berechnen
+                    <strong>Berechnungsreihenfolge (laufender Bezug):</strong><br>
+                    1. Brutto → 2. SV abziehen → 3. × 12 − 132 € = <strong>Bemessungsgrundlage</strong> →
+                    4. Tarif anwenden → 5. Verkehrsabsetzbetrag (496 €) abziehen → 6. ÷ 12
                 </div>
 
-                <h3>Steuerstufen (Jahres-Bemessungsgrundlage)</h3>
+                <h3>Steuerstufen 2026 (Jahres-Bemessungsgrundlage)</h3>
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
@@ -58,31 +67,31 @@
                         <tbody>
                             <tr>
                                 <td>€0</td>
-                                <td>€13.308</td>
+                                <td>€13.539</td>
                                 <td class="highlight-green">0%</td>
                             </tr>
                             <tr>
-                                <td>€13.308</td>
-                                <td>€21.617</td>
+                                <td>€13.539</td>
+                                <td>€21.992</td>
                                 <td>20%</td>
                             </tr>
                             <tr>
-                                <td>€21.617</td>
-                                <td>€35.836</td>
+                                <td>€21.992</td>
+                                <td>€36.458</td>
                                 <td>30%</td>
                             </tr>
                             <tr>
-                                <td>€35.836</td>
-                                <td>€69.166</td>
+                                <td>€36.458</td>
+                                <td>€70.365</td>
                                 <td>40%</td>
                             </tr>
                             <tr>
-                                <td>€69.166</td>
-                                <td>€103.072</td>
+                                <td>€70.365</td>
+                                <td>€104.859</td>
                                 <td>48%</td>
                             </tr>
                             <tr>
-                                <td>€103.072</td>
+                                <td>€104.859</td>
                                 <td>€1.000.000</td>
                                 <td>50%</td>
                             </tr>
@@ -95,38 +104,62 @@
                     </table>
                 </div>
 
-                <div class="formula-box">
-                    <h4>Beispiel: €2.500 Monatsbrutto (€35.000 Jahresbrutto)</h4>
+                <div class="formula-box" id="beispiel-lohnsteuer">
+                    <h4>Beispiel: €2.500 Monatsbrutto, Wien, 14 Gehälter</h4>
                     <code>
-                        <strong>Schritt 1: Sozialversicherung</strong><br>
-                        €35.000 × 18,07% = €6.324,50 SV/Jahr<br><br>
+                        <strong>Schritt 1: Sozialversicherung (laufend)</strong><br>
+                        €2.500 × 17,37% = €434,25/Monat<br>
+                        (KV 3,87% + PV 10,25% + ALV 2,00%* + AK-Umlage 0,50% + Wohnbauförderung Wien 0,75%)<br><br>
                         <strong>Schritt 2: Bemessungsgrundlage</strong><br>
-                        €35.000 - €6.324,50 = €28.675,50<br><br>
-                        <strong>Schritt 3: Lohnsteuer auf Bemessungsgrundlage</strong><br>
-                        Stufe 1: €13.308 × 0% = €0<br>
-                        Stufe 2: (€21.617 - €13.308) × 20% = €1.661,80<br>
-                        Stufe 3: (€28.675,50 - €21.617) × 30% = €2.117,55<br>
-                        <strong>Lohnsteuer: €3.779,35/Jahr ≈ €315/Monat</strong>
+                        (€2.500 − €434,25) × 12 − €132 = €24.657,00<br><br>
+                        <strong>Schritt 3: Tarifsteuer</strong><br>
+                        Stufe 1: €13.539 × 0% = €0<br>
+                        Stufe 2: (€21.992 − €13.539) × 20% = €1.690,60<br>
+                        Stufe 3: (€24.657 − €21.992) × 30% = €799,50<br>
+                        Tarifsteuer: €2.490,10<br><br>
+                        <strong>Schritt 4: Verkehrsabsetzbetrag</strong><br>
+                        €2.490,10 − €496 = €1.994,10/Jahr<br>
+                        <strong>Lohnsteuer laufend: ≈ €166,18/Monat → Netto laufend ≈ €1.899,58</strong><br><br>
+                        <strong>13./14. Gehalt:</strong> (2 × €2.500 − SV €806,00 − Freibetrag €620) × 6% = €214,44/Jahr
                     </code>
                 </div>
-                <p class="source-note">Quelle: <a
-                        href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerinnenveranlagung/steuertarif-steuerabsetzbetraege.html"
-                        target="_blank">BMF - Steuertarif und Steuerabsetzbeträge</a></p>
+                <p>
+                    *Bei €2.500 brutto gilt der verminderte ALV-Satz von 2% (siehe unten). Die Werte entsprechen dem
+                    AK-Brutto-Netto-Rechner 2026 (Abweichung im Jahresnetto höchstens wenige Cent, siehe
+                    Vergleichsdokument im Projekt).
+                </p>
+
+                <h3>Absetzbeträge und Sonderzahlungen 2026</h3>
+                <ul class="benefit-list">
+                    <li>Verkehrsabsetzbetrag: €496/Jahr (automatisch für alle Arbeitnehmer:innen)</li>
+                    <li>Werbungskostenpauschale: €132/Jahr</li>
+                    <li>13./14. Gehalt: erste €620 steuerfrei, danach 6% (bis €25.000)</li>
+                    <li>Freigrenze: Sind 13./14. Gehalt zusammen höchstens €2.615, fällt keine Lohnsteuer darauf an</li>
+                </ul>
+                <p class="source-note">Quellen:
+                    <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html"
+                        target="_blank" rel="noopener">BMF – Steuertarif</a> |
+                    <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/uebersicht-steuerabsetzbetraege.html"
+                        target="_blank" rel="noopener">BMF – Steuerabsetzbeträge</a> |
+                    <a href="https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893" target="_blank" rel="noopener">§ 33 EStG (RIS)</a> |
+                    <a href="https://ris.bka.gv.at/eli/bgbl/1988/400/P67/NOR40280879" target="_blank" rel="noopener">§ 67 EStG (RIS)</a>
+                </p>
             </section>
 
             <!-- Sozialversicherung Section -->
-            <section class="info-section glass-card">
-                <h2>Sozialversicherung 2025</h2>
+            <section class="info-section glass-card" id="sozialversicherung">
+                <h2>Sozialversicherung 2026</h2>
                 <p class="section-intro">
-                    Arbeitnehmer zahlen 18,07% des Bruttogehalts an Sozialversicherungsbeiträgen (bis zur
-                    Höchstbeitragsgrundlage).
+                    Angestellte und Arbeiter:innen zahlen auf den laufenden Bezug in Wien 18,32%, in den übrigen
+                    Bundesländern 18,07% des Bruttogehalts (bis zur Höchstbeitragsgrundlage). Auf das 13. und 14.
+                    Gehalt fallen keine AK-Umlage und kein Wohnbauförderungsbeitrag an (17,07%).
                 </p>
 
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
-                                <th>Beitrag</th>
+                                <th>Beitrag (Dienstnehmeranteil)</th>
                                 <th>Satz</th>
                             </tr>
                         </thead>
@@ -144,38 +177,44 @@
                                 <td>2,95%*</td>
                             </tr>
                             <tr>
-                                <td>Arbeiterkammerumlage</td>
+                                <td>Arbeiterkammerumlage (nur laufend)</td>
                                 <td>0,50%</td>
                             </tr>
                             <tr>
-                                <td>Wohnbauförderung</td>
-                                <td>0,50%</td>
+                                <td>Wohnbauförderungsbeitrag (nur laufend)</td>
+                                <td>0,50% (Wien ab 2026: 0,75%)</td>
                             </tr>
                             <tr class="total-row">
-                                <td><strong>Gesamt</strong></td>
-                                <td><strong>18,07%</strong></td>
+                                <td><strong>Gesamt laufend</strong></td>
+                                <td><strong>18,07% (Wien: 18,32%)</strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="info-note">
-                    <strong>Höchstbeitragsgrundlage 2025:</strong> €6.450/Monat<br>
-                    Einkommen über dieser Grenze zahlt keine zusätzlichen SV-Beiträge.<br><br>
-                    <strong>*Gestaffelte ALV für Geringverdiener:</strong><br>
-                    Bis €2.074: 0% | €2.074-€2.262: 1% | €2.262-€2.451: 2% | Über €2.451: 2,95%
+                    <strong>Höchstbeitragsgrundlage 2026:</strong> €6.930/Monat (Sonderzahlungen: €13.860/Jahr)<br>
+                    Einkommen über dieser Grenze zahlt keine zusätzlichen SV-Beiträge.<br>
+                    <strong>Geringfügigkeitsgrenze 2026:</strong> €551,10/Monat – bis zu diesem Betrag fallen keine
+                    Dienstnehmerbeiträge an.<br><br>
+                    <strong>*Verminderte ALV für geringe Einkommen (ab 1.1.2026):</strong><br>
+                    Bis €2.225: 0% | €2.225–€2.427: 1% | €2.427–€2.630: 2% | Über €2.630: 2,95%
                 </div>
-                <p class="source-note">Quelle: <a
-                        href="https://www.gesundheitskasse.at/cdscontent/?contentid=10007.897029" target="_blank">ÖGK -
-                        Beiträge und Höchstbeitragsgrundlagen</a></p>
+                <p class="source-note">Quellen: <a
+                        href="https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858" target="_blank"
+                        rel="noopener">Dachverband – Beitragsrechtliche Werte 2026</a> |
+                    <a href="https://www.oegk.at/cdscontent/?contentid=10007.908421" target="_blank" rel="noopener">ÖGK
+                        – Veränderliche Werte 2026</a> |
+                    <a href="https://www.oegk.at/cdscontent/?contentid=10007.904620" target="_blank" rel="noopener">ÖGK
+                        – AV-Beitrag bei geringem Einkommen</a></p>
             </section>
 
             <!-- Familienbeihilfe Section -->
-            <section class="info-section glass-card">
-                <h2>Familienbeihilfe 2025</h2>
+            <section class="info-section glass-card" id="familienbeihilfe">
+                <h2>Familienbeihilfe 2026</h2>
                 <p class="section-intro">
                     Monatliche Beihilfe pro Kind, gestaffelt nach Alter. Dazu kommt der Kinderabsetzbetrag von
-                    €70,90/Kind.
+                    €70,90/Kind. Die Beträge gelten unverändert für 2025, 2026 und 2027 (keine Valorisierung).
                 </p>
 
                 <div class="table-wrapper">
@@ -200,7 +239,7 @@
                                 <td>€171,80</td>
                             </tr>
                             <tr>
-                                <td>19-24 Jahre (in Ausbildung)</td>
+                                <td>ab 19 Jahren (in Ausbildung)</td>
                                 <td>€200,40</td>
                             </tr>
                         </tbody>
@@ -217,33 +256,42 @@
                     <li>6 Kinder: +€43,40/Kind</li>
                     <li>7+ Kinder: +€63,10/Kind</li>
                 </ul>
+                <div class="formula-box" id="beispiel-familienbeihilfe">
+                    <h4>Beispiel: 2 Kinder (5 und 8 Jahre)</h4>
+                    <code>
+                        Kind 1 (5 J.): €148,00 + €70,90 = €218,90<br>
+                        Kind 2 (8 J.): €148,00 + €70,90 = €218,90<br>
+                        Geschwisterstaffel: 2 × €8,60 = €17,20<br>
+                        <strong>Familienbeihilfe inkl. Kinderabsetzbetrag: €455,00/Monat</strong>
+                    </code>
+                </div>
                 <p class="source-note">Quelle: <a
-                        href="https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt/3/2/Seite.080714.html"
-                        target="_blank">oesterreich.gv.at - Familienbeihilfe</a></p>
+                        href="https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html"
+                        target="_blank" rel="noopener">Bundeskanzleramt – Familienbeihilfenbeträge</a></p>
             </section>
 
             <!-- Familienbonus Plus Section -->
-            <section class="info-section glass-card">
-                <h2>Familienbonus Plus 2025</h2>
+            <section class="info-section glass-card" id="familienbonus">
+                <h2>Familienbonus Plus, Kindermehrbetrag, AVAB/AEAB 2026</h2>
                 <p class="section-intro">
-                    Steuerkredit, der direkt die Lohnsteuer reduziert.
+                    Steuerabsetzbeträge, die direkt die Lohnsteuer reduzieren.
                 </p>
 
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
-                                <th>Alter des Kindes</th>
+                                <th>Familienbonus Plus</th>
                                 <th>Jährlich</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>0-17 Jahre</td>
+                                <td>Kind 0-17 Jahre</td>
                                 <td class="highlight-green">€2.000</td>
                             </tr>
                             <tr>
-                                <td>18-24 Jahre (in Ausbildung)</td>
+                                <td>Kind ab 18 Jahren (mit Familienbeihilfe)</td>
                                 <td>€700</td>
                             </tr>
                         </tbody>
@@ -251,36 +299,48 @@
                 </div>
 
                 <div class="info-note">
-                    <strong>Wichtig:</strong> Der Familienbonus kann nur bis zur Höhe der tatsächlichen Steuerlast
-                    genutzt werden. Bei geringem Einkommen greift stattdessen der <strong>Kindermehrbetrag</strong> (bis
-                    €700/Jahr pro Kind).
+                    <strong>Wichtig:</strong> Der Familienbonus kann nur bis zur Höhe der Lohnsteuer genutzt werden.
+                    Bei geringem Einkommen gibt es stattdessen den <strong>Kindermehrbetrag</strong>: 700 € pro Kind
+                    und Jahr minus der Tarifsteuer – sofern Anspruch auf den Alleinverdiener- oder
+                    Alleinerzieherabsetzbetrag besteht und an mindestens 30 Tagen Erwerbseinkünfte erzielt wurden.
                 </div>
-                <p class="source-note">Quelle: <a
-                        href="https://www.bmf.gv.at/themen/steuern/familien/familienbonus-plus.html" target="_blank">BMF
-                        - Familienbonus Plus</a></p>
+
+                <h3>Alleinverdiener-/Alleinerzieherabsetzbetrag</h3>
+                <ul class="benefit-list">
+                    <li>1 Kind: €612/Jahr</li>
+                    <li>2 Kinder: €828/Jahr</li>
+                    <li>jedes weitere Kind: +€273/Jahr</li>
+                    <li>Alleinverdiener: Partner:in darf höchstens €7.411/Jahr an Einkünften haben</li>
+                </ul>
+                <p class="source-note">Quellen: <a
+                        href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/uebersicht-steuerabsetzbetraege.html"
+                        target="_blank" rel="noopener">BMF – Steuerabsetzbeträge</a> |
+                    <a href="https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893" target="_blank" rel="noopener">§ 33
+                        EStG (RIS)</a></p>
             </section>
 
             <!-- Wohnbeihilfe Section -->
-            <section class="info-section glass-card">
-                <h2>Wohnbeihilfe 2025</h2>
+            <section class="info-section glass-card" id="wohnbeihilfe">
+                <h2>Wohnbeihilfe</h2>
                 <p class="section-intro">
                     Die Wohnbeihilfe ist Ländersache. Die Berechnungsmethoden unterscheiden sich fundamental zwischen
-                    den
-                    Bundesländern.
-                    Hier finden Sie die Details für alle 9 Bundesländer.
+                    den Bundesländern. Der Rechner bildet sie <strong>nur näherungsweise</strong> ab; die exakten
+                    Länderverfahren (z.&nbsp;B. Zumutbarkeitstabellen) sind nicht hinterlegt.
                 </p>
 
                 <!-- 1. Wien -->
                 <h3>Wien</h3>
-                <p><strong>Modell:</strong> Fixe Einkommensgrenzen. Wer darunter liegt, hat Anspruch auf
-                    Differenzzahlung.</p>
+                <p><strong>Modell:</strong> anrechenbarer Wohnungsaufwand minus zumutbarer Wohnungsaufwand. Wohnbeihilfe
+                    gibt es nur ab einem Mindesteinkommen (Richtsatz der Mindestsicherung) und
+                    <strong>nicht</strong> zusätzlich zur Mindestsicherung – der Rechner setzt die günstigere der beiden
+                    Leistungen an.</p>
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
                                 <th>Haushaltsgröße</th>
-                                <th>Einkommensgrenze (Netto)</th>
-                                <th>Angemessene Wohnnutzfläche</th>
+                                <th>Einkommensgrenze (Netto)*</th>
+                                <th>Angemessene Wohnnutzfläche*</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -313,12 +373,18 @@
                     </table>
                 </div>
                 <div class="formula-box">
-                    <strong>Parameter 2025:</strong><br>
-                    Max. anerkannter Mietzins: €8,67 / m²<br>
-                    Zumutbare Wohnbelastung: 25% des Nettoeinkommens
+                    <strong>Parameter:</strong><br>
+                    Max. anerkannter Wohnungsaufwand: €8,67 / m² (Stadt Wien, Stand 2026)<br>
+                    Mindesteinkommen 2026: €1.229,89 + €491,95 je Partner:in + €332,07 je minderjährigem Kind<br>
+                    Zumutbare Wohnbelastung: pauschal 25% des Nettoeinkommens (Vereinfachung)<br>
+                    *Einkommensgrenzen und Flächen: Werte aus dem Rechenstand 2025, für 2026 nicht verifiziert.
                 </div>
-                <p class="source-note">Quelle: <a href="https://www.wien.gv.at/wohnen/wohnbaufoerderung/wohnbeihilfe/"
-                        target="_blank">Stadt Wien MA 50</a></p>
+                <p class="source-note">Quellen: <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag"
+                        target="_blank" rel="noopener">Stadt Wien – Wohnbeihilfe</a> |
+                    <a href="https://www.wien.gv.at/wohnen/wohnbeihilfe-haushaltseinkommen-ahs-info" target="_blank"
+                        rel="noopener">Haushaltseinkommen</a> |
+                    <a href="https://www.wien.gv.at/wohnen/wohnbeihilfe-wohnungsaufwand-ahs-info" target="_blank"
+                        rel="noopener">Wohnungsaufwand</a></p>
 
                 <!-- 2. Steiermark -->
                 <h3>Steiermark (Wohnunterstützung)</h3>
@@ -328,7 +394,7 @@
                         <thead>
                             <tr>
                                 <th>Haushaltsgröße</th>
-                                <th>Max. Einkommen (Netto)</th>
+                                <th>Max. Einkommen (Netto)*</th>
                                 <th>Max. Unterstützung</th>
                             </tr>
                         </thead>
@@ -361,14 +427,22 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="source-note">Quelle: <a href="https://www.soziales.steiermark.at/cms/beitrag/12916037/5460/"
-                        target="_blank">Land Steiermark</a></p>
+                <p class="info-note">
+                    Die Höchstbeträge entsprechen der geltenden Durchführungsverordnung. *Die Verordnung arbeitet
+                    allerdings mit einem gewichteten Haushaltseinkommen (Obergrenze €1.680,00, Untergrenze
+                    €1.308,39) und Freibeträgen für Kinder; die Einkommensgrenzen in der Tabelle sind Näherungswerte
+                    und für 2026 nicht verifiziert.
+                </p>
+                <p class="source-note">Quelle: <a
+                        href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326"
+                        target="_blank" rel="noopener">StWUG-DVO (RIS)</a></p>
 
                 <!-- Andere Bundesländer -->
                 <h3>Weitere Bundesländer</h3>
-                <p>Für die übrigen Bundesländer verwenden wir ein <strong>generisches Modell</strong> basierend auf der
-                    "zumutbaren Wohnbelastung". Berechnung:
-                    <code>Förderbare Miete - (Einkommen × Zumutbarkeitsfaktor)</code>.
+                <p>Für die übrigen Bundesländer verwenden wir ein <strong>generisches Näherungsmodell</strong> basierend
+                    auf der "zumutbaren Wohnbelastung". Berechnung:
+                    <code>Förderbare Miete - (Einkommen × Zumutbarkeitsfaktor)</code>, mit Deckel und Einschleifung.
+                    Die Parameter sind Richtwerte und <strong>für 2026 nicht verifiziert</strong>.
                 </p>
 
                 <div class="table-wrapper">
@@ -433,7 +507,7 @@
                     Die tatsächliche Förderhöhe hängt stark von der individuellen Miethöhe und Wohnungsgröße ab.
                 </p>
 
-                <div class="formula-box">
+                <div class="formula-box" id="beispiel-wohnbeihilfe">
                     <h4>Beispielrechnung (Oberösterreich)</h4>
                     <code>
                         <strong>Annahme:</strong> 1 Person, €1.000 Netto, €500 Miete (45m²)<br><br>
@@ -453,26 +527,27 @@
 
                 <div class="formula-box">
                     <strong>Quellen:</strong><br>
-                    <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank">Oberösterreich</a>
+                    <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">Oberösterreich</a>
                     |
-                    <a href="https://www.noe.gv.at/noe/Wohnen/Wohnbeihilfe.html" target="_blank">Niederösterreich</a> |
+                    <a href="https://www.noe.gv.at/noe/Wohnen/Wohnbeihilfe.html" target="_blank" rel="noopener">Niederösterreich</a> |
                     <a href="https://www.salzburg.gv.at/themen/bauen-wohnen/wohnen/wohnbeihilfe"
-                        target="_blank">Salzburg</a> |
+                        target="_blank" rel="noopener">Salzburg</a> |
                     <a href="https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/wohnbeihilfe/"
-                        target="_blank">Tirol</a> |
-                    <a href="https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe" target="_blank">Vorarlberg</a>
+                        target="_blank" rel="noopener">Tirol</a> |
+                    <a href="https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe" target="_blank" rel="noopener">Vorarlberg</a>
                     |
                     <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH"
-                        target="_blank">Kärnten</a> |
-                    <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe/" target="_blank">Burgenland</a>
+                        target="_blank" rel="noopener">Kärnten</a> |
+                    <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe/" target="_blank" rel="noopener">Burgenland</a>
                 </div>
             </section>
 
             <!-- Kinderbetreuung Section -->
-            <section class="info-section glass-card">
+            <section class="info-section glass-card" id="kinderbetreuung">
                 <h2>Kinderbetreuungskosten</h2>
                 <p class="section-intro">
-                    Die Kosten für Kindergarten/Krippe variieren massiv zwischen den Bundesländern!
+                    Die Kosten für Kindergarten/Krippe variieren massiv zwischen den Bundesländern! Der Rechner setzt
+                    folgende Durchschnittswerte pro Kind und Monat an (Kinder unter 6 Jahren).
                 </p>
 
                 <div class="table-wrapper">
@@ -489,8 +564,8 @@
                             <tr class="highlight-row">
                                 <td>Wien</td>
                                 <td class="highlight-green">€0</td>
-                                <td>€72</td>
-                                <td class="highlight-green">€72</td>
+                                <td>€99,49</td>
+                                <td class="highlight-green">€99,49</td>
                             </tr>
                             <tr class="highlight-row">
                                 <td>Burgenland</td>
@@ -506,21 +581,21 @@
                             </tr>
                             <tr>
                                 <td>Tirol</td>
-                                <td>€36</td>
+                                <td>€53</td>
                                 <td>€88</td>
-                                <td>€124</td>
+                                <td>€141</td>
                             </tr>
                             <tr>
                                 <td>Vorarlberg</td>
-                                <td>€46</td>
+                                <td>€100</td>
                                 <td>€140</td>
-                                <td>€186</td>
+                                <td>€240</td>
                             </tr>
                             <tr>
                                 <td>Salzburg</td>
-                                <td>€64</td>
+                                <td>€113</td>
                                 <td>€80</td>
-                                <td>€144</td>
+                                <td>€193</td>
                             </tr>
                             <tr>
                                 <td>Oberösterreich</td>
@@ -530,15 +605,15 @@
                             </tr>
                             <tr>
                                 <td>Niederösterreich</td>
-                                <td>€75</td>
+                                <td>€217</td>
                                 <td>€64</td>
-                                <td>€139</td>
+                                <td>€281</td>
                             </tr>
                             <tr class="highlight-row-negative">
                                 <td>Steiermark</td>
-                                <td class="highlight-red">€286</td>
+                                <td class="highlight-red">€294</td>
                                 <td>€110</td>
-                                <td class="highlight-red">€396</td>
+                                <td class="highlight-red">€404</td>
                             </tr>
                         </tbody>
                     </table>
@@ -546,42 +621,49 @@
 
                 <div class="info-note warning">
                     <strong>Maximaler Unterschied:</strong> 2 Kinder in Ganztags-Kindergarten kosten in Steiermark
-                    <strong>€648 mehr pro Monat</strong> als in Wien!
+                    nach diesen Durchschnittswerten <strong>rund €609 mehr pro Monat</strong> als in Wien!
                 </div>
-                <p class="source-note">Quellen: Landesregierungen und Gemeinden der jeweiligen Bundesländer (Stand:
-                    2025). Tatsächliche Kosten variieren nach Gemeinde und Einkommen.</p>
+                <p class="source-note">Quellen: <a href="https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten"
+                        target="_blank" rel="noopener">Stadt Wien – städtische Kindergärten</a> (Essensbeitrag ab
+                    September 2026); übrige Bundesländer: Schätzwerte aus Landes- und Gemeindeangaben, für 2026 nicht
+                    verifiziert. Tatsächliche Kosten variieren nach Gemeinde und Einkommen.</p>
             </section>
 
             <!-- Sozialhilfe Section -->
-            <section class="info-section glass-card">
-                <h2>Sozialhilfe / Mindestsicherung 2025</h2>
+            <section class="info-section glass-card" id="sozialhilfe">
+                <h2>Sozialhilfe / Mindestsicherung 2026</h2>
                 <p class="section-intro">
                     Die Sozialhilfe sichert das Existenzminimum. Sie springt ein, wenn das eigene Einkommen nicht
-                    ausreicht
-                    und wird als Differenz zwischen Bedarf und verfügbarem Einkommen berechnet.
+                    ausreicht, und wird als Differenz zwischen Bedarf und anrechenbarem Einkommen berechnet. Der
+                    Rechner verwendet für alle Bundesländer die Werte und das Verfahren der
+                    <strong>Wiener Mindestsicherung</strong>.
                 </p>
 
-                <h3>Richtsätze (monatlich)</h3>
+                <h3>Mindeststandards Wien 2026 (monatlich)</h3>
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
                                 <th>Haushaltssituation</th>
-                                <th>Grundbetrag</th>
+                                <th>Mindeststandard</th>
+                                <th>davon Grundbetrag Wohnen</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Alleinstehend</td>
-                                <td>€1.209</td>
+                                <td>Alleinstehend / alleinerziehend</td>
+                                <td>€1.229,89</td>
+                                <td>€307,47</td>
                             </tr>
                             <tr>
-                                <td>Paar (gemeinsamer Haushalt)</td>
-                                <td>€1.693</td>
+                                <td>Paar (je Person)</td>
+                                <td>€860,92</td>
+                                <td>€215,23</td>
                             </tr>
                             <tr>
-                                <td>Pro Kind (Zuschlag)</td>
-                                <td>+€326,43</td>
+                                <td>Pro minderjährigem Kind</td>
+                                <td>+€332,07</td>
+                                <td>€83,02</td>
                             </tr>
                         </tbody>
                     </table>
@@ -590,70 +672,86 @@
                 <h3>Berechnungsformel</h3>
                 <div class="formula-box">
                     <code>
-                        <strong>Schritt 1: Maximalanspruch ermitteln</strong><br>
-                        Grundbetrag (Alleinstehend/Paar) + Kinderzuschläge<br><br>
-                        <strong>Schritt 2: Anrechenbares Einkommen</strong><br>
-                        Nettoeinkommen − Freibetrag + Familienbeihilfe<br><br>
-                        <strong>Schritt 3: Sozialhilfe berechnen</strong><br>
-                        <strong>Sozialhilfe = Max(0, Maximalanspruch − Anrechenbares Einkommen)</strong>
+                        <strong>Schritt 1: Mindeststandards addieren</strong><br>
+                        Erwachsene + Kinder (enthalten bereits einen Grundbetrag für das Wohnen)<br><br>
+                        <strong>Schritt 2: Mietbeihilfe</strong><br>
+                        min(Miete, Mietbeihilfenobergrenze) − Grundbeträge Wohnen (mindestens 0)<br><br>
+                        <strong>Schritt 3: Anrechenbares Einkommen</strong><br>
+                        Erwerbsnetto − ggf. Wiedereinsteiger-Freibetrag (35%)<br>
+                        <em>Familienbeihilfe, Kinderabsetzbetrag, Familienbonus Plus und AVAB/AEAB werden
+                            <strong>nicht</strong> angerechnet.</em><br><br>
+                        <strong>Schritt 4: Sozialhilfe</strong><br>
+                        <strong>Sozialhilfe = Max(0, Mindeststandards + Mietbeihilfe − anrechenbares Einkommen)</strong>
                     </code>
                 </div>
 
                 <h3>Beispielrechnung: Alleinerziehend mit 2 Kindern</h3>
-                <div class="formula-box">
-                    <h4>Situation: €800 Netto, 2 Kinder (5 und 8 Jahre)</h4>
+                <div class="formula-box" id="beispiel-sozialhilfe">
+                    <h4>Situation: €800 Netto, 2 Kinder (5 und 8 Jahre), €800 Miete, Wien</h4>
                     <code>
-                        <strong>Schritt 1: Maximalanspruch</strong><br>
-                        €1.209 (alleinstehend) + 2 × €326,43 = <strong>€1.861,86</strong><br><br>
-                        <strong>Schritt 2: Familienbeihilfe berechnen</strong><br>
-                        Kind 1 (5J): €148,00 + €70,90 = €218,90<br>
-                        Kind 2 (8J): €148,00 + €70,90 = €218,90<br>
-                        Geschwisterzuschlag: 2 × €8,60 = €17,20<br>
-                        Familienbeihilfe gesamt: <strong>€455,00</strong><br><br>
+                        <strong>Schritt 1: Mindeststandards</strong><br>
+                        €1.229,89 + 2 × €332,07 = <strong>€1.894,03</strong><br><br>
+                        <strong>Schritt 2: Mietbeihilfe</strong><br>
+                        Obergrenze (1 Erwachsene:r + 2 Kinder): €875,68 → anrechenbare Miete €800,00<br>
+                        Grundbeträge Wohnen: €307,47 + 2 × €83,02 = €473,51<br>
+                        Mietbeihilfe: €800,00 − €473,51 = <strong>€326,49</strong><br><br>
                         <strong>Schritt 3: Anrechenbares Einkommen</strong><br>
-                        €800 (Netto) + €455 (FB) = <strong>€1.255</strong><br><br>
+                        €800 Netto (Familienbeihilfe wird nicht angerechnet) = <strong>€800,00</strong><br><br>
                         <strong>Schritt 4: Sozialhilfe</strong><br>
-                        €1.861,86 − €1.255 = <strong>€606,86/Monat</strong>
+                        €1.894,03 + €326,49 − €800,00 = <strong>€1.420,52/Monat</strong><br><br>
+                        Zusätzlich erhält der Haushalt die Familienbeihilfe inkl. Kinderabsetzbetrag von €455,00/Monat.
                     </code>
                 </div>
 
                 <div class="info-note">
-                    <strong>Wiedereinsteiger-Freibetrag:</strong> Bei Wiedereinstieg ins Berufsleben werden
-                    <strong>35% des Nettoeinkommens</strong> nicht angerechnet. Das erhöht die Sozialhilfe und
-                    macht Arbeit lohnender.
+                    <strong>Wiedereinsteiger-Freibetrag:</strong> Wer während des Sozialhilfebezugs eine Arbeit aufnimmt,
+                    dem werden bis zu <strong>35% des Nettoeinkommens</strong> für höchstens 12 Monate nicht
+                    angerechnet (§ 7 Abs. 6 Sozialhilfe-Grundsatzgesetz).
                 </div>
 
                 <div class="info-note warning">
-                    <strong>Achtung:</strong> Die Sozialhilfe ist Ländersache und die Richtsätze können variieren.
-                    Wir verwenden hier die bundesweiten Orientierungswerte gemäß Sozialhilfe-Grundsatzgesetz.
+                    <strong>Achtung:</strong> Die Sozialhilfe ist Ländersache. Außerhalb Wiens gelten andere Richtsätze
+                    und Wohnkostenregeln; der Rechner verwendet dort ebenfalls die Wiener Werte als Orientierung.
                 </div>
-                <p class="source-note">Quelle: <a
-                        href="https://www.oesterreich.gv.at/themen/soziales/armut/2/Seite.1693914.html"
-                        target="_blank">oesterreich.gv.at - Sozialhilfe</a></p>
+                <p class="source-note">Quellen:
+                    <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf"
+                        target="_blank" rel="noopener">WMG-VO 2026 (LGBl. für Wien Nr. 72/2025)</a> |
+                    <a href="https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P9/LWI40017912" target="_blank" rel="noopener">§ 9
+                        WMG (Mietbeihilfe)</a> |
+                    <a href="https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P10/LWI40017624" target="_blank" rel="noopener">§ 10
+                        WMG (Einkommen)</a> |
+                    <a href="https://ris.bka.gv.at/eli/bgbl/i/2019/41/P7/NOR40269822" target="_blank" rel="noopener">§ 7
+                        Sozialhilfe-Grundsatzgesetz</a>
+                </p>
             </section>
 
             <!-- Disclaimer -->
             <section class="info-section glass-card">
                 <h2>Haftungsausschluss</h2>
                 <p>
-                    Diese Berechnungen dienen nur zur Orientierung und ersetzen keine professionelle Steuerberatung.
+                    Diese Berechnungen dienen nur zur Orientierung und ersetzen keine professionelle Beratung.
                     Die tatsächlichen Werte können je nach individueller Situation abweichen.
-                    Alle Angaben basieren auf den zum Zeitpunkt der Entwicklung aktuellen Daten (2025).
+                    Rechenstand 2026, Daten geprüft am 29.11.2026. Werte, die für 2026 nicht offiziell bestätigt
+                    werden konnten, sind oben gekennzeichnet.
                 </p>
                 <p>
-                    <strong>Quellen:</strong> BMF, Arbeiterkammer, Land Wien, Land Steiermark, diverse
-                    Landesregierungen.
+                    <strong>Quellen:</strong> BMF, RIS, Dachverband der Sozialversicherungsträger, ÖGK,
+                    Bundeskanzleramt, Stadt Wien, Land Steiermark, diverse Landesregierungen.
                 </p>
             </section>
         </main>
 
         <!-- Footer -->
         <footer class="footer">
-            <p>
-                <a href="index.html">← Zurück zum Rechner</a>
+            <p class="footer-links">
+                <a href="index.html">Rechner</a> ·
+                <a href="berechnungen.html">Berechnungen</a> ·
+                <a href="armutsfalle.html">Armutsfalle</a> ·
+                <a href="impressum.html">Impressum</a> ·
+                <a href="datenschutz.html">Datenschutz</a>
             </p>
             <p class="footer-disclaimer">
-                was-bleibt.at © 2026 | Keine Gewähr für Richtigkeit.
+                was-bleibt.at · Rechenstand 2026 · Keine Gewähr für Richtigkeit.
             </p>
         </footer>
     </div>

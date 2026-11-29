@@ -7,10 +7,16 @@
     <title>Die Armutsfalle - was-bleibt.at</title>
     <meta name="description"
         content="Warum es sich bei niedrigem Einkommen zunächst nicht lohnt, mehr zu arbeiten. Die österreichische Armutsfalle erklärt.">
-    <link rel="stylesheet" href="css/main.css?v=20260514-ui11">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://was-bleibt.at/armutsfalle.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://was-bleibt.at/armutsfalle.html">
+    <meta property="og:title" content="Die Armutsfalle - was-bleibt.at">
+    <meta property="og:description" content="Warum sich Mehrarbeit bei niedrigem Einkommen oft kaum lohnt – live gerechnet mit den Werten 2026.">
+    <meta property="og:image" content="https://was-bleibt.at/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://was-bleibt.at/og-image.png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/main.css?v=20261129-launch">
 </head>
 
 <body>
@@ -84,9 +90,10 @@
                 </p>
                 <div class="formula-box">
                     <code>
-                        Sozialhilfe = Mindeststandard - Nettoeinkommen - Familienbeihilfe<br><br>
-                        <strong>Beispiel (Alleinstehend):</strong><br>
-                        €1.209 (Mindeststandard) - €823 (Netto bei €1.000 Brutto) = €386 Sozialhilfe
+                        Sozialhilfe = Mindeststandard + Mietbeihilfe − anrechenbares Nettoeinkommen<br>
+                        (Familienbeihilfe und Kinderabsetzbetrag werden nicht angerechnet)<br><br>
+                        <strong>Beispiel (Alleinstehend, Wien 2026, ohne Mietbeihilfe):</strong><br>
+                        €1.229,89 (Mindeststandard) − €846,30 (Netto bei €1.000 Brutto) = €383,59 Sozialhilfe
                     </code>
                 </div>
 
@@ -170,9 +177,10 @@
                 </p>
 
                 <div class="info-note">
-                    <strong>§8 Sozialhilfe-Grundsatzgesetz:</strong><br>
-                    Bei Aufnahme einer Erwerbstätigkeit werden <strong>35% des Nettoeinkommens</strong>
-                    für maximal <strong>12 Monate</strong> nicht auf die Sozialhilfe angerechnet.
+                    <strong>§ 7 Abs. 6 Sozialhilfe-Grundsatzgesetz:</strong><br>
+                    Bei Aufnahme einer Erwerbstätigkeit während des Sozialhilfebezugs werden bis zu
+                    <strong>35% des Nettoeinkommens</strong> für maximal <strong>12 Monate</strong> nicht auf die
+                    Sozialhilfe angerechnet. Der Rechner setzt die vollen 35% an.
                 </div>
 
                 <h3>Auswirkung des Freibetrags</h3>
@@ -214,15 +222,23 @@
             <!-- What is NOT counted -->
             <section class="info-section glass-card">
                 <h2>Was wird NICHT angerechnet?</h2>
-                <p>Folgende Leistungen werden <strong>nicht</strong> auf die Sozialhilfe angerechnet:</p>
+                <p>Folgende Leistungen werden <strong>nicht</strong> auf die Mindestsicherung angerechnet
+                    (§ 10 Abs. 6 Wiener Mindestsicherungsgesetz; bundesweit § 7 Abs. 4 Sozialhilfe-Grundsatzgesetz):</p>
                 <ul class="benefit-list">
                     <li>✓ Familienbeihilfe</li>
                     <li>✓ Kinderabsetzbetrag</li>
                     <li>✓ Familienbonus Plus</li>
-                    <li>✓ Kindermehrbetrag</li>
-                    <li>✓ Sonderzahlungen (13./14. Gehalt)</li>
+                    <li>✓ Alleinverdiener-/Alleinerzieherabsetzbetrag</li>
                     <li>✓ Pflegegeld</li>
                 </ul>
+                <p>
+                    Sonderzahlungen (13./14. Gehalt) dürfen die Länder von der Anrechnung ausnehmen. Der Rechner
+                    vergleicht den Bedarf mit dem laufenden Monatsnetto ohne 13./14. Gehalt.
+                </p>
+                <p class="source-note">Quellen:
+                    <a href="https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P10/LWI40017624" target="_blank" rel="noopener">§ 10 WMG (RIS)</a> |
+                    <a href="https://ris.bka.gv.at/eli/bgbl/i/2019/41/P7/NOR40269822" target="_blank" rel="noopener">§ 7 SH-GG (RIS)</a>
+                </p>
             </section>
 
             <!-- Disclaimer -->
@@ -242,19 +258,23 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>
-                <a href="index.html">← Zurück zum Rechner</a>
+            <p class="footer-links">
+                <a href="index.html">Rechner</a> ·
+                <a href="berechnungen.html">Berechnungen</a> ·
+                <a href="armutsfalle.html">Armutsfalle</a> ·
+                <a href="impressum.html">Impressum</a> ·
+                <a href="datenschutz.html">Datenschutz</a>
             </p>
             <p class="footer-disclaimer">
-                was-bleibt.at © 2026 | Keine Gewähr für Richtigkeit.
+                was-bleibt.at · Rechenstand 2026 · Keine Gewähr für Richtigkeit.
             </p>
         </footer>
     </div>
 
-    <script src="js/calculator.js?v=20260515-laufend"></script>
-    <script src="js/benefits.js?v=20260602-cf"></script>
-    <script src="js/presets.js?v=20260424-ui3"></script>
-    <script src="js/poverty-trap.js?v=20260515-laufend"></script>
+    <script src="js/calculator.js?v=20261129-launch"></script>
+    <script src="js/benefits.js?v=20261129-launch"></script>
+    <script src="js/presets.js?v=20261129-launch"></script>
+    <script src="js/poverty-trap.js?v=20261129-launch"></script>
 </body>
 
 </html>
