@@ -1,29 +1,27 @@
 {
     "_meta": {
-        "year": 2025,
-        "lastUpdated": "2025-01-21",
-        "sources": {
-            "lohnsteuer": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerinnenveranlagung/steuertarif-steuerabsetzbetraege.html",
-            "sozialversicherung": "https://www.gesundheitskasse.at/cdscontent/?contentid=10007.897029",
-            "familienbeihilfe": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt/3/2/Seite.080714.html",
-            "familienbonusPlus": "https://www.bmf.gv.at/themen/steuern/familien/familienbonus-plus.html",
-            "alleinverdiener": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerinnenveranlagung/steuertarif-steuerabsetzbetraege/alleinverdiener-alleinerzieherabsetzbetrag.html",
-            "sozialhilfe": "https://www.oesterreich.gv.at/themen/soziales/armut/2/Seite.1693914.html"
-        }
+        "year": 2026,
+        "lastUpdated": "2026-11-29",
+        "_note": "Jeder Block hat _source (offizielle Quelle) und _status ('verifiziert 2026' = Wert am 2026-11-29 an der Quelle geprüft; '2026 nicht verifiziert' = Wert unverändert übernommen, für 2026 keine offizielle Bestätigung gefunden). Details: docs/Benefits-Verifikation-2026.md"
     },
-    "year": 2025,
-    "lastUpdated": "2025-01-21",
+    "year": 2026,
+    "lastUpdated": "2026-11-29",
     "familienbeihilfe": {
-        "_source": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt/3/2/Seite.080714.html",
+        "_source": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html",
+        "_status": "verifiziert 2026",
+        "_note": "Beträge für 2025, 2026 und 2027 eingefroren (keine Valorisierung, Budgetbegleitgesetz 2025).",
         "age0to2": 138.40,
         "age3to9": 148.00,
         "age10to18": 171.80,
         "age19plus": 200.40
     },
     "kinderabsetzbetrag": 70.90,
-    "_kinderabsetzbetragSource": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt/3/2/Seite.080714.html",
+    "_kinderabsetzbetragSource": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html",
+    "_kinderabsetzbetragStatus": "verifiziert 2026",
     "siblingBonus": {
-        "_source": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt/3/2/Seite.080714.html",
+        "_source": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html",
+        "_status": "verifiziert 2026",
+        "_note": "Geschwisterstaffelung je Kind und Monat, für 2025–2027 unverändert.",
         "2": 8.60,
         "3": 21.10,
         "4": 32.10,
@@ -32,32 +30,58 @@
         "7": 63.10
     },
     "familienbonusPlus": {
-        "_source": "https://www.bmf.gv.at/themen/steuern/familien/familienbonus-plus.html",
+        "_source": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/uebersicht-steuerabsetzbetraege.html",
+        "_status": "verifiziert 2026",
+        "_note": "BMF: 'Jahre 2024 - 2026: maximal 2.000 Euro bzw. 700 Euro pro Jahr'.",
         "under18": 2000,
         "over18": 700
     },
     "kindermehrbetrag": 700,
-    "_kindermehrbetragSource": "https://www.bmf.gv.at/themen/steuern/familien/familienbonus-plus.html",
+    "_kindermehrbetragSource": "https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893",
+    "_kindermehrbetragStatus": "verifiziert 2026",
+    "_kindermehrbetragNote": "§ 33 Abs. 7 EStG: Differenz zwischen 700 € je Kind und der Tarif-Einkommensteuer; nur bei Anspruch auf AVAB/AEAB (oder geringem Partnereinkommen, nicht modelliert).",
     "alleinverdiener": {
-        "_source": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerinnenveranlagung/steuertarif-steuerabsetzbetraege/alleinverdiener-alleinerzieherabsetzbetrag.html",
-        "oneChild": 601,
-        "twoChildren": 813,
-        "additionalChild": 268,
-        "partnerIncomeLimit": 7284
+        "_source": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/uebersicht-steuerabsetzbetraege.html",
+        "_sourceLaw": "https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893",
+        "_status": "verifiziert 2026",
+        "oneChild": 612,
+        "twoChildren": 828,
+        "additionalChild": 273,
+        "partnerIncomeLimit": 7411
     },
     "sozialhilfe": {
-        "_source": "https://www.oesterreich.gv.at/themen/soziales/armut/2/Seite.1693914.html",
-        "_note": "Modelliert nach Wien/bundesweitem Sozialhilfe-Grundsatzgesetz 2025. Länder können abweichen (andere Länder rechnen Kinder teils degressiv).",
-        "single": 1209,
-        "couple": 1693,
-        "childSupplement": 326.43,
-        "_childSupplementNote": "Wien 2025: flacher Satz je minderjährigem Kind (2026 = 332,07). Wien staffelt Minderjährige NICHT degressiv.",
-        "housingSupplementRate": 0.30,
-        "_housingNote": "Wohnbedarf: bis zu 30% des Mindeststandards zusätzlich, in der Berechnung auf die tatsächliche Miete gedeckelt."
+        "_source": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf",
+        "_sourceLaw": "https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P9/LWI40017912",
+        "_status": "verifiziert 2026",
+        "_note": "Wiener Mindestsicherung, WMG-VO 2026 (LGBl. für Wien Nr. 72/2025). Die Mindeststandards ENTHALTEN einen Grundbetrag zur Deckung des Wohnbedarfs (25 %). Darüber hinaus gibt es Mietbeihilfe nach § 9 Abs. 3 WMG bis zur Mietbeihilfenobergrenze (die den Grundbetrag beinhaltet). Andere Bundesländer weichen ab; die App verwendet die Wiener Werte für alle Länder.",
+        "single": 1229.89,
+        "singleHousingBase": 307.47,
+        "couplePerPerson": 860.92,
+        "couplePerPersonHousingBase": 215.23,
+        "couple": 1721.84,
+        "childSupplement": 332.07,
+        "childHousingBase": 83.02,
+        "_childSupplementNote": "Wien: flacher Mindeststandard je minderjährigem Kind (§ 1 Abs. 12 WMG-VO 2026), nicht degressiv.",
+        "mietbeihilfeObergrenze": {
+            "_source": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf",
+            "_status": "verifiziert 2026",
+            "_note": "§ 2 Abs. 1 WMG-VO 2026; Index = Anzahl Kinder (1..10, 10 = zehn oder mehr).",
+            "single": 667.78,
+            "singleParent": [776.06, 875.68, 975.30, 1074.92, 1174.54, 1274.16, 1373.78, 1473.41, 1562.15, 1648.85],
+            "couple": 899.31,
+            "coupleWithChildren": [986.01, 1072.71, 1159.41, 1246.11, 1332.81, 1419.51, 1506.21, 1592.91, 1679.61, 1766.31]
+        },
+        "wiedereinsteigerFreibetragRate": 0.35,
+        "_wiedereinsteigerSource": "https://ris.bka.gv.at/eli/bgbl/i/2019/41/P7/NOR40269822",
+        "_wiedereinsteigerNote": "§ 7 Abs. 6 Sozialhilfe-Grundsatzgesetz: bis zu 35 % des Nettoeinkommens, höchstens 12 Monate.",
+        "_notCountedSource": "https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P10/LWI40017624",
+        "_notCountedNote": "Nicht angerechnet: Familienbeihilfe, Kinderabsetzbetrag, Familienbonus Plus, AVAB/AEAB (§ 10 Abs. 6 Z 1 WMG; bundesweit § 7 Abs. 4 SH-GG)."
     },
     "wohnbeihilfe": {
         "vienna": {
-            "_source": "https://www.wien.gv.at/wohnen/wohnbaufoerderung/wohnbeihilfe/",
+            "_source": "https://www.wien.gv.at/wohnen/wohnbeihilfe-wohnungsaufwand-ahs-info",
+            "_status": "teilweise verifiziert 2026",
+            "_note": "8,67 €/m² und Mindesteinkommen 2026 verifiziert (wien.gv.at). Höchsteinkommen (incomeLimits) und angemessene Nutzflächen: 2026 nicht verifiziert, unverändert. Zumutbarer Wohnungsaufwand pauschal 25 % = Vereinfachung (Befund D, offen). Keine Wohnbeihilfe bei Bezug von Mindestsicherung (https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag).",
             "name": "Wien",
             "incomeLimits": {
                 "1": 1693.60,
@@ -65,6 +89,14 @@
                 "3": 2157.60,
                 "4": 2450.00,
                 "5": 2750.00
+            },
+            "minIncome": {
+                "_source": "https://www.wien.gv.at/wohnen/wohnbeihilfe-haushaltseinkommen-ahs-info",
+                "_status": "verifiziert 2026",
+                "applicant": 1229.89,
+                "partner": 491.95,
+                "minorChild": 332.07,
+                "adultChild": 922.42
             },
             "appropriateSize": {
                 "1": 60,
@@ -76,7 +108,9 @@
             "minHousingCostPercent": 0.25
         },
         "steiermark": {
-            "_source": "https://www.soziales.steiermark.at/cms/beitrag/12916037/5460/",
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001326",
+            "_status": "teilweise verifiziert 2026",
+            "_note": "maxRentSubsidy (Höchstbeträge 1–5 Personen) entspricht der StWUG-DVO, Fassung 29.11.2026. incomeLimits: 2026 nicht verifiziert — die DVO kennt stattdessen eine Obergrenze von 1.680,00 € und eine Untergrenze von 1.308,39 € für das gewichtete Haushaltseinkommen (§ 4 Abs. 4 StWUG) sowie Freibeträge für Minderjährige (130/175/220 €). Das Rechenverfahren der App ist eine Näherung (Befund E, offen).",
             "name": "Steiermark",
             "incomeLimits": {
                 "1": 1270.00,
@@ -87,6 +121,8 @@
                 "6": 2953.60,
                 "7": 3052.00
             },
+            "officialWeightedIncomeUpperLimit": 1680.00,
+            "officialWeightedIncomeLowerLimit": 1308.39,
             "weightingFactors": {
                 "household": 0.5,
                 "adult": 0.5,
@@ -104,6 +140,8 @@
         },
         "upperAustria": {
             "_source": "https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm",
+            "_status": "2026 nicht verifiziert",
+            "_note": "Richtwerte für das generische Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Oberösterreich",
             "incomeLimits": {
                 "1": 1451.40,
@@ -122,8 +160,9 @@
             "minHousingCostPercent": 0.20
         },
         "lowerAustria": {
-            "_source": "https://www.noe.gv.at/noe/Wohnen/Wohnbeihilfe.html",
-            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung",
+            "_source": "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html",
+            "_status": "2026 nicht verifiziert",
+            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Niederösterreich",
             "incomeLimits": {
                 "1": 1500.00,
@@ -137,9 +176,10 @@
             "minHousingCostPercent": 0.25
         },
         "salzburg": {
-            "_source": "https://www.salzburg.gv.at/themen/bauen-wohnen/wohnen/wohnbeihilfe",
+            "_source": "https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe",
+            "_status": "teilweise verifiziert 2026",
+            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. €/m²-Richtwerte 2026 verifiziert; Einkommensgrenzen/Deckel sind Richtwerte (Befund E, offen), unverändert aus Rechenstand 2025.",
             "name": "Salzburg",
-            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung",
             "incomeLimits": {
                 "1": 1400.00,
                 "2": 2000.00,
@@ -147,13 +187,16 @@
                 "4": 2700.00,
                 "5": 3000.00
             },
-            "maxRatePerSqm": 12.45,
-            "maxRatePerSqmRural": 11.06,
+            "maxRatePerSqm": 12.57,
+            "maxRatePerSqmRural": 11.17,
+            "_maxRatePerSqmNote": "Richtwerte inkl. Aufschlag per 1. April 2026 (Stadt Salzburg u. a. 12,57 €/m², sonstige Gemeinden 11,17 €/m²), verifiziert auf salzburg.gv.at. Übrige Werte nicht verifiziert.",
             "maxBenefit": 350,
             "minHousingCostPercent": 0.25
         },
         "tyrol": {
-            "_source": "https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/wohnbeihilfe/",
+            "_source": "https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/",
+            "_status": "2026 nicht verifiziert",
+            "_note": "Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Tirol",
             "incomeLimits": {
                 "1": 1300.00,
@@ -174,8 +217,9 @@
         },
         "vorarlberg": {
             "_source": "https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe",
+            "_status": "2026 nicht verifiziert",
+            "_note": "Individuelle Berechnung. Richtwerte (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Vorarlberg",
-            "_note": "Individuelle Berechnung, Vermögensfreibetrag €15.000 für 1 Person + €5.000 je weitere",
             "incomeLimits": {
                 "1": 1500.00,
                 "2": 2200.00,
@@ -190,6 +234,8 @@
         },
         "carinthia": {
             "_source": "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH",
+            "_status": "2026 nicht verifiziert",
+            "_note": "Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
             "name": "Kärnten",
             "incomeLimits": {
                 "1": 1800.00,
@@ -211,8 +257,9 @@
             "noContributionBelow": 1000
         },
         "burgenland": {
-            "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe/",
-            "_note": "Sehr hohe Jahres-Einkommensgrenzen (€48.400 für 1 Person/Jahr), basiert auf Nettomiete",
+            "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
+            "_status": "teilweise verifiziert 2026",
+            "_note": "maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E, offen). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).",
             "name": "Burgenland",
             "incomeLimits": {
                 "1": 1400.00,
@@ -228,78 +275,88 @@
         }
     },
     "childcareCosts": {
-        "_note": "Durchschnittswerte für Ganztagsbetreuung inkl. Essen. Tatsächliche Kosten variieren stark nach Gemeinde, Einkommen und Einrichtung.",
+        "_note": "Durchschnittswerte pro Kind und Monat. Tatsächliche Kosten variieren stark nach Gemeinde, Einkommen und Einrichtung.",
         "vienna": {
-            "_source": "https://www.wien.gv.at/bildung/kindergarten/foerderungen/essen.html",
+            "_source": "https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten",
+            "_status": "verifiziert 2026",
             "halfDay": 0,
             "fullDay": 0,
-            "meals": 85,
+            "meals": 99.49,
             "name": "Wien",
-            "_note": "Betreuung gratis, nur Essensgeld €84,85/Monat (ab 2026: €94)"
+            "_note": "Städtische Kindergärten beitragsfrei; Essen ab September 2026: 99,49 €/Monat (Befreiung über MA 11 möglich)."
         },
         "burgenland": {
-            "_source": "https://www.burgenland.at/themen/familie/kinderbetreuung/",
+            "_source": "https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 0,
             "meals": 70,
             "name": "Burgenland",
-            "_note": "Öffentliche Kindergärten beitragsfrei seit 2019"
+            "_note": "Öffentliche Kindergärten beitragsfrei seit 2019; Essensbeitrag Schätzwert."
         },
         "carinthia": {
             "_source": "https://www.ktn.gv.at/Themen-AZ/Details?thema=113",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 0,
             "meals": 75,
             "name": "Kärnten",
-            "_note": "Betreuung seit 2023 kostenfrei, nur Verpflegung + Material"
+            "_note": "Betreuung seit 2023 kostenfrei, nur Verpflegung + Material (Schätzwert)."
         },
         "steiermark": {
-            "_source": "https://www.graz.at/cms/beitrag/10034082/7757922/Eltern_und_Elternbeitraege.html",
+            "_source": "https://www.graz.at/cms/beitrag/10460440/9229453/Elternfoerderung_Kinderkrippen_Kindergaerten_Horte.html",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 294,
             "meals": 110,
             "name": "Steiermark",
-            "_note": "Sozial gestaffelt nach Einkommen, Beispiel: Ganztagsplatz privat ~€294/Monat"
+            "_note": "Sozial gestaffelt nach Einkommen, Beispiel: Ganztagsplatz privat ~294 €/Monat."
         },
         "upperAustria": {
             "_source": "https://www.land-oberoesterreich.gv.at/kinderbetreuung.htm",
+            "_sourceStatus": "Quelle liefert HTTP 404 (Link-Check 2026-11-29); kein gleichwertiger offizieller Ersatz gefunden",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 73,
             "meals": 70,
             "name": "Oberösterreich",
-            "_note": "Vormittag gratis ab 30 Monate, Nachmittag einkommensabhängig"
+            "_note": "Vormittag gratis ab 30 Monate, Nachmittag einkommensabhängig."
         },
         "lowerAustria": {
             "_source": "https://www.noe.gv.at/noe/Kinderbetreuung/Kinderbetreuung.html",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 217,
             "meals": 64,
             "name": "Niederösterreich",
-            "_note": "Vormittag bis 13 Uhr gratis, Nachmittag ~€217/Monat lt. AK"
+            "_note": "Vormittag bis 13 Uhr gratis, Nachmittag ~217 €/Monat lt. AK."
         },
         "tyrol": {
-            "_source": "https://www.tirol.gv.at/gesellschaft-soziales/kinder-und-jugendhilfe/kinderbetreuung/",
+            "_source": "https://www.tirol.gv.at/bildung/elementarbildung/wissenswertes-fuer-eltern/",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 53,
             "meals": 88,
             "name": "Tirol",
-            "_note": "Innsbruck Ganztag €52,50-60/Monat, Essen €4,40/Tag"
+            "_note": "Innsbruck Ganztag 52,50–60 €/Monat, Essen 4,40 €/Tag."
         },
         "salzburg": {
-            "_source": "https://www.stadt-salzburg.at/kinderbetreuung/",
+            "_source": "https://www.stadt-salzburg.at/kinderbildungundkinderbetreuung",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 0,
             "fullDay": 113,
             "meals": 80,
             "name": "Salzburg",
-            "_note": "20h/Woche vom Land übernommen (€113), jede Stunde darüber €0,40-0,80"
+            "_note": "20 h/Woche vom Land übernommen (113 €), jede Stunde darüber 0,40–0,80 €."
         },
         "vorarlberg": {
             "_source": "https://vorarlberg.at/kinderbetreuung",
+            "_status": "2026 nicht verifiziert",
             "halfDay": 49,
             "fullDay": 100,
             "meals": 140,
             "name": "Vorarlberg",
-            "_note": "Kernzeit 3-4-Jährige ~€45-49/Monat, 5-Jährige Kernzeit gratis"
+            "_note": "Kernzeit 3–4-Jährige ~45–49 €/Monat, 5-Jährige Kernzeit gratis."
         }
     }
 }

@@ -90,13 +90,15 @@ const PovertyTrapPage = {
     },
 
     calculateScenario(values) {
-        const taxResult = TaxCalculator.calculateMonthlyNet(values.monthlyGross || 0);
+        const taxResult = TaxCalculator.calculateMonthlyNet(values.monthlyGross || 0, { federalState: values.federalState });
         const benefits = BenefitsCalculator.calculateAllBenefits({
             ...values,
             monthlyNet: taxResult.netLaufend,
             combinedMonthlyNet: taxResult.netLaufend,
             partnerNetIncome: 0,
-            annualTax: taxResult.annualTax
+            annualTax: taxResult.annualTax,
+            annualTaxLaufend: taxResult.annualTaxLaufend,
+            tariffTax: taxResult.tariffTax
         });
 
         return { taxResult, benefits };
@@ -178,6 +180,12 @@ const PovertyTrapPage = {
     }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-    PovertyTrapPage.init();
-});
+if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        PovertyTrapPage.init();
+    });
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = PovertyTrapPage;
+}

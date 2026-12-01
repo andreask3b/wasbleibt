@@ -1,0 +1,28 @@
+# Vorbereitete GitHub-Actions-CI. Nach .github/workflows/ci.yml verschieben, sobald ein Token mit "workflow"-Scope verfügbar ist
+# (der Push mit dem aktuellen Token wurde von GitHub abgelehnt).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check (all JS files)
+        run: for f in js/*.js scripts/*.mjs scripts/lib/*.mjs; do node --check "$f"; done
+      - name: Internal link check
+        run: node scripts/check-internal-links.mjs
+      - name: Tests (zero dependencies, node:test)
+        run: npm test

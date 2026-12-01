@@ -30,7 +30,7 @@ const ChartManager = {
         const points = [];
 
         for (let gross = 0; gross <= maxGross; gross += step) {
-            const taxResult = TaxCalculator.calculateMonthlyNet(gross);
+            const taxResult = TaxCalculator.calculateMonthlyNet(gross, { federalState: situation.federalState });
             let partnerTaxResult = null;
             let partnerNetIncome = 0;
             // Monatsansicht: echtes laufendes Netto wie auf der Lohnabrechnung
@@ -38,7 +38,7 @@ const ChartManager = {
             let combinedMonthlyNet = taxResult.netLaufend;
 
             if (situation.familyStatus === 'married' && situation.partnerIncome > 0) {
-                partnerTaxResult = TaxCalculator.calculateMonthlyNet(situation.partnerIncome);
+                partnerTaxResult = TaxCalculator.calculateMonthlyNet(situation.partnerIncome, { federalState: situation.federalState });
                 partnerNetIncome = partnerTaxResult.netLaufend;
                 combinedMonthlyNet = taxResult.netLaufend + partnerTaxResult.netLaufend;
             }
@@ -49,7 +49,9 @@ const ChartManager = {
                 monthlyNet: taxResult.netLaufend,
                 partnerNetIncome,
                 combinedMonthlyNet,
-                annualTax: taxResult.annualTax
+                annualTax: taxResult.annualTax,
+                annualTaxLaufend: taxResult.annualTaxLaufend,
+                tariffTax: taxResult.tariffTax
             });
 
             points.push({

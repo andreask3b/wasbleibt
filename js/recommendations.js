@@ -162,7 +162,7 @@ const RecommendationsManager = {
         let combinedMonthlyNet = taxResult.netLaufend;
 
         if (formData.familyStatus === 'married' && formData.partnerIncome > 0) {
-            const partnerTaxResult = TaxCalculator.calculateMonthlyNet(formData.partnerIncome);
+            const partnerTaxResult = TaxCalculator.calculateMonthlyNet(formData.partnerIncome, { federalState: formData.federalState });
             partnerNetIncome = partnerTaxResult.netLaufend;
             combinedMonthlyNet += partnerTaxResult.netLaufend;
         }
@@ -172,7 +172,9 @@ const RecommendationsManager = {
             monthlyNet: taxResult.netLaufend,
             partnerNetIncome,
             combinedMonthlyNet,
-            annualTax: taxResult.annualTax
+            annualTax: taxResult.annualTax,
+            annualTaxLaufend: taxResult.annualTaxLaufend,
+            tariffTax: taxResult.tariffTax
         });
 
         return formData.wiedereinsteiger
