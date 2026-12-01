@@ -111,14 +111,43 @@ test('Keine Drittanbieter-Skripte/Styles/Fonts', () => {
     }
 });
 
-test('Impressum/Datenschutz: Platzhalter klar markiert, keine erfundenen Personendaten', () => {
+test('Impressum/Datenschutz: ausgefüllt, ohne Platzhalter, ohne Adresse oder Telefon', () => {
+    for (const page of htmlPages()) {
+        const html = readPage(page);
+        assert.ok(!html.includes('[[BITTE ERGÄNZEN'), `${page}: Platzhalter`);
+        assert.ok(!html.includes('noch nicht vollständig'), `${page}: Hinweis unvollständig`);
+    }
+
+    const impressum = textOf(readPage('impressum.html'));
+    has(impressum, 'Andreas Keber', 'Impressum: Name');
+    has(impressum, 'Graz', 'Impressum: Wohnort');
+    has(impressum, 'andreask3b@gmail.com', 'Impressum: E-Mail');
+    has(impressum, '§ 25 MedienG', 'Impressum: Offenlegung');
+
+    const datenschutz = textOf(readPage('datenschutz.html'));
+    has(datenschutz, 'Andreas Keber', 'Datenschutz: Name');
+    has(datenschutz, 'Graz', 'Datenschutz: Ort');
+    has(datenschutz, 'andreask3b@gmail.com', 'Datenschutz: E-Mail');
+    has(datenschutz, 'Art. 6 Abs. 1 lit. f DSGVO', 'Datenschutz: Rechtsgrundlage');
+
+    const streetRe = /\b(?:Straße|Strasse|Gasse|Allee|Ring|Platz \d|Weg \d|Nr\.|Hausnummer)\b/i;
+    const phoneLabelRe = /\b(?:Tel\.|Telefon|Mobil|Handy|Fax)\b/i;
+    const phoneNumRe = /(?:\+43|0043)\s?\d/;
     for (const page of ['impressum.html', 'datenschutz.html']) {
         const text = textOf(readPage(page));
-        has(text, 'noch nicht vollständig', page);
-        has(text, '[[BITTE ERGÄNZEN', page);
-        assert.ok(!/@[a-z0-9-]+\.[a-z]{2,}/i.test(text), `${page}: enthält eine E-Mail-Adresse`);
+        assert.ok(!streetRe.test(text), `${page}: Straßenmuster`);
+        assert.ok(!phoneLabelRe.test(text), `${page}: Telefonbezeichnung`);
+        assert.ok(!phoneNumRe.test(text), `${page}: Telefonnummer`);
     }
-    assert.ok(!/Andreas/.test(readPage('index.html')), 'index.html: Personenname im Footer');
+
+    for (const page of htmlPages()) {
+        if (page === 'impressum.html' || page === 'datenschutz.html') continue;
+        const html = readPage(page);
+        assert.ok(!/Andreas(?:\s+Keber)?/.test(html), `${page}: Personenname`);
+        assert.ok(!/andreask3b@gmail\.com/.test(html), `${page}: E-Mail`);
+        assert.match(html, /impressum\.html/, `${page}: Footer-Link Impressum`);
+        assert.match(html, /datenschutz\.html/, `${page}: Footer-Link Datenschutz`);
+    }
 });
 
 test('og-image.png existiert und ist 1200×630', () => {
