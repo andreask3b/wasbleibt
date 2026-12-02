@@ -165,3 +165,4 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
 - AVAB-Partnergrenze: Partner-„Einkünfte“ werden als Monatsbrutto × 12 angenähert (unverändert).
 - Wohnbeihilfe außerhalb Wien/Steiermark: Näherung, ungeprüft (Punkt E).
 - Kinderbetreuung: landesweite Regeln belegt, Gemeinde-/Trägerbeiträge und Essen Schätzwerte (ungeprüft).
+- Tirol: Freibetrag 35 % nach TMSG § 15 Abs. 3 lit. a auch dauerhaft für erwerbstätige Alleinerziehende mit Kind bis zum Ende des Pflichtschulalters; im Modell nur mit Wiedereinsteiger-Haken (konservativ).

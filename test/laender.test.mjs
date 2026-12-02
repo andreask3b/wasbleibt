@@ -2,7 +2,7 @@
 // the sourced values match the official texts; berechnungen.html shows the same status and sources.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BenefitsCalculator as B, data, readPage, textOf, sectionById, euro, runScenario } from './helpers.mjs';
+import { BenefitsCalculator as B, data, readPage, textOf, sectionById, euro, round2, runScenario } from './helpers.mjs';
 
 const OFFICIAL = /^https:\/\/([a-z0-9-]+\.)*(gv\.at|bka\.gv\.at|wien\.gv\.at|steiermark\.at|burgenland\.at|ktn\.gv\.at|noe\.gv\.at|salzburg\.gv\.at|tirol\.gv\.at|vorarlberg\.at|statistik\.at)\//;
 const CATEGORIES = ['sozialhilfe', 'wohnbeihilfe', 'kinderbetreuung'];
@@ -177,4 +177,60 @@ test('Länder-Sozialhilfe: Beträge laut Landesquellen 2026', () => {
     assert.deepEqual(sl.salzburg.minorRates, [307.47]);
     assert.deepEqual(sl.carinthia.minorRates, [258.28]);
     assert.deepEqual(sl.burgenland.minorRates, [282.87]);
+});
+
+test('Wien Wohnbeihilfe: Übergröße nach § 8 Abs. 1 WrWbG (Auslegung: anteilige Kosten)', () => {
+    const base = { householdSize: 1, numAdults: 1, numChildren: 0, childrenAges: [], monthlyNetIncome: 1300 };
+    const oversize = B.calculateWohnbeihilfeVienna({ ...base, monthlyRent: 700, apartmentSize: 100 });
+    // 700 × 60/100 = 420 (unter dem Höchstsatz 60 × 8,76 = 525,60)
+    assert.equal(oversize.assessableHousingCost, 420);
+    assert.equal(oversize.amount, 211.09);
+    const capped = B.calculateWohnbeihilfeVienna({ ...base, monthlyRent: 1000, apartmentSize: 100 });
+    // 1.000 × 60/100 = 600, daher Höchstsatz 525,60
+    assert.equal(capped.assessableHousingCost, 525.6);
+    assert.equal(capped.amount, 316.69);
+});
+
+test('Wien: Wechsel zwischen Wohnbeihilfe und Mindestsicherung (§ 3 Abs. 5 WrWbG)', () => {
+    const couple = runScenario({
+        monthlyGross: 3000, familyStatus: 'married', partnerIncome: 0, monthlyRent: 900,
+        apartmentSize: 75, children: [{ age: 2 }], childrenAges: [2], federalState: 'vienna', housingType: 'rent'
+    });
+    assert.equal(couple.benefits.wohnbeihilfe.amount, 395.21);
+    assert.equal(couple.benefits.sozialhilfe.amount, 0);
+    assert.equal(couple.benefits.sozialhilfe.excludedBy, 'wohnbeihilfe');
+    assert.equal(round2(couple.benefits.disposableIncome), 2091.01);
+
+    // 1 Person, 1.500 € brutto, 600 € Miete, 120 m²: beide Leistungen wären positiv, MS ist höher
+    const aloneWbh = B.calculateWohnbeihilfeVienna({
+        householdSize: 1, numAdults: 1, numChildren: 0, childrenAges: [],
+        monthlyNetIncome: 1269.45, monthlyRent: 600, apartmentSize: 120
+    });
+    const aloneSh = B.calculateSozialhilfe({ householdSize: 1, numChildren: 0, monthlyNetIncome: 1269.45, monthlyRent: 600 });
+    assert.equal(aloneWbh.amount, 112.48);
+    assert.equal(aloneSh.amount, 252.97);
+    assert.ok(aloneSh.amount > aloneWbh.amount);
+    const msWins = runScenario({
+        monthlyGross: 1500, familyStatus: 'single', monthlyRent: 600, apartmentSize: 120,
+        federalState: 'vienna', housingType: 'rent'
+    });
+    assert.equal(msWins.benefits.sozialhilfe.amount, 252.97);
+    assert.equal(msWins.benefits.wohnbeihilfe.amount, 0);
+    assert.equal(msWins.benefits.wohnbeihilfe.reason, 'Kein Anspruch bei Bezug von Mindestsicherung');
+});
+
+test('Tirol und Vorarlberg: Kinder- und AE-Sätze = Prozentsätze × 1.229,89 €', () => {
+    const sl = data.sozialhilfeLaender;
+    const r = x => Math.round(x * 100) / 100;
+    const az = 1229.89;
+    assert.equal(sl.tyrol.minorRatesMode, 'byCount');
+    assert.deepEqual(sl.tyrol.minorRates, [0.30, 0.25, 0.21, 0.17, 0.14, 0.12].map(p => r(az * p)));
+    assert.deepEqual(sl.tyrol.singleParentSupplement, [0.10, 0.075, 0.05, 0.03].map(p => r(az * p)));
+    assert.equal(sl.vorarlberg.minorRatesMode, 'byRank');
+    assert.deepEqual(sl.vorarlberg.minorRates, [0.32, 0.32, 0.32, 0.22, 0.22, 0.22, 0.17].map(p => r(az * p)));
+    assert.deepEqual(sl.vorarlberg.singleParentSupplement, [r(az * 0.03)]);
+    const vbg = B.calculateSozialhilfeLand({
+        numChildren: 4, monthlyNetIncome: 0, monthlyRent: 0, familyStatus: 'single'
+    }, 'vorarlberg');
+    assert.equal(vbg.maxEntitlement, 2828.75);
 });
