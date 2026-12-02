@@ -35,7 +35,8 @@ export function runScenario(s) {
         combinedMonthlyNet: combined,
         annualTax: t.annualTax,
         annualTaxLaufend: t.annualTaxLaufend,
-        tariffTax: t.tariffTax
+        tariffTax: t.tariffTax,
+        ...BenefitsCalculator.incomeFacts(t, partner)
     });
     return { tax: t, partner, benefits };
 }

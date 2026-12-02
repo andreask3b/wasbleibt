@@ -1,0 +1,196 @@
+# Länderwerte 2026: Belegstand je Bundesland
+
+**Stand:** 2026-12-02 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+`wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
+
+Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
+verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel belegt, Rest im Label als ungeprüft
+ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
+Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
+Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
+Alle unten genannten URLs lieferten am 2026-12-02 HTTP 200.
+
+## Übersicht
+
+| Land | Sozialhilfe | Wohnbeihilfe | Kinderbetreuung |
+|---|---|---|---|
+| Wien | belegt: belegt (WMG-VO 2026) | belegt: belegt (WrWbG) | belegt: belegt (städtische Kindergärten) |
+| Steiermark | belegt: Sozialunterstützung belegt (StSUG-DVO 2026) | belegt: Wohnunterstützung belegt (StWUG-DVO) | teilweise: Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft |
+| Niederösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
+| Oberösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
+| Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
+| Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
+| Vorarlberg | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
+| Kärnten | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
+| Burgenland | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft |
+
+## Details und Quellen je Land
+
+### Wien
+
+- **Sozialhilfe** (belegt): belegt (WMG-VO 2026)
+  - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf>
+- **Wohnbeihilfe** (belegt): belegt (WrWbG)
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000697>
+  - <https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag>
+  - <https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf>
+- **Kinderbetreuung** (belegt): belegt (städtische Kindergärten)
+  - <https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten>
+
+  Sozialhilfe: Wiener Mindestsicherung, WMG-VO 2026 (LGBl. für Wien Nr. 72/2025). Die Mindeststandards ENTHALTEN einen Grundbetrag zur Deckung des Wohnbedarfs (25 %). Darüber hinaus gibt es Mietbeihilfe nach § 9 Abs. 3 WMG bis zur Mietbeihilfenobergrenze (die den Grundbetrag beinhaltet). Gilt nur für Wien; die übrigen Länder stehen in sozialhilfeLaender.
+
+  Wohnbeihilfe: Wiener Wohnbeihilfegesetz (WrWbG, LGBl. für Wien Nr. 65/2025): Mindest- und Höchsthaushaltseinkommen (§ 4), angemessene Nutzfläche (§ 6 Abs. 1), Höchstsatz je m² (§ 6 Abs. 4), Nullzumutbarkeitsgrenze und Zumutbarkeitsstufen (§ 7 Abs. 7), Höhe (§ 8). Keine Wohnbeihilfe bei Bezug von Mindestsicherung (§ 3 Abs. 5). Mindeststandard = § 8 Abs. 2 Z 1 WMG (WMG-VO 2026). Nicht modelliert: Erhöhung auf 90 % bei Menschen mit Behinderung, Altverträge > 20 Jahre, fiktiver Unterhalt.
+
+  Kinderbetreuung: Städtische Kindergärten beitragsfrei; Essen ab September 2026: 99,49 €/Monat (Befreiung über MA 11 möglich).
+
+### Steiermark
+
+- **Sozialhilfe** (belegt): Sozialunterstützung belegt (StSUG-DVO 2026)
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001661>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001656>
+  - <https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/>
+- **Wohnbeihilfe** (belegt): Wohnunterstützung belegt (StWUG-DVO)
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001326>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001325>
+- **Kinderbetreuung** (teilweise): Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft
+  - <https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/>
+  - <https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf>
+  - <https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf>
+
+  Sozialhilfe: Höchstsatz 1.168,40 € ab 1.2.2026 (StSUG-DVO § 3 idF LGBl. Nr. 11/2026; 95 % des Netto-Ausgleichszulagenrichtsatzes, StSUG § 8 Abs. 2). Prozentsätze StSUG § 8 Abs. 3; Wohnanteil 40 % (§ 8 Abs. 5) plus Wohnkostenpauschale bis 15 % (§ 8 Abs. 6), höchstens die tatsächlichen Wohnkosten (§ 8 Abs. 7). Einkommen: Jahresnetto inkl. Sonderzahlungen / 12 (DVO § 2 Abs. 1). Wiedereinsteiger-Freibetrag 35 %, höchstens 20 % des Höchstsatzes (StSUG § 7 Abs. 4). Keine Wohnunterstützung neben Sozialunterstützung (StWUG § 2 Abs. 8). Jänner 2026 galt noch der Wert idF LGBl. Nr. 94/2025 (nicht modelliert).
+
+  Wohnbeihilfe: StWUG § 4 (Gewichtung, Begrenzung mit Wohnungskosten) und StWUG-DVO (Fassung 2.12.2026): Einkommen § 1/§ 2 (Jahresnetto inkl. Sonderzahlungen / 12, Steuer vor Absetzbeträgen, Familienbeihilfe zählt, Freibeträge 130/175/220 € je minderjährigem Kind), Obergrenze 1.680,00 €/Untergrenze 1.308,39 € (§ 4, ab 1.1.2026), Höchstbeträge § 5, Formel § 6. Keine Förderung bei Anspruch auf Sozialunterstützung (StWUG § 2 Abs. 8) und bis 10 € (StWUG § 5 Abs. 2). Die Höchstbeträge im StWUG § 4 Abs. 6 (188,25 € …) sind älter; maßgeblich ist DVO § 5 (seit 1.1.2025). Nicht modelliert: erhöhte Familienbeihilfe/Behinderung (Gewicht 0,8), Vermögen.
+
+  Kinderbetreuung: Sozial gestaffelte Elternbeiträge des Landes Steiermark, Kinderbetreuungsjahr 2026/27 (14.9.2026–12.9.2027), gelten, wenn der Träger die Sozialstaffel anwendet. Stufe nach monatlichem Familiennetto ohne 13./14. Bezug und ohne Familienbeihilfe/KAB; Rückstufung um eine Stufe je weiterem Kind mit Familienbeihilfe. Halbtags = Tabelle 5–6 h, ganztags = Tabelle 9–10 h; verpflichtendes Kindergartenjahr (Alter 5) bis 6 h täglich beitragsfrei. Essensbeitrag: Schätzwert, 2026 nicht verifiziert (Sache des Trägers).
+
+### Niederösterreich
+
+- **Sozialhilfe** (belegt): belegt
+  - <https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&Gesetzesnummer=20001239>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html>
+- **Kinderbetreuung** (teilweise): Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft
+  - <https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html>
+  - <https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html>
+
+  Sozialhilfe: Richtsätze 2026 laut Land NÖ; NÖ SAG § 14: Wohnanteil 40 % (bei Eigentum 20 %), Kürzung bei geringerem Wohnaufwand oder bedarfsdeckender Wohnbeihilfe/Wohnzuschuss (§ 14 Abs. 2). Freibetrag 35 % des Erwerbsnettos nach Sozialhilfebezug (NÖ SAG § 15a).
+
+  Wohnbeihilfe: Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+
+  Kinderbetreuung: NÖ: Landeskindergarten (ab 2 Jahren) Mo–Fr 7–13 Uhr kostenlos; unter 3 Jahren in Tagesbetreuungseinrichtungen über den NÖ Kinderbetreuungsbeitrag ebenfalls vormittags beitragsfrei (vor 7/nach 13 Uhr: 55,58–200,11 €/Monat ab März 2026, Förderrichtlinie). Kindergarten-Nachmittag und Mittagessen legt die Gemeinde fest – Ganztags- und Essensbetrag sind Schätzwerte, ungeprüft.
+
+### Oberösterreich
+
+- **Sozialhilfe** (belegt): belegt
+  - <https://www.land-oberoesterreich.gv.at/23004.htm>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001049>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm>
+- **Kinderbetreuung** (teilweise): bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000460>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001301>
+
+  Sozialhilfe: Richtsätze 2026 laut Land OÖ (Oö. SOHAG § 7). Ohne oder mit geringeren Wohnkosten Kürzung um bis zu 25 % (§ 7 Abs. 9). Wohnbeihilfe zählt als Leistung Dritter (§ 9 Abs. 2). Freibetrag 35 %, höchstens 20 % des Netto-AZ-Richtsatzes = 245,98 € (§ 9 Abs. 4).
+
+  Wohnbeihilfe: Richtwerte für das generische Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+
+  Kinderbetreuung: Oö. KBBG § 3 Abs. 3a: Krabbelstube und Kindergarten bis 13 Uhr beitragsfrei. Nachmittag: Oö. Elternbeitragsverordnung 2024 § 5: 3 % der Berechnungsgrundlage (Familien-Bruttoeinkommen/14, minus 200 € je weiterem Kind), Basis mindestens 50 €/höchstens 128 € pro Monat, ab 2025/26 nach VPI valorisiert – die valorisierten Beträge sind nicht amtlich veröffentlicht gefunden, daher bleibt der Ganztagsbetrag ein Schätzwert, ungeprüft. Verpflegung ist nicht im Elternbeitrag enthalten (Träger) – Schätzwert, ungeprüft.
+
+### Salzburg
+
+- **Sozialhilfe** (belegt): belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt)
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001585>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000685>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe>
+- **Kinderbetreuung** (teilweise): ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft
+  - <https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf>
+
+  Sozialhilfe: Kundmachung der Richtsätze 2026 (LGBl. Nr. 124/2025). Sbg. SUG § 11: Wohngrundbetrag 40 % der Richtsätze, bei höheren Wohnkosten erweiterter Wohngrundbetrag bis 70 %, Kürzung bei geringerem Wohnbedarf. Die regionale Obergrenze (höchstzulässiger Wohnungsaufwand, Verordnung) ist nicht modelliert – sie kann niedriger sein. Erwerbsfreibetrag (§ 6 Abs. 4): 110,69 € bis 20 Wochenstunden, 221,38 € darüber; das Modell nimmt über 20 Stunden an.
+
+  Wohnbeihilfe: Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. €/m²-Richtwerte 2026 verifiziert; Einkommensgrenzen/Deckel sind Richtwerte (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft), unverändert aus Rechenstand 2025.
+
+  Kinderbetreuung: Land Salzburg: ab 3 Jahren (Stichtag 1.9.) übernimmt das Land den Elternbeitrag für 20 Wochenstunden; unter 3 keine Beitragsfreiheit. Rahmen für Ganztagsbeiträge ohne Verpflegung ab 1.9.2026: unter 3 Jahren 85–440 €, ab 3 Jahren höchstens 360 € (Gemeinde) bzw. 440 € (privat); die konkrete Höhe legt der Träger fest – Ganztags- und Essensbetrag sind Schätzwerte, ungeprüft. Halbtags für unter 3-Jährige ungeprüft.
+
+### Tirol
+
+- **Sozialhilfe** (belegt): belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt)
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000455>
+  - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html>
+  - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/>
+- **Kinderbetreuung** (teilweise): 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft
+  - <https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/>
+
+  Sozialhilfe: TMSG idF ab 1.7.2026: Bemessungsgrundlage § 5a (100/70 %, Kinder 30/25/21/17/14/12 %), Lebensunterhalt 60 % (§ 5b), Wohnen nach tatsächlichem Aufwand plus 15-%-Pauschale, höchstens 70 % der Bemessungsgrundlage (§ 5c), Alleinstehende höchstens 825 € (LGBl. Nr. 45/2026 § 1 Abs. 2), Zuschläge Alleinerziehende 10/7,5/5/3 % (§ 5d). Ausgangsbetrag 2026: 1.229,89 € (LGBl. Nr. 98/2025); Euro-Beträge daraus abgeleitet. Die bezirksweisen Höchstbeträge (Anlage zu LGBl. Nr. 45/2026) sind nicht modelliert; der Rechner nimmt die gesetzliche Obergrenze von 70 % an (in vielen Bezirken niedriger). Mietzins-/Wohnbeihilfe mindert die Wohnleistung. Freibetrag 35 %, höchstens 35 % des Ausgangsbetrags. Jänner–Juni 2026 galt das alte System (nicht modelliert).
+
+  Wohnbeihilfe: Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+
+  Kinderbetreuung: Tiroler Gratis-Kindergarten: halbtags (20 Wochenstunden) kostenlos für 4- und 5-Jährige. Für jüngere Kinder, Ganztag und Essen legt der Erhalter die Beiträge fest (Krippe: unverbindlicher Richtwert 1,20 €/Stunde ab 2026/27) – Halbtag unter 4 Jahren, Ganztag und Essen sind Schätzwerte, ungeprüft.
+
+### Vorarlberg
+
+- **Sozialhilfe** (belegt): belegt
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001618>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001631>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe>
+- **Kinderbetreuung** (teilweise): 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft
+  - <https://vorarlberg.at/documents/302033/34132061/Anlage.pdf/94366b1a-427a-0a07-35a1-5b3e09a3b260?t=1784101108624>
+  - <https://vorarlberg.at/-/leistbare-kinderbetreuung-soziale-staffelung-2026/2027>
+
+  Sozialhilfe: Sozialleistungsgesetz § 10 Abs. 2: 100/70 %, Kinder 32 % (1.–3.), 22 % (4.–6.), 17 % (ab 7.), bei Alleinerziehenden je Kind +3 %; Basis Netto-AZ-Richtsatz 2026 1.229,89 € (Euro-Beträge abgeleitet). 60 % Lebensunterhalt / 40 % Wohnen (§ 10 Abs. 4, SLV § 3 Abs. 1, Kürzung bei geringerem Wohnbedarf); Wohnkostenpauschale bis 70 % (§ 10 Abs. 5), höchstens 650/800/875/960/1.100/1.240 € je Haushaltsgröße (SLV § 3 Abs. 2). Freibetrag 25 % des Nettoeinkommens, höchstens 35 % des Netto-AZ = 430,46 € (SLV § 2 Abs. 1).
+
+  Wohnbeihilfe: Individuelle Berechnung. Richtwerte (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+
+  Kinderbetreuung: Landestariftabelle 2026/27 (Mindest-/Höchsttarif, Träger wählt innerhalb): 5-Jährige bis 25 h 0 €; 3–4-Jährige bis 25 h 48–55 €; unter 2 Jahren 277–360 €, 2-Jährige 193–277 € (25 h). Soziale Staffelung (Sozialhilfe, Wohnbeihilfe, geringes Einkommen): 0–6 Jahre bis 25 h beitragsfrei – nicht modelliert. Halbtags-/Ganztags- und Essensbeträge sind Schätzwerte, ungeprüft.
+
+### Kärnten
+
+- **Sozialhilfe** (belegt): belegt
+  - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000380>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH>
+- **Kinderbetreuung** (teilweise): Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft
+  - <https://www.ktn.gv.at/kinderstipendium>
+
+  Sozialhilfe: K-SHG 2021 § 12 Abs. 2: 100/70 % des Netto-AZ-Richtsatzes (1.229,89 € laut Land Kärnten), Kinder 21 % = 258,28 €, Alleinerziehende 12/9/6/3 % (Euro-Beträge abgeleitet). Wohnbedarf = 25 % der Summe (§ 12 Abs. 5); Wohnbeihilfe nach K-WBG ersetzt diesen Anteil (Differenz wird ausbezahlt). Keine Kürzung bei geringeren Wohnkosten im Gesetz. Freibetrag 35 %, höchstens 20 % des Satzes = 245,98 € (§ 8 Abs. 5).
+
+  Wohnbeihilfe: Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+
+  Kinderbetreuung: K-KBBG (LGBl. Nr. 13/2023): beitragsfrei ab dem 1. Lebensjahr bis zum Schuleintritt (Kindergarten, Kita ab 20 h/Woche, halb- und ganztags). Nicht umgestellte Einrichtungen dürfen bis 31.12.2026 noch Beiträge verlangen (dann Kinderstipendium). Verpflegung ausgenommen, Höhe legt die Einrichtung fest – Essensbetrag ist ein Schätzwert, ungeprüft.
+
+### Burgenland
+
+- **Sozialhilfe** (belegt): belegt
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001464>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001445>
+  - <https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/>
+- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+  - <https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/>
+- **Kinderbetreuung** (teilweise): Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft
+  - <https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000713>
+
+  Sozialhilfe: Bgld. Höchstsatzverordnung § 1 idF LGBl. Nr. 102/2025 (ab 1.1.2026): Höchstsätze inkl. 40 % Wohnanteil, Kürzung bei geringerem Wohnbedarf; keine Zuschläge für Alleinerziehende. Freibetrag 35 % nach sechsmonatigem Bezug (Bgld. SUG § 10 Abs. 4). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung.
+
+  Wohnbeihilfe: maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).
+
+  Kinderbetreuung: Gratiskindergarten seit 1.11.2019: Kindergarten- und Krippengruppen bis zum Schuleintritt beitragsfrei (Bgld. KBBG § 3 Abs. 7; öffentliche und beauftragte private Einrichtungen). Mittagessen: höchstens kostendeckender Beitrag des Erhalters (§ 4 Abs. 3), kein Landesbetrag – Essensbetrag ist ein Schätzwert, ungeprüft.
+
+## Rechenregeln Sozialhilfe der Länder (Modell)
+
+- Bedarf = Erwachsene + Kinder + Alleinerziehenden-Zuschläge − im Satz enthaltener Wohnanteil + anerkannte Wohnkosten
+  (bis zur Landesobergrenze; wo das Gesetz es vorsieht, gekürzt auf die tatsächlichen Kosten).
+- Wohnbeihilfe: `excluded` (Steiermark, Burgenland: keine Wohnbeihilfe neben Sozialhilfe), `housing` (NÖ, Tirol,
+  Kärnten: mindert den Wohnanteil), `income` (OÖ, Salzburg, Vorarlberg: zählt als Einkommen, § 7 Abs. 1 SH-GG).
+  Wien: günstigere der beiden Leistungen (§ 3 Abs. 5 WrWbG).
+- Einkommen: laufendes Netto (Steiermark: Jahresnetto inkl. Sonderzahlungen ÷ 12). FB, KAB, AVAB/AEAB nicht angerechnet
+  (§ 7 Abs. 4 SH-GG). Freibetrag für (Wieder-)Einsteiger:innen je Land (Salzburg: fixer Erwerbsfreibetrag,
+  angenommen über 20 Wochenstunden).
+- Nicht modelliert: Zuschläge bei Behinderung, Vermögen, Unterhalt, Sonderbedarfe, 175-%-Deckel, regionale
+  Wohnkosten-Obergrenzen (Salzburg Verordnung, Tirol Bezirkstabelle), Vorarlberger BK-Pauschale je m²,
+  Tirol Jänner–Juni 2026 (altes System), Steiermark Jänner 2026 (alter Höchstsatz). Kinder ≥ 18 wie Minderjährige.

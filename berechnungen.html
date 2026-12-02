@@ -323,126 +323,160 @@
             <section class="info-section glass-card" id="wohnbeihilfe">
                 <h2>Wohnbeihilfe</h2>
                 <p class="section-intro">
-                    Die Wohnbeihilfe ist Ländersache. Die Berechnungsmethoden unterscheiden sich fundamental zwischen
-                    den Bundesländern. Der Rechner bildet sie <strong>nur näherungsweise</strong> ab; die exakten
-                    Länderverfahren (z.&nbsp;B. Zumutbarkeitstabellen) sind nicht hinterlegt.
+                    Die Wohnbeihilfe ist Ländersache, die Verfahren unterscheiden sich grundlegend. Für
+                    <strong>Wien</strong> und die <strong>Steiermark</strong> bildet der Rechner das gesetzliche
+                    Verfahren nach. Für die übrigen Länder verwendet er ein Näherungsmodell (<strong>Näherung,
+                    ungeprüft</strong>). Als Wohnkosten zählt die Bruttomiete (Hauptmietzins inkl. Betriebskosten,
+                    ohne Strom und Heizung).
                 </p>
 
                 <!-- 1. Wien -->
-                <h3>Wien</h3>
-                <p><strong>Modell:</strong> anrechenbarer Wohnungsaufwand minus zumutbarer Wohnungsaufwand. Wohnbeihilfe
-                    gibt es nur ab einem Mindesteinkommen (Richtsatz der Mindestsicherung) und
-                    <strong>nicht</strong> zusätzlich zur Mindestsicherung – der Rechner setzt die günstigere der beiden
-                    Leistungen an.</p>
+                <h3>Wien (Wiener Wohnbeihilfegesetz)</h3>
+                <p><strong>Modell (belegt):</strong> Wohnbeihilfe = anrechenbarer Wohnungsaufwand − zumutbarer Wohnungsaufwand
+                    (§ 8 Abs. 1 WrWbG). Der zumutbare Aufwand folgt der gesetzlichen Zumutbarkeitstabelle (§ 7 Abs. 7). Wohnbeihilfe
+                    gibt es nur zwischen Mindest- und Höchsthaushaltseinkommen (§ 4) und <strong>nicht</strong> zusätzlich zur
+                    Mindestsicherung (§ 3 Abs. 5) – der Rechner setzt die günstigere der beiden Leistungen an. Einkommen:
+                    laufendes Haushaltsnetto ohne Sonderzahlungen.</p>
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
                                 <th>Haushaltsgröße</th>
-                                <th>Einkommensgrenze (Netto)*</th>
-                                <th>Angemessene Wohnnutzfläche*</th>
+                                <th>Nullzumutbarkeitsgrenze</th>
+                                <th>Angemessene Wohnnutzfläche</th>
+                                <th>Höchsthaushaltseinkommen</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>1 Person</td>
-                                <td>€1.693,60</td>
+                                <td>€922,42</td>
                                 <td>60 m²</td>
+                                <td>€1.706,29</td>
                             </tr>
                             <tr>
                                 <td>2 Personen</td>
-                                <td>€2.030,00</td>
+                                <td>€1.383,63</td>
                                 <td>75 m²</td>
+                                <td>€2.298,90</td>
                             </tr>
                             <tr>
                                 <td>3 Personen</td>
-                                <td>€2.157,60</td>
+                                <td>€1.715,70</td>
                                 <td>85 m²</td>
+                                <td>€2.718,57</td>
                             </tr>
                             <tr>
                                 <td>4 Personen</td>
-                                <td>€2.450,00</td>
+                                <td>€2.047,77</td>
                                 <td>95 m²</td>
+                                <td>€3.138,24</td>
                             </tr>
                             <tr>
                                 <td>5 Personen</td>
-                                <td>€2.750,00</td>
+                                <td>€2.379,84</td>
                                 <td>105 m²</td>
+                                <td>€3.557,91</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div class="formula-box">
-                    <strong>Parameter:</strong><br>
-                    Max. anerkannter Wohnungsaufwand: €8,67 / m² (Stadt Wien, Stand 2026)<br>
-                    Mindesteinkommen 2026: €1.229,89 + €491,95 je Partner:in + €332,07 je minderjährigem Kind<br>
-                    Zumutbare Wohnbelastung: pauschal 25% des Nettoeinkommens (Vereinfachung)<br>
-                    *Einkommensgrenzen und Flächen: Werte aus dem Rechenstand 2025, für 2026 nicht verifiziert.
+                    <strong>Parameter (Mindeststandard nach § 8 Abs. 2 Z 1 WMG 2026: €1.229,89):</strong><br>
+                    Nullzumutbarkeitsgrenze: 75&nbsp;% des Mindeststandards, +37,5&nbsp;% für die zweite, +27&nbsp;% für jede weitere Person<br>
+                    Zumutbarkeitsstufen je €277 (22,5&nbsp;%, aufgerundet): davon zumutbar 50&nbsp;% / 70&nbsp;% / 90&nbsp;%, darüber 100&nbsp;%<br>
+                    Max. anrechenbarer Wohnungsaufwand: €8,76 / m² ab April 2026 (Richtwert Wien €6,74 + Betriebskostenpauschale
+                    €2,00 × 1,01; Jänner–März €8,67), höchstens für die angemessene Fläche, mindestens 60&nbsp;m²<br>
+                    Höchsthaushaltseinkommen: Nullzumutbarkeitsgrenze + 21&nbsp;% des Mindeststandards + angemessene Fläche × Höchstsatz<br>
+                    Mindesteinkommen: €1.229,89 + €491,95 je Partner:in + €332,07 je minderjährigem Kind<br>
+                    Unter €5 wird keine Wohnbeihilfe ausbezahlt. Nicht modelliert: Sonderregeln für Menschen mit Behinderung und Mietverträge älter als 20 Jahre.
                 </div>
-                <p class="source-note">Quellen: <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag"
-                        target="_blank" rel="noopener">Stadt Wien – Wohnbeihilfe</a> |
-                    <a href="https://www.wien.gv.at/wohnen/wohnbeihilfe-haushaltseinkommen-ahs-info" target="_blank"
-                        rel="noopener">Haushaltseinkommen</a> |
-                    <a href="https://www.wien.gv.at/wohnen/wohnbeihilfe-wohnungsaufwand-ahs-info" target="_blank"
-                        rel="noopener">Wohnungsaufwand</a></p>
+                <div class="formula-box" id="beispiel-wohnbeihilfe-wien">
+                    <h4>Beispielrechnung (Wien)</h4>
+                    <code>
+                        <strong>Annahme:</strong> 1 Person, €1.300 Netto, €600 Bruttomiete, 50 m²<br><br>
+                        <strong>1. Anrechenbarer Aufwand:</strong> 60 m² (Mindestfläche) × €8,76 = €525,60<br>
+                        <strong>2. Zumutbarer Aufwand:</strong> Nullzumutbarkeitsgrenze €922,42;
+                        €277 × 50&nbsp;% + €100,58 × 70&nbsp;% = €208,91<br>
+                        <strong>3. Wohnbeihilfe:</strong> €525,60 − €208,91 = <strong>€316,69/Monat</strong>
+                    </code>
+                </div>
+                <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&amp;Gesetzesnummer=20000697" target="_blank" rel="noopener">Wiener Wohnbeihilfegesetz (RIS)</a> |
+                    <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">Richtwerte ab 1.4.2026 (Statistik Austria)</a> |
+                    <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag" target="_blank" rel="noopener">Stadt Wien – Wohnbeihilfe</a> · Stand 02.12.2026</p>
 
                 <!-- 2. Steiermark -->
                 <h3>Steiermark (Wohnunterstützung)</h3>
-                <p><strong>Modell:</strong> Einkommensabhängige Beihilfe mit Sozialstaffel.</p>
+                <p><strong>Modell (belegt):</strong> Wohnunterstützung nach StWUG und Durchführungsverordnung. Einkommen = Jahresnetto
+                    inkl. Sonderzahlungen ÷ 12 (Steuer vor Absetzbeträgen) + Familienbeihilfe − Freibetrag je minderjährigem Kind
+                    (€130,00 / €175,00 / €220,00 für das 1. / 2. / jedes weitere Kind). Gewichtung: 0,5 für den Haushalt
+                    + 0,5 je erwachsener Person + 0,3 je minderjährigem Kind. Ist das gewichtete Einkommen unter €1.308,39,
+                    gibt es den vollen Höchstbetrag; bis €1.680,00 sinkt er linear auf 0. Höchstens die Wohnungskosten,
+                    Beträge bis €10 werden nicht ausbezahlt. <strong>Keine</strong> Wohnunterstützung bei Anspruch auf Sozialunterstützung (StWUG § 2 Abs. 8).</p>
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
                                 <th>Haushaltsgröße</th>
-                                <th>Max. Einkommen (Netto)*</th>
-                                <th>Max. Unterstützung</th>
+                                <th>Höchstbetrag Wohnunterstützung</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>1 Person</td>
-                                <td>€1.270,00</td>
                                 <td>€196,91</td>
                             </tr>
                             <tr>
                                 <td>2 Personen</td>
-                                <td>€1.969,10</td>
                                 <td>€246,13</td>
                             </tr>
                             <tr>
                                 <td>3 Personen</td>
-                                <td>€2.461,30</td>
                                 <td>€265,82</td>
                             </tr>
                             <tr>
                                 <td>4 Personen</td>
-                                <td>€2.658,20</td>
                                 <td>€285,52</td>
                             </tr>
                             <tr>
-                                <td>5+ Personen</td>
-                                <td>€2.855,20</td>
+                                <td>5 Personen</td>
                                 <td>€295,36</td>
+                            </tr>
+                            <tr>
+                                <td>6 Personen</td>
+                                <td>€305,20</td>
+                            </tr>
+                            <tr>
+                                <td>7 Personen</td>
+                                <td>€315,04</td>
+                            </tr>
+                            <tr>
+                                <td>8 und mehr Personen</td>
+                                <td>€324,89</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="info-note">
-                    Die Höchstbeträge entsprechen der geltenden Durchführungsverordnung. *Die Verordnung arbeitet
-                    allerdings mit einem gewichteten Haushaltseinkommen (Obergrenze €1.680,00, Untergrenze
-                    €1.308,39) und Freibeträgen für Kinder; die Einkommensgrenzen in der Tabelle sind Näherungswerte
-                    und für 2026 nicht verifiziert.
-                </p>
-                <p class="source-note">Quelle: <a
-                        href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326"
-                        target="_blank" rel="noopener">StWUG-DVO (RIS)</a></p>
+                <div class="formula-box" id="beispiel-wohnunterstuetzung">
+                    <h4>Beispielrechnung (Steiermark)</h4>
+                    <code>
+                        <strong>Annahme:</strong> 1 Person, Jahresnetto ÷ 12 = €1.500, €500 Wohnungskosten<br><br>
+                        <strong>1. Gewichtetes Einkommen:</strong> €1.500 ÷ 1,0 = €1.500,00<br>
+                        <strong>2. Anteil:</strong> 1 − (€1.500,00 − €1.308,39) ÷ (€1.680,00 − €1.308,39) = 48,44&nbsp;%<br>
+                        <strong>3. Wohnunterstützung:</strong> €196,91 × 48,44&nbsp;% = <strong>€95,38/Monat</strong>
+                    </code>
+                </div>
+                <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326" target="_blank" rel="noopener">StWUG-DVO (RIS)</a> | <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001325" target="_blank" rel="noopener">StWUG (RIS)</a> · Stand 02.12.2026</p>
+
 
                 <!-- Andere Bundesländer -->
                 <h3>Weitere Bundesländer</h3>
-                <p>Für die übrigen Bundesländer verwenden wir ein <strong>generisches Näherungsmodell</strong> basierend
-                    auf der "zumutbaren Wohnbelastung". Berechnung:
+                <p><strong>Näherung, ungeprüft:</strong> Für die übrigen Bundesländer sind die Landesverfahren (noch) nicht
+                    nachgebaut. Der Rechner verwendet ein <strong>generisches Näherungsmodell</strong> auf Basis der
+                    "zumutbaren Wohnbelastung":
                     <code>Förderbare Miete - (Einkommen × Zumutbarkeitsfaktor)</code>, mit Deckel und Einschleifung.
-                    Die Parameter sind Richtwerte und <strong>für 2026 nicht verifiziert</strong>.
+                    Die Parameter sind Richtwerte und <strong>für 2026 nicht verifiziert</strong>. Wie die Wohnbeihilfe
+                    mit der Sozialhilfe zusammenspielt, ist dagegen belegt (siehe <a href="#sozialhilfe">Sozialhilfe</a>).
                 </p>
 
                 <div class="table-wrapper">
@@ -546,8 +580,10 @@
             <section class="info-section glass-card" id="kinderbetreuung">
                 <h2>Kinderbetreuungskosten</h2>
                 <p class="section-intro">
-                    Die Kosten für Kindergarten/Krippe variieren massiv zwischen den Bundesländern! Der Rechner setzt
-                    folgende Durchschnittswerte pro Kind und Monat an (Kinder unter 6 Jahren).
+                    Die Elternbeiträge für Kindergarten und Krippe sind Ländersache und werden oft von der Gemeinde oder dem Träger
+                    festgelegt. Der Rechner setzt pro Kind unter 6 Jahren folgende Monatswerte an. Belegt sind die landesweiten Regeln
+                    (Beitragsfreiheit, Steiermark: Sozialstaffel); Beträge, die Gemeinde oder Träger festlegen, sind als
+                    <strong>Schätzwert, ungeprüft</strong> gekennzeichnet.
                 </p>
 
                 <div class="table-wrapper">
@@ -555,78 +591,194 @@
                         <thead>
                             <tr>
                                 <th>Bundesland</th>
+                                <th>Halbtag</th>
                                 <th>Ganztag</th>
                                 <th>Essen</th>
-                                <th>Gesamt</th>
+                                <th>Belegstand</th>
+                                <th>Quelle</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="highlight-row">
+                            <tr>
                                 <td>Wien</td>
-                                <td class="highlight-green">€0</td>
+                                <td>€0</td>
+                                <td>€0</td>
                                 <td>€99,49</td>
-                                <td class="highlight-green">€99,49</td>
+                                <td>belegt (städtische Kindergärten)</td>
+                                <td><a href="https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr class="highlight-row">
+                            <tr>
                                 <td>Burgenland</td>
-                                <td class="highlight-green">€0</td>
+                                <td>€0</td>
+                                <td>€0</td>
                                 <td>€70</td>
-                                <td class="highlight-green">€70</td>
+                                <td>Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr class="highlight-row">
+                            <tr>
                                 <td>Kärnten</td>
-                                <td class="highlight-green">€0</td>
+                                <td>€0</td>
+                                <td>€0</td>
                                 <td>€75</td>
-                                <td class="highlight-green">€75</td>
-                            </tr>
-                            <tr>
-                                <td>Tirol</td>
-                                <td>€53</td>
-                                <td>€88</td>
-                                <td>€141</td>
-                            </tr>
-                            <tr>
-                                <td>Vorarlberg</td>
-                                <td>€100</td>
-                                <td>€140</td>
-                                <td>€240</td>
-                            </tr>
-                            <tr>
-                                <td>Salzburg</td>
-                                <td>€113</td>
-                                <td>€80</td>
-                                <td>€193</td>
-                            </tr>
-                            <tr>
-                                <td>Oberösterreich</td>
-                                <td>€73</td>
-                                <td>€70</td>
-                                <td>€143</td>
+                                <td>Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.ktn.gv.at/kinderstipendium" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
                             <tr>
                                 <td>Niederösterreich</td>
+                                <td>€0</td>
                                 <td>€217</td>
                                 <td>€64</td>
-                                <td>€281</td>
+                                <td>Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr class="highlight-row-negative">
+                            <tr>
+                                <td>Oberösterreich</td>
+                                <td>€0</td>
+                                <td>€73</td>
+                                <td>€70</td>
+                                <td>bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000460" target="_blank" rel="noopener">Quelle</a></td>
+                            </tr>
+                            <tr>
+                                <td>Salzburg</td>
+                                <td>€0</td>
+                                <td>€113</td>
+                                <td>€80</td>
+                                <td>ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf" target="_blank" rel="noopener">Quelle</a></td>
+                            </tr>
+                            <tr>
                                 <td>Steiermark</td>
-                                <td class="highlight-red">€294</td>
+                                <td>Sozialstaffel</td>
+                                <td>Sozialstaffel</td>
                                 <td>€110</td>
-                                <td class="highlight-red">€404</td>
+                                <td>Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/" target="_blank" rel="noopener">Quelle</a></td>
+                            </tr>
+                            <tr>
+                                <td>Tirol</td>
+                                <td>€0</td>
+                                <td>€53</td>
+                                <td>€88</td>
+                                <td>4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft</td>
+                                <td><a href="https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/" target="_blank" rel="noopener">Quelle</a></td>
+                            </tr>
+                            <tr>
+                                <td>Vorarlberg</td>
+                                <td>€49</td>
+                                <td>€100</td>
+                                <td>€140</td>
+                                <td>5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft</td>
+                                <td><a href="https://vorarlberg.at/documents/302033/34132061/Anlage.pdf/94366b1a-427a-0a07-35a1-5b3e09a3b260?t=1784101108624" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="info-note warning">
-                    <strong>Maximaler Unterschied:</strong> 2 Kinder in Ganztags-Kindergarten kosten in Steiermark
-                    nach diesen Durchschnittswerten <strong>rund €609 mehr pro Monat</strong> als in Wien!
+                <h3>Steiermark: Sozialstaffel 2026/27</h3>
+                <p>Gilt, wenn der Träger die Sozialstaffel des Landes anwendet. Maßgeblich ist das monatliche Familiennetto ohne
+                    13./14. Bezug und ohne Familienbeihilfe; für jedes weitere Kind wird um eine Stufe zurückgestuft. Halbtags = 5–6
+                    Stunden, ganztags = 9–10 Stunden täglich. Im verpflichtenden Kindergartenjahr (5-Jährige) ist der Halbtag beitragsfrei,
+                    ganztags gilt eine eigene, niedrigere Staffel (€24,14 bis €120,90).</p>
+                <div class="table-wrapper">
+                    <table class="calc-table">
+                        <thead>
+                            <tr>
+                                <th>Stufe</th>
+                                <th>Familiennetto</th>
+                                <th>Krippe halbtags</th>
+                                <th>Krippe ganztags</th>
+                                <th>Kindergarten halbtags</th>
+                                <th>Kindergarten ganztags</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>bis €2.266,50</td>
+                                <td>€57,18</td>
+                                <td>€95,30</td>
+                                <td>€0,00</td>
+                                <td>€0,00</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>bis €2.417,61</td>
+                                <td>€93,39</td>
+                                <td>€155,65</td>
+                                <td>€36,21</td>
+                                <td>€60,35</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>bis €2.568,73</td>
+                                <td>€111,51</td>
+                                <td>€185,85</td>
+                                <td>€54,33</td>
+                                <td>€90,55</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>bis €2.719,84</td>
+                                <td>€129,63</td>
+                                <td>€216,05</td>
+                                <td>€72,45</td>
+                                <td>€120,75</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>bis €2.870,96</td>
+                                <td>€147,81</td>
+                                <td>€246,35</td>
+                                <td>€90,63</td>
+                                <td>€151,05</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>bis €3.022,06</td>
+                                <td>€165,99</td>
+                                <td>€276,65</td>
+                                <td>€108,81</td>
+                                <td>€181,35</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>bis €3.173,18</td>
+                                <td>€184,05</td>
+                                <td>€306,75</td>
+                                <td>€126,87</td>
+                                <td>€211,45</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>bis €3.475,39</td>
+                                <td>€202,23</td>
+                                <td>€337,05</td>
+                                <td>€145,05</td>
+                                <td>€241,75</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>bis €3.777,58</td>
+                                <td>€220,38</td>
+                                <td>€367,30</td>
+                                <td>€163,20</td>
+                                <td>€272,00</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>über €3.777,58</td>
+                                <td>€238,53</td>
+                                <td>€397,55</td>
+                                <td>€181,35</td>
+                                <td>€302,25</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <p class="source-note">Quellen: <a href="https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten"
-                        target="_blank" rel="noopener">Stadt Wien – städtische Kindergärten</a> (Essensbeitrag ab
-                    September 2026); übrige Bundesländer: Schätzwerte aus Landes- und Gemeindeangaben, für 2026 nicht
-                    verifiziert. Tatsächliche Kosten variieren nach Gemeinde und Einkommen.</p>
+                <p class="source-note">Quellen: <a href="https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/" target="_blank" rel="noopener">Land Steiermark – Elternbeiträge 2026/27</a> |
+                    <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">Sozialstaffel Kindergarten (PDF)</a> | <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">Sozialstaffel unter 3 (PDF)</a> ·
+                    Stand 02.12.2026. Essensbeiträge legt der Träger fest: Schätzwert, ungeprüft.</p>
             </section>
 
             <!-- Sozialhilfe Section -->
@@ -635,8 +787,9 @@
                 <p class="section-intro">
                     Die Sozialhilfe sichert das Existenzminimum. Sie springt ein, wenn das eigene Einkommen nicht
                     ausreicht, und wird als Differenz zwischen Bedarf und anrechenbarem Einkommen berechnet. Der
-                    Rechner verwendet für alle Bundesländer die Werte und das Verfahren der
-                    <strong>Wiener Mindestsicherung</strong>.
+                    Rechner verwendet für Wien die Werte und das Verfahren der
+                    <strong>Wiener Mindestsicherung</strong> und für die übrigen Bundesländer die jeweiligen
+                    Landeswerte 2026 (siehe unten).
                 </p>
 
                 <h3>Mindeststandards Wien 2026 (monatlich)</h3>
@@ -709,10 +862,106 @@
                     angerechnet (§ 7 Abs. 6 Sozialhilfe-Grundsatzgesetz).
                 </div>
 
-                <div class="info-note warning">
-                    <strong>Achtung:</strong> Die Sozialhilfe ist Ländersache. Außerhalb Wiens gelten andere Richtsätze
-                    und Wohnkostenregeln; der Rechner verwendet dort ebenfalls die Wiener Werte als Orientierung.
+                <h3>Die übrigen Bundesländer (Sozialhilfe/Sozialunterstützung 2026)</h3>
+                <p>Außerhalb Wiens rechnet der Rechner mit den Richtsätzen und Wohnkostenregeln des jeweiligen Landes. Wohnkosten
+                    werden bis zur jeweiligen Obergrenze berücksichtigt; Familienbeihilfe und Kinderabsetzbetrag werden nirgends
+                    angerechnet (§ 7 Abs. 4 SH-GG). Prozentsätze beziehen sich auf den Netto-Ausgleichszulagenrichtsatz 2026 (€1.229,89);
+                    wo das Land nur Prozentsätze kundmacht, sind die Euro-Beträge daraus abgeleitet.</p>
+                <div class="table-wrapper">
+                    <table class="calc-table">
+                        <thead>
+                            <tr>
+                                <th>Bundesland</th>
+                                <th>Alleinstehend</th>
+                                <th>Paar je Person</th>
+                                <th>Minderjährige Kinder</th>
+                                <th>Wohnen</th>
+                                <th>Freibetrag Erwerbseinkommen</th>
+                                <th>Quellen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Burgenland</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€282,87</td>
+                                <td>40&nbsp;% Wohnanteil; Kürzung bei geringeren Wohnkosten; keine Wohnbeihilfe daneben</td>
+                                <td>35&nbsp;%</td>
+                                <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001445" target="_blank" rel="noopener">Gesetz</a> · <a href="https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/" target="_blank" rel="noopener">Landesinfo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Kärnten</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€258,28</td>
+                                <td>25&nbsp;% Wohnanteil; Wohnbeihilfe mindert den Wohnanteil</td>
+                                <td>35&nbsp;%, max. €245,98</td>
+                                <td><a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000380" target="_blank" rel="noopener">Gesetz</a></td>
+                            </tr>
+                            <tr>
+                                <td>Niederösterreich</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€307,47 (1 Kind) bis €147,59 (ab 5 Kindern) je Kind</td>
+                                <td>40&nbsp;% Wohnanteil; Kürzung bei geringeren Wohnkosten; Wohnbeihilfe mindert den Wohnanteil</td>
+                                <td>35&nbsp;%</td>
+                                <td><a href="https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&amp;Gesetzesnummer=20001239" target="_blank" rel="noopener">Gesetz</a></td>
+                            </tr>
+                            <tr>
+                                <td>Oberösterreich</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€307,47 (1 Kind) bis €147,59 (ab 5 Kindern) je Kind</td>
+                                <td>25&nbsp;% Wohnanteil; Kürzung bei geringeren Wohnkosten; Wohnbeihilfe zählt als Einkommen</td>
+                                <td>35&nbsp;%, max. €245,98</td>
+                                <td><a href="https://www.land-oberoesterreich.gv.at/23004.htm" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001049" target="_blank" rel="noopener">Gesetz</a></td>
+                            </tr>
+                            <tr>
+                                <td>Salzburg</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€307,47</td>
+                                <td>40&nbsp;% Wohnanteil, bis 70&nbsp;% bei höheren Kosten; Kürzung bei geringeren Wohnkosten; Wohnbeihilfe zählt als Einkommen</td>
+                                <td>€221,38 bei Erwerbstätigkeit</td>
+                                <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20001585" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20000685" target="_blank" rel="noopener">Gesetz</a></td>
+                            </tr>
+                            <tr>
+                                <td>Steiermark</td>
+                                <td>€1.168,40</td>
+                                <td>€817,88</td>
+                                <td>€292,10 (1 Kind) bis €140,21 (ab 5 Kindern) je Kind</td>
+                                <td>40&nbsp;% Wohnanteil, bis 55,0&nbsp;% bei höheren Kosten; Kürzung bei geringeren Wohnkosten; keine Wohnbeihilfe daneben</td>
+                                <td>35&nbsp;%, max. €233,68</td>
+                                <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001661" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001656" target="_blank" rel="noopener">Gesetz</a> · <a href="https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/" target="_blank" rel="noopener">Landesinfo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Tirol</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€368,97 (1 Kind) bis €147,59 (ab 6 Kindern) je Kind</td>
+                                <td>40&nbsp;% Wohnanteil, bis 70&nbsp;% bei höheren Kosten (Alleinstehende max. €825); Kürzung bei geringeren Wohnkosten; Wohnbeihilfe mindert den Wohnanteil</td>
+                                <td>35&nbsp;%, max. €430,46</td>
+                                <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&amp;Gesetzesnummer=20000455" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html" target="_blank" rel="noopener">Ausgangsbetrag</a> · <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf" target="_blank" rel="noopener">Wohn-VO</a></td>
+                            </tr>
+                            <tr>
+                                <td>Vorarlberg</td>
+                                <td>€1.229,89</td>
+                                <td>€860,92</td>
+                                <td>€393,56 (1.–3.), €270,58 (4.–6.)</td>
+                                <td>40&nbsp;% Wohnanteil, bis 70&nbsp;% bei höheren Kosten (max. €650 für 1 Person); Kürzung bei geringeren Wohnkosten; Wohnbeihilfe zählt als Einkommen</td>
+                                <td>25&nbsp;%, max. €430,46</td>
+                                <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20001618" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20001631" target="_blank" rel="noopener">Verordnung</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p class="info-note">
+                    Steiermark: Einkommen = Jahresnetto inkl. Sonderzahlungen ÷ 12 (StSUG-DVO § 2). Salzburg und Tirol: regionale bzw.
+                    bezirksweise Wohnkosten-Obergrenzen sind nicht berücksichtigt, der Rechner nimmt die gesetzliche Höchstgrenze an.
+                    Zuschläge für Alleinerziehende sind enthalten (Burgenland: keine). Nicht berücksichtigt: Zuschläge bei Behinderung,
+                    Vermögen, Unterhalt und Sonderbedarfe. Stand 02.12.2026.
+                </p>
                 <p class="source-note">Quellen:
                     <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf"
                         target="_blank" rel="noopener">WMG-VO 2026 (LGBl. für Wien Nr. 72/2025)</a> |
@@ -725,13 +974,107 @@
                 </p>
             </section>
 
+            <!-- Länder-Belegstand Section -->
+            <section class="info-section glass-card" id="laender">
+                <h2>Länderwerte: Belegstand und Quellen</h2>
+                <p class="section-intro">
+                    Welche Werte der Rechner je Bundesland verwendet und wie sie belegt sind. <strong>belegt</strong> heißt: mit
+                    amtlicher Quelle (RIS oder Landesseite) geprüft. Was nicht belegt werden konnte, ist als <strong>ungeprüft</strong>
+                    gekennzeichnet; ein Land ohne eigene Werte würde als <strong>Wiener Werte, ungeprüft</strong> ausgewiesen. Dieser
+                    Hinweis erscheint auch im Rechner unter dem Ergebnis.
+                </p>
+                <div class="table-wrapper">
+                    <table class="calc-table">
+                        <thead>
+                            <tr>
+                                <th>Bundesland</th>
+                                <th>Sozialhilfe</th>
+                                <th>Wohnbeihilfe</th>
+                                <th>Kinderbetreuung</th>
+                                <th>Stand</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="land-vienna">
+                                <td>Wien</td>
+                                <td>belegt (WMG-VO 2026) <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf" target="_blank" rel="noopener">[1]</a></td>
+                                <td>belegt (WrWbG) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&amp;Gesetzesnummer=20000697" target="_blank" rel="noopener">[1]</a> <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag" target="_blank" rel="noopener">[2]</a> <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">[3]</a></td>
+                                <td>belegt (städtische Kindergärten) <a href="https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten" target="_blank" rel="noopener">[1]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-burgenland">
+                                <td>Burgenland</td>
+                                <td>belegt <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001445" target="_blank" rel="noopener">[2]</a> <a href="https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/" target="_blank" rel="noopener">[3]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20000713" target="_blank" rel="noopener">[2]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-carinthia">
+                                <td>Kärnten</td>
+                                <td>belegt <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000380" target="_blank" rel="noopener">[2]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ktn.gv.at/kinderstipendium" target="_blank" rel="noopener">[1]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-lowerAustria">
+                                <td>Niederösterreich</td>
+                                <td>belegt <a href="https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&amp;Gesetzesnummer=20001239" target="_blank" rel="noopener">[2]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html" target="_blank" rel="noopener">[2]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-upperAustria">
+                                <td>Oberösterreich</td>
+                                <td>belegt <a href="https://www.land-oberoesterreich.gv.at/23004.htm" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001049" target="_blank" rel="noopener">[2]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000460" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001301" target="_blank" rel="noopener">[2]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-salzburg">
+                                <td>Salzburg</td>
+                                <td>belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20001585" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20000685" target="_blank" rel="noopener">[2]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf" target="_blank" rel="noopener">[1]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-steiermark">
+                                <td>Steiermark</td>
+                                <td>Sozialunterstützung belegt (StSUG-DVO 2026) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001661" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001656" target="_blank" rel="noopener">[2]</a> <a href="https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/" target="_blank" rel="noopener">[3]</a></td>
+                                <td>Wohnunterstützung belegt (StWUG-DVO) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001325" target="_blank" rel="noopener">[2]</a></td>
+                                <td><strong>Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft</strong> <a href="https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/" target="_blank" rel="noopener">[1]</a> <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">[3]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-tyrol">
+                                <td>Tirol</td>
+                                <td>belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&amp;Gesetzesnummer=20000455" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf" target="_blank" rel="noopener">[3]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft</strong> <a href="https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/" target="_blank" rel="noopener">[1]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                            <tr id="land-vorarlberg">
+                                <td>Vorarlberg</td>
+                                <td>belegt <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20001618" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20001631" target="_blank" rel="noopener">[2]</a></td>
+                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft</strong> <a href="https://vorarlberg.at/documents/302033/34132061/Anlage.pdf/94366b1a-427a-0a07-35a1-5b3e09a3b260?t=1784101108624" target="_blank" rel="noopener">[1]</a> <a href="https://vorarlberg.at/-/leistbare-kinderbetreuung-soziale-staffelung-2026/2027" target="_blank" rel="noopener">[2]</a></td>
+                                <td>02.12.2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="info-note">
+                    Wohnbeihilfe außerhalb von Wien und der Steiermark: Die Landesverfahren sind (noch) nicht nachgebaut; der Rechner
+                    verwendet ein Näherungsmodell mit Landesparametern (Näherung, ungeprüft). Kinderbetreuung: Essensbeiträge und
+                    Beiträge, die Gemeinden oder Träger festlegen, sind Schätzwerte (ungeprüft).
+                </p>
+            </section>
+
             <!-- Disclaimer -->
             <section class="info-section glass-card">
                 <h2>Haftungsausschluss</h2>
                 <p>
                     Diese Berechnungen dienen nur zur Orientierung und ersetzen keine professionelle Beratung.
                     Die tatsächlichen Werte können je nach individueller Situation abweichen.
-                    Rechenstand 2026, Daten geprüft am 29.11.2026. Werte, die für 2026 nicht offiziell bestätigt
+                    Rechenstand 2026, Daten geprüft am 29.11.2026, Länderwerte am 02.12.2026. Werte, die für 2026 nicht offiziell bestätigt
                     werden konnten, sind oben gekennzeichnet.
                 </p>
                 <p>

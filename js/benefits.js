@@ -212,40 +212,68 @@ const BenefitsCalculator = {
     },
 
     /**
-     * Calculate Wohnbeihilfe (Vienna)
+     * Wohnbeihilfe Wien nach dem Wiener Wohnbeihilfegesetz (WrWbG, LGBl. für Wien Nr. 65/2025)
+     * https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000697
+     *
+     * - Mindesthaushaltseinkommen (§ 4 Abs. 2/3) und Höchsthaushaltseinkommen (§ 4 Abs. 4)
+     * - angemessene Nutzfläche 60 m² + 15 m² (2. Person) + 10 m² je weitere Person (§ 6 Abs. 1)
+     * - anrechenbarer Wohnungsaufwand höchstens Richtwert + Betriebskostenpauschale je m² (§ 6 Abs. 4)
+     * - zumutbarer Wohnungsaufwand: Nullzumutbarkeitsgrenze + Zumutbarkeitsstufen 50/70/90/100 % (§ 7 Abs. 7)
+     * - Wohnbeihilfe = anrechenbarer − zumutbarer Wohnungsaufwand, nicht unter 5 € (§ 8)
+     * Einkommen: laufendes Haushaltsnetto, Sonderzahlungen und FB/KAB/FB+ zählen nicht (§ 7 Abs. 2).
      */
     calculateWohnbeihilfeVienna(params) {
         const { householdSize, monthlyNetIncome, monthlyRent, apartmentSize } = params;
         const config = this.getWohnbeihilfeConfig('vienna');
         if (!config) return { eligible: false, amount: 0, reason: 'Keine Daten für Wien' };
 
-        const incomeLimit = config.incomeLimits[Math.min(householdSize, 5)] || config.incomeLimits["5"];
+        const ms = config.mindeststandard;
+        const members = Math.max(1, householdSize);
 
-        // Mindesteinkommen = Richtsatz der Wiener Mindestsicherung (wien.gv.at, 2026)
+        // angemessene Wohnnutzfläche (§ 6 Abs. 1)
+        const as = config.appropriateSize;
+        const appropriateSize = as.first + (members >= 2 ? as.second : 0) + Math.max(0, members - 2) * as.further;
+
+        // Nullzumutbarkeitsgrenze (§ 7 Abs. 7)
+        const nz = config.nullzumutbarkeitPct;
+        const zeroLimit = ms * (nz.first + (members >= 2 ? nz.second : 0) + Math.max(0, members - 2) * nz.further);
+        const stage = Math.ceil(ms * config.stagePct);
+
+        // Höchsthaushaltseinkommen (§ 4 Abs. 4)
+        const incomeLimit = zeroLimit + ms * config.maxIncomeExtraPct + appropriateSize * config.maxRatePerSqm;
+
         const minIncome = this.getViennaWohnbeihilfeMinIncome(params);
         if (minIncome > 0 && monthlyNetIncome < minIncome) {
-            return { eligible: false, reason: 'Einkommen unter dem Mindesteinkommen (Richtsatz Mindestsicherung)', amount: 0, incomeLimit, minIncome };
+            return { eligible: false, reason: 'Einkommen unter dem Mindesthaushaltseinkommen (§ 4 WrWbG)', amount: 0, incomeLimit, minIncome };
         }
-
         if (monthlyNetIncome > incomeLimit) {
-            return { eligible: false, reason: 'Einkommen über der Grenze', amount: 0, incomeLimit: incomeLimit };
+            return { eligible: false, reason: 'Einkommen über dem Höchsthaushaltseinkommen (§ 4 Abs. 4 WrWbG)', amount: 0, incomeLimit, minIncome };
         }
 
-        let appropriateSize;
-        if (householdSize === 1) appropriateSize = config.appropriateSize["1"];
-        else if (householdSize === 2) appropriateSize = config.appropriateSize["2"];
-        else appropriateSize = config.appropriateSize.base + (householdSize - 2) * config.appropriateSize.perAdditional;
+        // zumutbarer Wohnungsaufwand (§ 7 Abs. 7)
+        let excess = Math.max(0, monthlyNetIncome - zeroLimit);
+        let reasonableHousingCost = 0;
+        config.stageRates.forEach((rate, i) => {
+            const isLast = i === config.stageRates.length - 1;
+            const part = isLast ? excess : Math.min(excess, stage);
+            reasonableHousingCost += part * rate;
+            excess -= part;
+        });
 
-        const effectiveSize = Math.min(apartmentSize, appropriateSize);
-        const maxHousingCost = effectiveSize * config.maxRatePerSqm;
-        const assessableHousingCost = Math.min(monthlyRent, maxHousingCost);
-        const reasonableHousingCost = monthlyNetIncome * config.minHousingCostPercent;
-        const benefit = Math.max(0, assessableHousingCost - reasonableHousingCost);
+        // anrechenbarer Wohnungsaufwand (§ 6, § 8 Abs. 1)
+        const actualSize = apartmentSize > 0 ? apartmentSize : appropriateSize;
+        const capSize = Math.max(as.first, Math.min(actualSize, appropriateSize));
+        const maxHousingCost = capSize * config.maxRatePerSqm;
+        const costForAppropriate = actualSize > appropriateSize ? monthlyRent * appropriateSize / actualSize : monthlyRent;
+        const assessableHousingCost = Math.min(costForAppropriate, maxHousingCost, monthlyRent);
+
+        let benefit = Math.max(0, assessableHousingCost - reasonableHousingCost);
+        if (benefit <= config.minBenefit) benefit = 0;
 
         return {
             eligible: benefit > 0,
             amount: Math.round(benefit * 100) / 100,
-            assessableHousingCost, reasonableHousingCost, appropriateSize, incomeLimit
+            assessableHousingCost, reasonableHousingCost, appropriateSize, incomeLimit, minIncome, zeroLimit
         };
     },
 
@@ -266,36 +294,49 @@ const BenefitsCalculator = {
     },
 
     /**
-     * Calculate Wohnunterstützung (Steiermark)
+     * Wohnunterstützung Steiermark nach StWUG § 4 und StWUG-DVO §§ 1, 2, 4–6
+     * https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001325
+     * https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001326
+     *
+     * Einkommen (DVO § 2 Abs. 2): Jahresnetto inkl. Sonderzahlungen / 12, Steuer vor Absetzbeträgen
+     * (DVO § 2 Abs. 1), Familienbeihilfe zählt (DVO § 1 Z 9); minus Freibeträge je minderjährigem Kind
+     * (DVO § 2 Abs. 2a); geteilt durch die Gewichtung (StWUG § 4 Abs. 4).
+     * Förderung = Höchstbetrag × (1 − (Einkommen − Untergrenze) / (Obergrenze − Untergrenze)) (DVO § 6),
+     * begrenzt mit den Wohnungskosten (StWUG § 4 Abs. 9), nicht bei 10 € oder weniger (StWUG § 5 Abs. 2).
      */
     calculateWohnbeihilfeSteiermark(params) {
-        const { householdSize, numAdults, numChildren, monthlyNetIncome, monthlyRent } = params;
+        const { householdSize, childrenAges = [], monthlyRent } = params;
         const config = this.getWohnbeihilfeConfig('steiermark');
         if (!config) return { eligible: false, amount: 0, reason: 'Keine Daten für Steiermark', federalState: 'steiermark' };
 
+        const minors = childrenAges.filter(age => age < 18).length;
+        const adults = Math.max(1, householdSize - minors);
+
+        let income = params.annualIncomeMonthly ?? params.monthlyNetIncome;
+        income += params.familienbeihilfeMonthly || 0;
+        const allowances = config.minorAllowances;
+        for (let i = 0; i < minors; i++) income -= allowances[Math.min(i, allowances.length - 1)];
+        income = Math.max(0, income);
+
         const wf = config.weightingFactors;
-        const weightedSize = wf.household + (numAdults * wf.adult) + (numChildren * wf.minor);
-        const weightedIncome = monthlyNetIncome / weightedSize;
+        const weight = wf.household + adults * wf.adult + minors * wf.minor;
+        const weightedIncome = income / weight;
 
-        const effectiveHouseholdSize = Math.min(householdSize, 7);
-        const incomeLimit = config.incomeLimits[effectiveHouseholdSize] || config.incomeLimits["7"];
+        const upper = config.officialWeightedIncomeUpperLimit;
+        const lower = config.officialWeightedIncomeLowerLimit;
+        const maxSubsidy = config.maxRentSubsidy[Math.min(householdSize, 8)];
 
-        if (monthlyNetIncome > incomeLimit) {
-            return { eligible: false, reason: 'Einkommen über der Grenze', amount: 0, incomeLimit, federalState: 'steiermark' };
+        if (weightedIncome > upper) {
+            return { eligible: false, reason: 'Gewichtetes Haushaltseinkommen über der Obergrenze (DVO § 4 Abs. 1)', amount: 0, weightedIncome, maxSubsidy, incomeLimit: upper, federalState: 'steiermark' };
         }
-
-        const maxSubsidy = config.maxRentSubsidy[Math.min(householdSize, 5)] || config.maxRentSubsidy["5"];
-        const reasonableHousingCost = monthlyNetIncome * config.minHousingCostPercent;
-        const assessableRent = Math.min(monthlyRent, maxSubsidy);
-        const incomeRatio = monthlyNetIncome / incomeLimit;
-
-        let benefit = Math.max(0, assessableRent - reasonableHousingCost);
-        benefit = benefit * (1 - (incomeRatio * 0.5));
+        const pct = weightedIncome <= lower ? 1 : 1 - (weightedIncome - lower) / (upper - lower);
+        let benefit = Math.min(maxSubsidy * pct, monthlyRent);
+        if (benefit <= config.minBenefit) benefit = 0;
 
         return {
-            eligible: benefit > 10,
+            eligible: benefit > 0,
             amount: Math.round(benefit * 100) / 100,
-            maxSubsidy, reasonableHousingCost, incomeLimit, weightedIncome, federalState: 'steiermark'
+            maxSubsidy, weightedIncome, percent: pct, incomeLimit: upper, federalState: 'steiermark'
         };
     },
 
@@ -423,6 +464,105 @@ const BenefitsCalculator = {
     },
 
     /**
+     * Sozialhilfe/Sozialunterstützung der Länder außer Wien (Sozialhilfe-Grundsatzgesetz + Landesrecht 2026).
+     * Parameter je Land in benefits-data.json → sozialhilfeLaender.<land> (mit Quelle und Stand).
+     *
+     * Bedarf = Höchst-/Richtsätze Erwachsene + Kinder (+ Zuschläge Alleinerziehende)
+     *          − enthaltener Wohnanteil + Wohnleistung
+     * Wohnleistung = min(Wohnkosten, maximaler Wohnanteil) – bzw. der enthaltene Wohnanteil, wenn das Land
+     *          keine Kürzung bei geringeren Wohnkosten vorsieht.
+     * Leistung = max(0, Bedarf − anrechenbares Einkommen); FB/KAB/AVAB/AEAB/FB+ werden nicht angerechnet
+     * (§ 7 Abs. 4 SH-GG). Wohnbeihilfe: je Land angerechnet, auf den Wohnanteil angerechnet oder ausgeschlossen.
+     */
+    calculateSozialhilfeLand(params, state) {
+        const cfg = this.data?.sozialhilfeLaender?.[state];
+        if (!cfg) return null;
+        const { numChildren, monthlyNetIncome, wiedereinsteiger, monthlyRent = 0, familyStatus, housingType,
+            wohnbeihilfe = 0, monthlyGross = 0 } = params;
+        const numAdults = familyStatus === 'married' ? 2 : 1;
+        const singleParent = numAdults === 1 && numChildren > 0;
+
+        const adults = numAdults === 1 ? cfg.single : 2 * cfg.couplePerPerson;
+
+        // Kinder: degressiv nach Anzahl (Satz je Kind abhängig von der Gesamtzahl) oder marginal je Rang
+        let minors = 0;
+        if (numChildren > 0) {
+            const r = cfg.minorRates;
+            if (cfg.minorRatesMode === 'byRank') {
+                for (let i = 0; i < numChildren; i++) minors += r[Math.min(i, r.length - 1)];
+            } else {
+                minors = numChildren * r[Math.min(numChildren, r.length) - 1];
+            }
+        }
+
+        let supplements = 0;
+        if (singleParent && cfg.singleParentSupplement) {
+            const sp = cfg.singleParentSupplement;
+            for (let i = 0; i < numChildren; i++) supplements += sp[Math.min(i, sp.length - 1)];
+        }
+
+        const h = cfg.housing;
+        const housingBase = adults + (h.includesMinors ? minors : 0) + (h.includesSupplements ? supplements : 0);
+        const includedHousing = h.share * housingBase;
+        let maxShare = h.maxShare ?? h.share;
+        if (h.ownerShare != null && (housingType === 'owned' || housingType === 'loan')) {
+            maxShare = Math.min(maxShare, h.ownerShare);
+        }
+        let housingMax = maxShare * housingBase;
+        if (h.capByHouseholdSize) {
+            const caps = h.capByHouseholdSize;
+            housingMax = Math.min(housingMax, caps[Math.min(numAdults + numChildren, caps.length) - 1]);
+        }
+        if (h.singleCap != null && numAdults === 1 && numChildren === 0) {
+            housingMax = Math.min(housingMax, h.singleCap);
+        }
+        const housingCost = monthlyRent + (h.pauschalePct ? h.pauschalePct * (adults + minors) : 0);
+
+        let housing;
+        if (h.reduceToActualCost) {
+            housing = Math.min(housingCost, housingMax);
+        } else {
+            housing = Math.max(includedHousing, Math.min(housingCost, housingMax));
+        }
+
+        let need = adults + minors + supplements - includedHousing + housing;
+
+        // Wohnbeihilfe
+        let countableExtra = 0;
+        if (cfg.wohnbeihilfe === 'housing') {
+            need -= Math.min(wohnbeihilfe, housing);
+        } else if (cfg.wohnbeihilfe === 'income') {
+            countableExtra = wohnbeihilfe;
+        }
+
+        // Freibeträge für Erwerbseinkommen
+        let exempt = 0;
+        const fb = cfg.freibetrag || {};
+        if (fb.fixedIfEmployed != null && monthlyGross > 0) {
+            exempt = Math.min(monthlyNetIncome, fb.fixedIfEmployed);
+        } else if (wiedereinsteiger && fb.rate) {
+            exempt = monthlyNetIncome * fb.rate;
+            if (fb.cap != null) exempt = Math.min(exempt, fb.cap);
+        }
+        const countableIncome = Math.max(0, monthlyNetIncome - exempt) + countableExtra;
+        const benefit = Math.max(0, need - countableIncome);
+
+        return {
+            eligible: benefit > 0,
+            amount: Math.round(benefit * 100) / 100,
+            maxEntitlement: adults + minors + supplements,
+            withHousing: need,
+            housingBase: includedHousing,
+            housing,
+            housingSupplement: Math.max(0, housing - includedHousing),
+            mietbeihilfe: 0,
+            existingIncome: countableIncome,
+            wiedereinsteiger, freibetrag: exempt,
+            federalState: state
+        };
+    },
+
+    /**
      * Calculate childcare costs
      */
     calculateChildcareCosts(params) {
@@ -440,7 +580,10 @@ const BenefitsCalculator = {
 
         children.forEach((child, index) => {
             if (child.inChildcare && child.age < 6) {
-                const careCost = child.fullDay ? costs.fullDay : costs.halfDay;
+                const careCost = costs.model === 'sozialstaffel'
+                    ? this.getSozialstaffelBeitrag(costs, child, children.length, params.familyNetIncome || 0)
+                    : (child.fullDay ? costs.fullDay
+                        : (costs.freeHalfDayFromAge != null && child.age >= costs.freeHalfDayFromAge ? 0 : costs.halfDay));
                 const mealCost = costs.meals;
                 const childTotal = careCost + mealCost;
 
@@ -450,6 +593,78 @@ const BenefitsCalculator = {
         });
 
         return { total: Math.round(total * 100) / 100, breakdown, federalState: costs.name };
+    },
+
+    /**
+     * Steiermark: sozial gestaffelter Elternbeitrag (Land Steiermark, Kinderbetreuungsjahr 2026/27).
+     * Stufe nach monatlichem Familiennetto (ohne 13./14. Bezug, ohne FB/KAB), Rückstufung um eine Stufe
+     * je weiterem Kind mit Familienbeihilfe. Halbtags = 5–6 h, ganztags = 9–10 h täglich.
+     * Verpflichtendes Kindergartenjahr (Alter 5): bis 6 h täglich beitragsfrei.
+     */
+    getSozialstaffelBeitrag(costs, child, numChildren, familyNetIncome) {
+        const limits = costs.incomeLimits;
+        let stage = limits.findIndex(limit => familyNetIncome <= limit);
+        if (stage === -1) stage = limits.length;
+        stage = Math.max(0, stage - Math.max(0, numChildren - 1));
+        let table;
+        if (child.age < 3) table = costs.tables.under3;
+        else if (child.age === 5) table = costs.tables.pflichtjahr;
+        else table = costs.tables.from3;
+        const row = child.fullDay ? table.fullDay : table.halfDay;
+        if (typeof row === 'number') return row;
+        return row[Math.min(stage, row.length - 1)];
+    },
+
+    /**
+     * Haushaltswerte aus dem Steuerrechner, die Länderverfahren brauchen
+     * (Steiermark: Jahresnetto inkl. Sonderzahlungen, Steuer vor Absetzbeträgen).
+     */
+    incomeFacts(taxResult, partnerTaxResult = null) {
+        const one = t => t ? {
+            annualNet: t.annualNet || 0,
+            credits: Math.max(0, (t.tariffTax || 0) - (t.annualTaxLaufend || 0))
+        } : { annualNet: 0, credits: 0 };
+        const a = one(taxResult);
+        const b = one(partnerTaxResult);
+        return { annualNetHousehold: a.annualNet + b.annualNet, absetzbetraegeHousehold: a.credits + b.credits };
+    },
+
+    /**
+     * Belegstatus je Bundesland und Kategorie (Sozialhilfe, Wohnbeihilfe, Kinderbetreuung)
+     */
+    getLandStatus(state) {
+        return this.data?.laenderStatus?.[state] || null;
+    },
+
+    LAND_CATEGORIES: [
+        ['sozialhilfe', 'Sozialhilfe'],
+        ['wohnbeihilfe', 'Wohnbeihilfe'],
+        ['kinderbetreuung', 'Kinderbetreuung']
+    ],
+
+    /**
+     * Hinweis zum Belegstand des gewählten Bundeslandes (für die Ergebnisanzeige).
+     * Liefert je Kategorie den Status-Text; Länder bzw. Kategorien ohne belegte Werte
+     * werden als „Wiener Werte, ungeprüft“ bzw. mit ihrem ungeprüft-Label ausgewiesen.
+     */
+    getLandNote(state, benefits = null) {
+        const st = this.getLandStatus(state);
+        const name = st?.name || this.data?.sozialhilfeLaender?.[state]?.name || state;
+        const items = this.LAND_CATEGORIES.map(([key, title]) => {
+            let entry = st?.[key];
+            if (!entry) entry = { status: 'ungeprüft', label: 'Wiener Werte, ungeprüft' };
+            if (key === 'sozialhilfe' && benefits?.sozialhilfe?.fallbackWien) {
+                entry = { status: 'ungeprüft', label: 'Wiener Werte, ungeprüft' };
+            }
+            return { key, title, status: entry.status, label: entry.label };
+        });
+        return {
+            name,
+            stand: st?.sozialhilfe?.stand || null,
+            items,
+            ungeprueft: items.some(i => i.status !== 'belegt'),
+            text: `${name}: ` + items.map(i => `${i.title} ${i.label}`).join(' · ')
+        };
     },
 
     /**
@@ -478,9 +693,19 @@ const BenefitsCalculator = {
         // AVAB/AEAB wird bei geringer Steuer im Rahmen der Veranlagung ausbezahlt (§ 33 Abs. 8 EStG)
         const totalTaxCredits = avab.annualCredit + familienbonus.usedBonus;
 
+        // Steiermark: Jahresnetto inkl. Sonderzahlungen / 12 mit Steuer vor Absetzbeträgen (StWUG-DVO § 2)
+        const annualIncomeMonthly = situation.annualNetHousehold != null
+            ? (situation.annualNetHousehold - (situation.absetzbetraegeHousehold || 0)) / 12
+            : undefined;
+
         let wohnbeihilfe = { eligible: false, amount: 0 };
         if (monthlyRent > 0) {
-            const wohnParams = { householdSize, numAdults, numChildren, childrenAges: childrenAges || [], monthlyNetIncome: householdNetIncome, monthlyRent, apartmentSize };
+            const wohnParams = {
+                householdSize, numAdults, numChildren, childrenAges: childrenAges || [],
+                monthlyNetIncome: householdNetIncome, monthlyRent, apartmentSize,
+                annualIncomeMonthly,
+                familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
+            };
 
             switch (federalState) {
                 case 'vienna': wohnbeihilfe = this.calculateWohnbeihilfeVienna(wohnParams); break;
@@ -489,15 +714,38 @@ const BenefitsCalculator = {
             }
         }
 
-        let sozialhilfe = this.calculateSozialhilfe({
-            householdSize, numChildren, monthlyNetIncome: householdNetIncome,
-            wiedereinsteiger: situation.wiedereinsteiger || false,
-            monthlyRent: monthlyRent || 0
-        });
+        const shCfg = this.data?.sozialhilfeLaender?.[federalState];
+        let sozialhilfe;
+        if (federalState !== 'vienna' && shCfg) {
+            const shParams = {
+                numChildren, familyStatus, housingType: situation.housingType, monthlyGross,
+                monthlyNetIncome: shCfg.incomeBasis === 'jahr12' && situation.annualNetHousehold != null
+                    ? situation.annualNetHousehold / 12
+                    : householdNetIncome,
+                wiedereinsteiger: situation.wiedereinsteiger || false,
+                monthlyRent: monthlyRent || 0
+            };
+            if (shCfg.wohnbeihilfe === 'excluded') {
+                // Kein Anspruch auf Wohnbeihilfe/-unterstützung, wenn Anspruch auf Sozialhilfe besteht
+                sozialhilfe = this.calculateSozialhilfeLand(shParams, federalState);
+                if (sozialhilfe.amount > 0 && wohnbeihilfe.amount > 0) {
+                    wohnbeihilfe = { ...wohnbeihilfe, eligible: false, amount: 0, reason: 'Kein Anspruch bei Anspruch auf Sozialhilfe/Sozialunterstützung' };
+                }
+            } else {
+                sozialhilfe = this.calculateSozialhilfeLand({ ...shParams, wohnbeihilfe: wohnbeihilfe.amount }, federalState);
+            }
+        } else {
+            // Wien (WMG/WMG-VO 2026); Fallback für Länder ohne belegte Werte: Wiener Werte, ungeprüft
+            sozialhilfe = this.calculateSozialhilfe({
+                householdSize, numChildren, monthlyNetIncome: householdNetIncome,
+                wiedereinsteiger: situation.wiedereinsteiger || false,
+                monthlyRent: monthlyRent || 0
+            });
+            if (federalState !== 'vienna') sozialhilfe.fallbackWien = true;
+        }
 
-        // Wien: Wohnbeihilfe und Mindestsicherung schließen einander aus
-        // (https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag). Angesetzt wird die
-        // für den Haushalt günstigere Leistung.
+        // Wien: Wohnbeihilfe und Mindestsicherung schließen einander aus (§ 3 Abs. 5 WrWbG).
+        // Angesetzt wird die für den Haushalt günstigere Leistung.
         if (federalState === 'vienna' && sozialhilfe.amount > 0 && wohnbeihilfe.amount > 0) {
             if (wohnbeihilfe.amount >= sozialhilfe.amount) {
                 sozialhilfe = { ...sozialhilfe, eligible: false, amount: 0, excludedBy: 'wohnbeihilfe' };
@@ -507,7 +755,7 @@ const BenefitsCalculator = {
         }
 
         const totalMonthlyBenefits = familienbeihilfe.total + wohnbeihilfe.amount + (familienbonus.monthlyKindermehrbetrag || 0) + sozialhilfe.amount;
-        const childcareCosts = this.calculateChildcareCosts({ children, federalState });
+        const childcareCosts = this.calculateChildcareCosts({ children, federalState, familyNetIncome: householdNetIncome });
         const trueNetIncome = householdNetIncome + (totalTaxCredits / 12);
         const totalHouseholdIncome = trueNetIncome + totalMonthlyBenefits - childcareCosts.total;
 

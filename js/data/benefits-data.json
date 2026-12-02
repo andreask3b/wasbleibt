@@ -1,33 +1,33 @@
 {
     "_meta": {
         "year": 2026,
-        "lastUpdated": "2026-11-29",
-        "_note": "Jeder Block hat _source (offizielle Quelle) und _status ('verifiziert 2026' = Wert am 2026-11-29 an der Quelle geprüft; '2026 nicht verifiziert' = Wert unverändert übernommen, für 2026 keine offizielle Bestätigung gefunden). Details: docs/Benefits-Verifikation-2026.md"
+        "lastUpdated": "2026-12-02",
+        "_note": "Jeder Block hat _source (offizielle Quelle) und _status ('verifiziert 2026' = Wert an der Quelle geprüft; 'teilweise verifiziert 2026' = Teile geprüft, Rest als ungeprüft gekennzeichnet; '2026 nicht verifiziert' = Näherung/Schätzwert, ungeprüft). _stand = Datum der Prüfung. Länderübersicht: laenderStatus. Details: docs/Benefits-Verifikation-2026.md und docs/Laenderwerte-2026.md"
     },
     "year": 2026,
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-12-02",
     "familienbeihilfe": {
         "_source": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html",
         "_status": "verifiziert 2026",
         "_note": "Beträge für 2025, 2026 und 2027 eingefroren (keine Valorisierung, Budgetbegleitgesetz 2025).",
-        "age0to2": 138.40,
-        "age3to9": 148.00,
-        "age10to18": 171.80,
-        "age19plus": 200.40
+        "age0to2": 138.4,
+        "age3to9": 148.0,
+        "age10to18": 171.8,
+        "age19plus": 200.4
     },
-    "kinderabsetzbetrag": 70.90,
+    "kinderabsetzbetrag": 70.9,
     "_kinderabsetzbetragSource": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html",
     "_kinderabsetzbetragStatus": "verifiziert 2026",
     "siblingBonus": {
         "_source": "https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html",
         "_status": "verifiziert 2026",
         "_note": "Geschwisterstaffelung je Kind und Monat, für 2025–2027 unverändert.",
-        "2": 8.60,
-        "3": 21.10,
-        "4": 32.10,
-        "5": 38.90,
-        "6": 43.40,
-        "7": 63.10
+        "2": 8.6,
+        "3": 21.1,
+        "4": 32.1,
+        "5": 38.9,
+        "6": 43.4,
+        "7": 63.1
     },
     "familienbonusPlus": {
         "_source": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/uebersicht-steuerabsetzbetraege.html",
@@ -53,7 +53,7 @@
         "_source": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf",
         "_sourceLaw": "https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P9/LWI40017912",
         "_status": "verifiziert 2026",
-        "_note": "Wiener Mindestsicherung, WMG-VO 2026 (LGBl. für Wien Nr. 72/2025). Die Mindeststandards ENTHALTEN einen Grundbetrag zur Deckung des Wohnbedarfs (25 %). Darüber hinaus gibt es Mietbeihilfe nach § 9 Abs. 3 WMG bis zur Mietbeihilfenobergrenze (die den Grundbetrag beinhaltet). Andere Bundesländer weichen ab; die App verwendet die Wiener Werte für alle Länder.",
+        "_note": "Wiener Mindestsicherung, WMG-VO 2026 (LGBl. für Wien Nr. 72/2025). Die Mindeststandards ENTHALTEN einen Grundbetrag zur Deckung des Wohnbedarfs (25 %). Darüber hinaus gibt es Mietbeihilfe nach § 9 Abs. 3 WMG bis zur Mietbeihilfenobergrenze (die den Grundbetrag beinhaltet). Gilt nur für Wien; die übrigen Länder stehen in sozialhilfeLaender.",
         "single": 1229.89,
         "singleHousingBase": 307.47,
         "couplePerPerson": 860.92,
@@ -67,211 +67,259 @@
             "_status": "verifiziert 2026",
             "_note": "§ 2 Abs. 1 WMG-VO 2026; Index = Anzahl Kinder (1..10, 10 = zehn oder mehr).",
             "single": 667.78,
-            "singleParent": [776.06, 875.68, 975.30, 1074.92, 1174.54, 1274.16, 1373.78, 1473.41, 1562.15, 1648.85],
+            "singleParent": [
+                776.06,
+                875.68,
+                975.3,
+                1074.92,
+                1174.54,
+                1274.16,
+                1373.78,
+                1473.41,
+                1562.15,
+                1648.85
+            ],
             "couple": 899.31,
-            "coupleWithChildren": [986.01, 1072.71, 1159.41, 1246.11, 1332.81, 1419.51, 1506.21, 1592.91, 1679.61, 1766.31]
+            "coupleWithChildren": [
+                986.01,
+                1072.71,
+                1159.41,
+                1246.11,
+                1332.81,
+                1419.51,
+                1506.21,
+                1592.91,
+                1679.61,
+                1766.31
+            ]
         },
         "wiedereinsteigerFreibetragRate": 0.35,
         "_wiedereinsteigerSource": "https://ris.bka.gv.at/eli/bgbl/i/2019/41/P7/NOR40269822",
         "_wiedereinsteigerNote": "§ 7 Abs. 6 Sozialhilfe-Grundsatzgesetz: bis zu 35 % des Nettoeinkommens, höchstens 12 Monate.",
         "_notCountedSource": "https://ris.bka.gv.at/eli/lgbl/WI/2010/38/P10/LWI40017624",
-        "_notCountedNote": "Nicht angerechnet: Familienbeihilfe, Kinderabsetzbetrag, Familienbonus Plus, AVAB/AEAB (§ 10 Abs. 6 Z 1 WMG; bundesweit § 7 Abs. 4 SH-GG)."
+        "_notCountedNote": "Nicht angerechnet: Familienbeihilfe, Kinderabsetzbetrag, Familienbonus Plus, AVAB/AEAB (§ 10 Abs. 6 Z 1 WMG; bundesweit § 7 Abs. 4 SH-GG).",
+        "_stand": "2026-12-02"
     },
     "wohnbeihilfe": {
         "vienna": {
-            "_source": "https://www.wien.gv.at/wohnen/wohnbeihilfe-wohnungsaufwand-ahs-info",
-            "_status": "teilweise verifiziert 2026",
-            "_note": "8,67 €/m² und Mindesteinkommen 2026 verifiziert (wien.gv.at). Höchsteinkommen (incomeLimits) und angemessene Nutzflächen: 2026 nicht verifiziert, unverändert. Zumutbarer Wohnungsaufwand pauschal 25 % = Vereinfachung (Befund D, offen). Keine Wohnbeihilfe bei Bezug von Mindestsicherung (https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag).",
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000697",
+            "_sourceInfo": "https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Wiener Wohnbeihilfegesetz (WrWbG, LGBl. für Wien Nr. 65/2025): Mindest- und Höchsthaushaltseinkommen (§ 4), angemessene Nutzfläche (§ 6 Abs. 1), Höchstsatz je m² (§ 6 Abs. 4), Nullzumutbarkeitsgrenze und Zumutbarkeitsstufen (§ 7 Abs. 7), Höhe (§ 8). Keine Wohnbeihilfe bei Bezug von Mindestsicherung (§ 3 Abs. 5). Mindeststandard = § 8 Abs. 2 Z 1 WMG (WMG-VO 2026). Nicht modelliert: Erhöhung auf 90 % bei Menschen mit Behinderung, Altverträge > 20 Jahre, fiktiver Unterhalt.",
             "name": "Wien",
-            "incomeLimits": {
-                "1": 1693.60,
-                "2": 2030.00,
-                "3": 2157.60,
-                "4": 2450.00,
-                "5": 2750.00
-            },
+            "mindeststandard": 1229.89,
             "minIncome": {
                 "_source": "https://www.wien.gv.at/wohnen/wohnbeihilfe-haushaltseinkommen-ahs-info",
                 "_status": "verifiziert 2026",
                 "applicant": 1229.89,
                 "partner": 491.95,
                 "minorChild": 332.07,
-                "adultChild": 922.42
+                "adultChild": 922.42,
+                "_stand": "2026-12-02"
             },
+            "nullzumutbarkeitPct": {
+                "first": 0.75,
+                "second": 0.375,
+                "further": 0.27
+            },
+            "stagePct": 0.225,
+            "stageRates": [
+                0.5,
+                0.7,
+                0.9,
+                1.0
+            ],
+            "maxIncomeExtraPct": 0.21,
             "appropriateSize": {
-                "1": 60,
-                "2": 75,
-                "base": 75,
-                "perAdditional": 10
+                "first": 60,
+                "second": 15,
+                "further": 10
             },
-            "maxRatePerSqm": 8.67,
-            "minHousingCostPercent": 0.25
+            "maxRatePerSqm": 8.76,
+            "_maxRatePerSqmNote": "§ 6 Abs. 4 WrWbG: Richtwert Wien ohne Zuschläge + 2 € Betriebskosten je m², die 2 € steigen um denselben Prozentsatz wie der Richtwert. Richtwert Wien ab 1.4.2026: 6,74 €/m² (vorher 6,67 €; Statistik Austria, Veröffentlichung nach § 5 Abs. 2 RichtWG; Erhöhung 2026 auf 1 % begrenzt) → 2,00 € × 1,01 = 2,02 €; zusammen 8,76 €/m² ab April 2026 (Jänner–März 2026: 8,67 €/m², wie noch auf wien.gv.at angegeben).",
+            "_maxRatePerSqmSource": "https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf",
+            "minBenefit": 5
         },
         "steiermark": {
             "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001326",
-            "_status": "teilweise verifiziert 2026",
-            "_note": "maxRentSubsidy (Höchstbeträge 1–5 Personen) entspricht der StWUG-DVO, Fassung 29.11.2026. incomeLimits: 2026 nicht verifiziert — die DVO kennt stattdessen eine Obergrenze von 1.680,00 € und eine Untergrenze von 1.308,39 € für das gewichtete Haushaltseinkommen (§ 4 Abs. 4 StWUG) sowie Freibeträge für Minderjährige (130/175/220 €). Das Rechenverfahren der App ist eine Näherung (Befund E, offen).",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001325",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "StWUG § 4 (Gewichtung, Begrenzung mit Wohnungskosten) und StWUG-DVO (Fassung 2.12.2026): Einkommen § 1/§ 2 (Jahresnetto inkl. Sonderzahlungen / 12, Steuer vor Absetzbeträgen, Familienbeihilfe zählt, Freibeträge 130/175/220 € je minderjährigem Kind), Obergrenze 1.680,00 €/Untergrenze 1.308,39 € (§ 4, ab 1.1.2026), Höchstbeträge § 5, Formel § 6. Keine Förderung bei Anspruch auf Sozialunterstützung (StWUG § 2 Abs. 8) und bis 10 € (StWUG § 5 Abs. 2). Die Höchstbeträge im StWUG § 4 Abs. 6 (188,25 € …) sind älter; maßgeblich ist DVO § 5 (seit 1.1.2025). Nicht modelliert: erhöhte Familienbeihilfe/Behinderung (Gewicht 0,8), Vermögen.",
             "name": "Steiermark",
-            "incomeLimits": {
-                "1": 1270.00,
-                "2": 1969.10,
-                "3": 2461.30,
-                "4": 2658.20,
-                "5": 2855.20,
-                "6": 2953.60,
-                "7": 3052.00
-            },
-            "officialWeightedIncomeUpperLimit": 1680.00,
-            "officialWeightedIncomeLowerLimit": 1308.39,
             "weightingFactors": {
                 "household": 0.5,
                 "adult": 0.5,
-                "minor": 0.3,
-                "disabled": 0.8
+                "minor": 0.3
             },
+            "minorAllowances": [
+                130.0,
+                175.0,
+                220.0
+            ],
+            "officialWeightedIncomeUpperLimit": 1680.0,
+            "officialWeightedIncomeLowerLimit": 1308.39,
             "maxRentSubsidy": {
                 "1": 196.91,
                 "2": 246.13,
                 "3": 265.82,
                 "4": 285.52,
-                "5": 295.36
+                "5": 295.36,
+                "6": 305.2,
+                "7": 315.04,
+                "8": 324.89
             },
-            "minHousingCostPercent": 0.20
+            "minBenefit": 10
         },
         "upperAustria": {
             "_source": "https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm",
             "_status": "2026 nicht verifiziert",
-            "_note": "Richtwerte für das generische Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_note": "Richtwerte für das generische Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
             "name": "Oberösterreich",
             "incomeLimits": {
-                "1": 1451.40,
-                "2": 2228.60,
-                "3": 2600.00,
-                "4": 2900.00,
-                "5": 3200.00
+                "1": 1451.4,
+                "2": 2228.6,
+                "3": 2600.0,
+                "4": 2900.0,
+                "5": 3200.0
             },
-            "maxRatePerSqm": 3.70,
-            "maxRatePerSqmNew": 8.00,
+            "maxRatePerSqm": 3.7,
+            "maxRatePerSqmNew": 8.0,
             "maxBenefit": 300,
             "appropriateSize": {
                 "1": 45,
                 "perAdditional": 15
             },
-            "minHousingCostPercent": 0.20
+            "minHousingCostPercent": 0.2,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         },
         "lowerAustria": {
             "_source": "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html",
             "_status": "2026 nicht verifiziert",
-            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
             "name": "Niederösterreich",
             "incomeLimits": {
-                "1": 1500.00,
-                "2": 2100.00,
-                "3": 2500.00,
-                "4": 2800.00,
-                "5": 3100.00
+                "1": 1500.0,
+                "2": 2100.0,
+                "3": 2500.0,
+                "4": 2800.0,
+                "5": 3100.0
             },
-            "maxRatePerSqm": 4.00,
+            "maxRatePerSqm": 4.0,
             "maxBenefit": 280,
-            "minHousingCostPercent": 0.25
+            "minHousingCostPercent": 0.25,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         },
         "salzburg": {
             "_source": "https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe",
             "_status": "teilweise verifiziert 2026",
-            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. €/m²-Richtwerte 2026 verifiziert; Einkommensgrenzen/Deckel sind Richtwerte (Befund E, offen), unverändert aus Rechenstand 2025.",
+            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. €/m²-Richtwerte 2026 verifiziert; Einkommensgrenzen/Deckel sind Richtwerte (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft), unverändert aus Rechenstand 2025.",
             "name": "Salzburg",
             "incomeLimits": {
-                "1": 1400.00,
-                "2": 2000.00,
-                "3": 2400.00,
-                "4": 2700.00,
-                "5": 3000.00
+                "1": 1400.0,
+                "2": 2000.0,
+                "3": 2400.0,
+                "4": 2700.0,
+                "5": 3000.0
             },
             "maxRatePerSqm": 12.57,
             "maxRatePerSqmRural": 11.17,
             "_maxRatePerSqmNote": "Richtwerte inkl. Aufschlag per 1. April 2026 (Stadt Salzburg u. a. 12,57 €/m², sonstige Gemeinden 11,17 €/m²), verifiziert auf salzburg.gv.at. Übrige Werte nicht verifiziert.",
             "maxBenefit": 350,
-            "minHousingCostPercent": 0.25
+            "minHousingCostPercent": 0.25,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         },
         "tyrol": {
             "_source": "https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/",
             "_status": "2026 nicht verifiziert",
-            "_note": "Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_note": "Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
             "name": "Tirol",
             "incomeLimits": {
-                "1": 1300.00,
-                "2": 2100.00,
-                "3": 2500.00,
-                "4": 2800.00,
-                "5": 3100.00
+                "1": 1300.0,
+                "2": 2100.0,
+                "3": 2500.0,
+                "4": 2800.0,
+                "5": 3100.0
             },
             "appropriateSize": {
                 "1": 50,
                 "perAdditional": 20,
                 "max": 150
             },
-            "maxRatePerSqm": 6.00,
+            "maxRatePerSqm": 6.0,
             "maxBenefit": 300,
             "minBenefit": 7,
-            "minHousingCostPercent": 0.20
+            "minHousingCostPercent": 0.2,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         },
         "vorarlberg": {
             "_source": "https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe",
             "_status": "2026 nicht verifiziert",
-            "_note": "Individuelle Berechnung. Richtwerte (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_note": "Individuelle Berechnung. Richtwerte (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
             "name": "Vorarlberg",
             "incomeLimits": {
-                "1": 1500.00,
-                "2": 2200.00,
-                "3": 2600.00,
-                "4": 3000.00,
-                "5": 3300.00
+                "1": 1500.0,
+                "2": 2200.0,
+                "3": 2600.0,
+                "4": 3000.0,
+                "5": 3300.0
             },
-            "maxRatePerSqm": 5.00,
+            "maxRatePerSqm": 5.0,
             "maxBenefit": 350,
             "vermoegensfreibetrag": 15000,
-            "minHousingCostPercent": 0.25
+            "minHousingCostPercent": 0.25,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         },
         "carinthia": {
             "_source": "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH",
             "_status": "2026 nicht verifiziert",
-            "_note": "Richtwerte für das Näherungsmodell (Befund E, offen); unverändert aus Rechenstand 2025.",
+            "_note": "Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
             "name": "Kärnten",
             "incomeLimits": {
-                "1": 1800.00,
-                "2": 2200.00,
-                "3": 2400.00,
-                "4": 2600.00,
-                "5": 2800.00
+                "1": 1800.0,
+                "2": 2200.0,
+                "3": 2400.0,
+                "4": 2600.0,
+                "5": 2800.0
             },
             "childBonus": 200,
-            "maxRatePerSqm": 4.00,
+            "maxRatePerSqm": 4.0,
             "maxBenefit": 500,
-            "betriebskostenPerSqm": 2.50,
+            "betriebskostenPerSqm": 2.5,
             "appropriateSize": {
                 "1": 50,
                 "perAdditional": 10
             },
-            "maxRentPerSqm": 10.60,
-            "minHousingCostPercent": 0.30,
-            "noContributionBelow": 1000
+            "maxRentPerSqm": 10.6,
+            "minHousingCostPercent": 0.3,
+            "noContributionBelow": 1000,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         },
         "burgenland": {
             "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
             "_status": "teilweise verifiziert 2026",
-            "_note": "maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E, offen). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).",
+            "_note": "maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).",
             "name": "Burgenland",
             "incomeLimits": {
-                "1": 1400.00,
-                "2": 2000.00,
-                "3": 2400.00,
-                "4": 2700.00,
-                "5": 3000.00
+                "1": 1400.0,
+                "2": 2000.0,
+                "3": 2400.0,
+                "4": 2700.0,
+                "5": 3000.0
             },
-            "maxRatePerSqm": 5.00,
+            "maxRatePerSqm": 5.0,
             "maxBenefit": 250,
             "minBenefit": 10,
-            "minHousingCostPercent": 0.25
+            "minHousingCostPercent": 0.25,
+            "_stand": "2026-12-02",
+            "_uiLabel": "Näherung, ungeprüft"
         }
     },
     "childcareCosts": {
@@ -283,80 +331,742 @@
             "fullDay": 0,
             "meals": 99.49,
             "name": "Wien",
-            "_note": "Städtische Kindergärten beitragsfrei; Essen ab September 2026: 99,49 €/Monat (Befreiung über MA 11 möglich)."
+            "_note": "Städtische Kindergärten beitragsfrei; Essen ab September 2026: 99,49 €/Monat (Befreiung über MA 11 möglich).",
+            "_stand": "2026-12-02"
         },
         "burgenland": {
             "_source": "https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/",
-            "_status": "2026 nicht verifiziert",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000713",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft",
+            "_note": "Gratiskindergarten seit 1.11.2019: Kindergarten- und Krippengruppen bis zum Schuleintritt beitragsfrei (Bgld. KBBG § 3 Abs. 7; öffentliche und beauftragte private Einrichtungen). Mittagessen: höchstens kostendeckender Beitrag des Erhalters (§ 4 Abs. 3), kein Landesbetrag – Essensbetrag ist ein Schätzwert, ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 0,
             "fullDay": 0,
             "meals": 70,
-            "name": "Burgenland",
-            "_note": "Öffentliche Kindergärten beitragsfrei seit 2019; Essensbeitrag Schätzwert."
+            "name": "Burgenland"
         },
         "carinthia": {
-            "_source": "https://www.ktn.gv.at/Themen-AZ/Details?thema=113",
-            "_status": "2026 nicht verifiziert",
+            "_source": "https://www.ktn.gv.at/kinderstipendium",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft",
+            "_note": "K-KBBG (LGBl. Nr. 13/2023): beitragsfrei ab dem 1. Lebensjahr bis zum Schuleintritt (Kindergarten, Kita ab 20 h/Woche, halb- und ganztags). Nicht umgestellte Einrichtungen dürfen bis 31.12.2026 noch Beiträge verlangen (dann Kinderstipendium). Verpflegung ausgenommen, Höhe legt die Einrichtung fest – Essensbetrag ist ein Schätzwert, ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 0,
             "fullDay": 0,
             "meals": 75,
-            "name": "Kärnten",
-            "_note": "Betreuung seit 2023 kostenfrei, nur Verpflegung + Material (Schätzwert)."
+            "name": "Kärnten"
         },
         "steiermark": {
-            "_source": "https://www.graz.at/cms/beitrag/10460440/9229453/Elternfoerderung_Kinderkrippen_Kindergaerten_Horte.html",
-            "_status": "2026 nicht verifiziert",
-            "halfDay": 0,
-            "fullDay": 294,
-            "meals": 110,
+            "_source": "https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/",
+            "_sourceTable": "https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf",
+            "_sourceTableUnder3": "https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf",
+            "_status": "teilweise verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_uiLabel": "Essen: Schätzwert, ungeprüft",
+            "_note": "Sozial gestaffelte Elternbeiträge des Landes Steiermark, Kinderbetreuungsjahr 2026/27 (14.9.2026–12.9.2027), gelten, wenn der Träger die Sozialstaffel anwendet. Stufe nach monatlichem Familiennetto ohne 13./14. Bezug und ohne Familienbeihilfe/KAB; Rückstufung um eine Stufe je weiterem Kind mit Familienbeihilfe. Halbtags = Tabelle 5–6 h, ganztags = Tabelle 9–10 h; verpflichtendes Kindergartenjahr (Alter 5) bis 6 h täglich beitragsfrei. Essensbeitrag: Schätzwert, 2026 nicht verifiziert (Sache des Trägers).",
             "name": "Steiermark",
-            "_note": "Sozial gestaffelt nach Einkommen, Beispiel: Ganztagsplatz privat ~294 €/Monat."
+            "model": "sozialstaffel",
+            "incomeLimits": [
+                2266.5,
+                2417.61,
+                2568.73,
+                2719.84,
+                2870.96,
+                3022.06,
+                3173.18,
+                3475.39,
+                3777.58
+            ],
+            "tables": {
+                "from3": {
+                    "halfDay": [
+                        0.0,
+                        36.21,
+                        54.33,
+                        72.45,
+                        90.63,
+                        108.81,
+                        126.87,
+                        145.05,
+                        163.2,
+                        181.35
+                    ],
+                    "fullDay": [
+                        0.0,
+                        60.35,
+                        90.55,
+                        120.75,
+                        151.05,
+                        181.35,
+                        211.45,
+                        241.75,
+                        272.0,
+                        302.25
+                    ]
+                },
+                "under3": {
+                    "halfDay": [
+                        57.18,
+                        93.39,
+                        111.51,
+                        129.63,
+                        147.81,
+                        165.99,
+                        184.05,
+                        202.23,
+                        220.38,
+                        238.53
+                    ],
+                    "fullDay": [
+                        95.3,
+                        155.65,
+                        185.85,
+                        216.05,
+                        246.35,
+                        276.65,
+                        306.75,
+                        337.05,
+                        367.3,
+                        397.55
+                    ]
+                },
+                "pflichtjahr": {
+                    "halfDay": 0,
+                    "fullDay": [
+                        0.0,
+                        24.14,
+                        36.22,
+                        48.3,
+                        60.42,
+                        72.54,
+                        84.58,
+                        96.7,
+                        108.8,
+                        120.9
+                    ]
+                }
+            },
+            "halfDay": 0,
+            "fullDay": 302.25,
+            "meals": 110,
+            "_mealsStatus": "2026 nicht verifiziert"
         },
         "upperAustria": {
-            "_source": "https://www.land-oberoesterreich.gv.at/kinderbetreuung.htm",
-            "_sourceStatus": "Quelle liefert HTTP 404 (Link-Check 2026-11-29); kein gleichwertiger offizieller Ersatz gefunden",
-            "_status": "2026 nicht verifiziert",
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000460",
+            "_sourceFees": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001301",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft",
+            "_note": "Oö. KBBG § 3 Abs. 3a: Krabbelstube und Kindergarten bis 13 Uhr beitragsfrei. Nachmittag: Oö. Elternbeitragsverordnung 2024 § 5: 3 % der Berechnungsgrundlage (Familien-Bruttoeinkommen/14, minus 200 € je weiterem Kind), Basis mindestens 50 €/höchstens 128 € pro Monat, ab 2025/26 nach VPI valorisiert – die valorisierten Beträge sind nicht amtlich veröffentlicht gefunden, daher bleibt der Ganztagsbetrag ein Schätzwert, ungeprüft. Verpflegung ist nicht im Elternbeitrag enthalten (Träger) – Schätzwert, ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 0,
             "fullDay": 73,
             "meals": 70,
-            "name": "Oberösterreich",
-            "_note": "Vormittag gratis ab 30 Monate, Nachmittag einkommensabhängig."
+            "name": "Oberösterreich"
         },
         "lowerAustria": {
-            "_source": "https://www.noe.gv.at/noe/Kinderbetreuung/Kinderbetreuung.html",
-            "_status": "2026 nicht verifiziert",
+            "_source": "https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html",
+            "_sourceUnder3": "https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft",
+            "_note": "NÖ: Landeskindergarten (ab 2 Jahren) Mo–Fr 7–13 Uhr kostenlos; unter 3 Jahren in Tagesbetreuungseinrichtungen über den NÖ Kinderbetreuungsbeitrag ebenfalls vormittags beitragsfrei (vor 7/nach 13 Uhr: 55,58–200,11 €/Monat ab März 2026, Förderrichtlinie). Kindergarten-Nachmittag und Mittagessen legt die Gemeinde fest – Ganztags- und Essensbetrag sind Schätzwerte, ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 0,
             "fullDay": 217,
             "meals": 64,
-            "name": "Niederösterreich",
-            "_note": "Vormittag bis 13 Uhr gratis, Nachmittag ~217 €/Monat lt. AK."
+            "name": "Niederösterreich"
         },
         "tyrol": {
-            "_source": "https://www.tirol.gv.at/bildung/elementarbildung/wissenswertes-fuer-eltern/",
-            "_status": "2026 nicht verifiziert",
+            "_source": "https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft",
+            "_note": "Tiroler Gratis-Kindergarten: halbtags (20 Wochenstunden) kostenlos für 4- und 5-Jährige. Für jüngere Kinder, Ganztag und Essen legt der Erhalter die Beiträge fest (Krippe: unverbindlicher Richtwert 1,20 €/Stunde ab 2026/27) – Halbtag unter 4 Jahren, Ganztag und Essen sind Schätzwerte, ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 0,
             "fullDay": 53,
             "meals": 88,
-            "name": "Tirol",
-            "_note": "Innsbruck Ganztag 52,50–60 €/Monat, Essen 4,40 €/Tag."
+            "name": "Tirol"
         },
         "salzburg": {
-            "_source": "https://www.stadt-salzburg.at/kinderbildungundkinderbetreuung",
-            "_status": "2026 nicht verifiziert",
+            "_source": "https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft",
+            "_note": "Land Salzburg: ab 3 Jahren (Stichtag 1.9.) übernimmt das Land den Elternbeitrag für 20 Wochenstunden; unter 3 keine Beitragsfreiheit. Rahmen für Ganztagsbeiträge ohne Verpflegung ab 1.9.2026: unter 3 Jahren 85–440 €, ab 3 Jahren höchstens 360 € (Gemeinde) bzw. 440 € (privat); die konkrete Höhe legt der Träger fest – Ganztags- und Essensbetrag sind Schätzwerte, ungeprüft. Halbtags für unter 3-Jährige ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 0,
             "fullDay": 113,
             "meals": 80,
-            "name": "Salzburg",
-            "_note": "20 h/Woche vom Land übernommen (113 €), jede Stunde darüber 0,40–0,80 €."
+            "name": "Salzburg"
         },
         "vorarlberg": {
-            "_source": "https://vorarlberg.at/kinderbetreuung",
-            "_status": "2026 nicht verifiziert",
+            "_source": "https://vorarlberg.at/documents/302033/34132061/Anlage.pdf/94366b1a-427a-0a07-35a1-5b3e09a3b260?t=1784101108624",
+            "_sourceInfo": "https://vorarlberg.at/-/leistbare-kinderbetreuung-soziale-staffelung-2026/2027",
+            "_status": "teilweise verifiziert 2026",
+            "_uiLabel": "5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft",
+            "_note": "Landestariftabelle 2026/27 (Mindest-/Höchsttarif, Träger wählt innerhalb): 5-Jährige bis 25 h 0 €; 3–4-Jährige bis 25 h 48–55 €; unter 2 Jahren 277–360 €, 2-Jährige 193–277 € (25 h). Soziale Staffelung (Sozialhilfe, Wohnbeihilfe, geringes Einkommen): 0–6 Jahre bis 25 h beitragsfrei – nicht modelliert. Halbtags-/Ganztags- und Essensbeträge sind Schätzwerte, ungeprüft.",
+            "_stand": "2026-12-02",
             "halfDay": 49,
             "fullDay": 100,
             "meals": 140,
             "name": "Vorarlberg",
-            "_note": "Kernzeit 3–4-Jährige ~45–49 €/Monat, 5-Jährige Kernzeit gratis."
+            "freeHalfDayFromAge": 5
+        }
+    },
+    "sozialhilfeLaender": {
+        "_note": "Sozialhilfe/Sozialunterstützung/Mindestsicherung der Länder außer Wien, Stand 2026. Euro-Beträge laut Landesverordnung bzw. Landesseite; wo nur Prozentsätze kundgemacht sind, aus Netto-Ausgleichszulagenrichtsatz 2026 (1.229,89 €) abgeleitet und als abgeleitet markiert. housing.share = im Satz enthaltener Wohnanteil, maxShare = höchstmöglicher Wohnanteil (Wohnkostenpauschale), reduceToActualCost = Kürzung bei geringeren Wohnkosten. wohnbeihilfe: 'excluded' = keine Wohnbeihilfe neben Sozialhilfe, 'housing' = Wohnbeihilfe mindert den Wohnanteil, 'income' = Wohnbeihilfe wird als Einkommen angerechnet (§ 7 Abs. 1 SH-GG). Nicht modelliert: Zuschläge für Behinderung, 175-%-Deckel (erst ab 3 Erwachsenen relevant), Vermögen, Unterhalt, Sonderbedarfe.",
+        "steiermark": {
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001661",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001656",
+            "_sourceInfo": "https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Höchstsatz 1.168,40 € ab 1.2.2026 (StSUG-DVO § 3 idF LGBl. Nr. 11/2026; 95 % des Netto-Ausgleichszulagenrichtsatzes, StSUG § 8 Abs. 2). Prozentsätze StSUG § 8 Abs. 3; Wohnanteil 40 % (§ 8 Abs. 5) plus Wohnkostenpauschale bis 15 % (§ 8 Abs. 6), höchstens die tatsächlichen Wohnkosten (§ 8 Abs. 7). Einkommen: Jahresnetto inkl. Sonderzahlungen / 12 (DVO § 2 Abs. 1). Wiedereinsteiger-Freibetrag 35 %, höchstens 20 % des Höchstsatzes (StSUG § 7 Abs. 4). Keine Wohnunterstützung neben Sozialunterstützung (StWUG § 2 Abs. 8). Jänner 2026 galt noch der Wert idF LGBl. Nr. 94/2025 (nicht modelliert).",
+            "name": "Steiermark",
+            "single": 1168.4,
+            "couplePerPerson": 817.88,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                292.1,
+                233.68,
+                175.26,
+                146.05,
+                140.21
+            ],
+            "singleParentSupplement": [
+                105.16,
+                70.1,
+                35.05
+            ],
+            "housing": {
+                "share": 0.4,
+                "maxShare": 0.55,
+                "includesMinors": false,
+                "includesSupplements": false,
+                "reduceToActualCost": true
+            },
+            "wohnbeihilfe": "excluded",
+            "freibetrag": {
+                "rate": 0.35,
+                "cap": 233.68
+            },
+            "incomeBasis": "jahr12"
+        },
+        "lowerAustria": {
+            "_source": "https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&Gesetzesnummer=20001239",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Richtsätze 2026 laut Land NÖ; NÖ SAG § 14: Wohnanteil 40 % (bei Eigentum 20 %), Kürzung bei geringerem Wohnaufwand oder bedarfsdeckender Wohnbeihilfe/Wohnzuschuss (§ 14 Abs. 2). Freibetrag 35 % des Erwerbsnettos nach Sozialhilfebezug (NÖ SAG § 15a).",
+            "name": "Niederösterreich",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                307.47,
+                245.98,
+                184.48,
+                153.74,
+                147.59
+            ],
+            "singleParentSupplement": [
+                147.59,
+                110.69,
+                73.79,
+                36.9
+            ],
+            "housing": {
+                "share": 0.4,
+                "maxShare": 0.4,
+                "ownerShare": 0.2,
+                "includesMinors": false,
+                "includesSupplements": false,
+                "reduceToActualCost": true
+            },
+            "wohnbeihilfe": "housing",
+            "freibetrag": {
+                "rate": 0.35
+            },
+            "incomeBasis": "laufend"
+        },
+        "upperAustria": {
+            "_source": "https://www.land-oberoesterreich.gv.at/23004.htm",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001049",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Richtsätze 2026 laut Land OÖ (Oö. SOHAG § 7). Ohne oder mit geringeren Wohnkosten Kürzung um bis zu 25 % (§ 7 Abs. 9). Wohnbeihilfe zählt als Leistung Dritter (§ 9 Abs. 2). Freibetrag 35 %, höchstens 20 % des Netto-AZ-Richtsatzes = 245,98 € (§ 9 Abs. 4).",
+            "name": "Oberösterreich",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                307.47,
+                245.98,
+                184.48,
+                153.74,
+                147.59
+            ],
+            "singleParentSupplement": [
+                147.59,
+                110.69,
+                73.79,
+                36.9
+            ],
+            "housing": {
+                "share": 0.25,
+                "maxShare": 0.25,
+                "includesMinors": false,
+                "includesSupplements": false,
+                "reduceToActualCost": true
+            },
+            "wohnbeihilfe": "income",
+            "freibetrag": {
+                "rate": 0.35,
+                "cap": 245.98
+            },
+            "incomeBasis": "laufend"
+        },
+        "salzburg": {
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001585",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000685",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Kundmachung der Richtsätze 2026 (LGBl. Nr. 124/2025). Sbg. SUG § 11: Wohngrundbetrag 40 % der Richtsätze, bei höheren Wohnkosten erweiterter Wohngrundbetrag bis 70 %, Kürzung bei geringerem Wohnbedarf. Die regionale Obergrenze (höchstzulässiger Wohnungsaufwand, Verordnung) ist nicht modelliert – sie kann niedriger sein. Erwerbsfreibetrag (§ 6 Abs. 4): 110,69 € bis 20 Wochenstunden, 221,38 € darüber; das Modell nimmt über 20 Stunden an.",
+            "name": "Salzburg",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                307.47
+            ],
+            "singleParentSupplement": [
+                147.59,
+                110.69,
+                73.79,
+                36.9
+            ],
+            "housing": {
+                "share": 0.4,
+                "maxShare": 0.7,
+                "includesMinors": true,
+                "includesSupplements": false,
+                "reduceToActualCost": true
+            },
+            "wohnbeihilfe": "income",
+            "freibetrag": {
+                "fixedIfEmployed": 221.38
+            },
+            "incomeBasis": "laufend"
+        },
+        "carinthia": {
+            "_source": "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000380",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "K-SHG 2021 § 12 Abs. 2: 100/70 % des Netto-AZ-Richtsatzes (1.229,89 € laut Land Kärnten), Kinder 21 % = 258,28 €, Alleinerziehende 12/9/6/3 % (Euro-Beträge abgeleitet). Wohnbedarf = 25 % der Summe (§ 12 Abs. 5); Wohnbeihilfe nach K-WBG ersetzt diesen Anteil (Differenz wird ausbezahlt). Keine Kürzung bei geringeren Wohnkosten im Gesetz. Freibetrag 35 %, höchstens 20 % des Satzes = 245,98 € (§ 8 Abs. 5).",
+            "name": "Kärnten",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                258.28
+            ],
+            "singleParentSupplement": [
+                147.59,
+                110.69,
+                73.79,
+                36.9
+            ],
+            "housing": {
+                "share": 0.25,
+                "maxShare": 0.25,
+                "includesMinors": true,
+                "includesSupplements": true,
+                "reduceToActualCost": false
+            },
+            "wohnbeihilfe": "housing",
+            "freibetrag": {
+                "rate": 0.35,
+                "cap": 245.98
+            },
+            "incomeBasis": "laufend"
+        },
+        "burgenland": {
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001464",
+            "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001445",
+            "_sourceInfo": "https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Bgld. Höchstsatzverordnung § 1 idF LGBl. Nr. 102/2025 (ab 1.1.2026): Höchstsätze inkl. 40 % Wohnanteil, Kürzung bei geringerem Wohnbedarf; keine Zuschläge für Alleinerziehende. Freibetrag 35 % nach sechsmonatigem Bezug (Bgld. SUG § 10 Abs. 4). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung.",
+            "name": "Burgenland",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                282.87
+            ],
+            "housing": {
+                "share": 0.4,
+                "maxShare": 0.4,
+                "includesMinors": false,
+                "includesSupplements": false,
+                "reduceToActualCost": true
+            },
+            "wohnbeihilfe": "excluded",
+            "freibetrag": {
+                "rate": 0.35
+            },
+            "incomeBasis": "laufend"
+        },
+        "tyrol": {
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000455",
+            "_sourceAmount": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html",
+            "_sourceHousing": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "TMSG idF ab 1.7.2026: Bemessungsgrundlage § 5a (100/70 %, Kinder 30/25/21/17/14/12 %), Lebensunterhalt 60 % (§ 5b), Wohnen nach tatsächlichem Aufwand plus 15-%-Pauschale, höchstens 70 % der Bemessungsgrundlage (§ 5c), Alleinstehende höchstens 825 € (LGBl. Nr. 45/2026 § 1 Abs. 2), Zuschläge Alleinerziehende 10/7,5/5/3 % (§ 5d). Ausgangsbetrag 2026: 1.229,89 € (LGBl. Nr. 98/2025); Euro-Beträge daraus abgeleitet. Die bezirksweisen Höchstbeträge (Anlage zu LGBl. Nr. 45/2026) sind nicht modelliert; der Rechner nimmt die gesetzliche Obergrenze von 70 % an (in vielen Bezirken niedriger). Mietzins-/Wohnbeihilfe mindert die Wohnleistung. Freibetrag 35 %, höchstens 35 % des Ausgangsbetrags. Jänner–Juni 2026 galt das alte System (nicht modelliert).",
+            "name": "Tirol",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byCount",
+            "minorRates": [
+                368.97,
+                307.47,
+                258.28,
+                209.08,
+                172.18,
+                147.59
+            ],
+            "singleParentSupplement": [
+                122.99,
+                92.24,
+                61.49,
+                36.9
+            ],
+            "housing": {
+                "share": 0.4,
+                "maxShare": 0.7,
+                "includesMinors": true,
+                "includesSupplements": false,
+                "reduceToActualCost": true,
+                "pauschalePct": 0.15,
+                "singleCap": 825
+            },
+            "wohnbeihilfe": "housing",
+            "freibetrag": {
+                "rate": 0.35,
+                "cap": 430.46
+            },
+            "incomeBasis": "laufend"
+        },
+        "vorarlberg": {
+            "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001618",
+            "_sourceRegulation": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001631",
+            "_status": "verifiziert 2026",
+            "_stand": "2026-12-02",
+            "_note": "Sozialleistungsgesetz § 10 Abs. 2: 100/70 %, Kinder 32 % (1.–3.), 22 % (4.–6.), 17 % (ab 7.), bei Alleinerziehenden je Kind +3 %; Basis Netto-AZ-Richtsatz 2026 1.229,89 € (Euro-Beträge abgeleitet). 60 % Lebensunterhalt / 40 % Wohnen (§ 10 Abs. 4, SLV § 3 Abs. 1, Kürzung bei geringerem Wohnbedarf); Wohnkostenpauschale bis 70 % (§ 10 Abs. 5), höchstens 650/800/875/960/1.100/1.240 € je Haushaltsgröße (SLV § 3 Abs. 2). Freibetrag 25 % des Nettoeinkommens, höchstens 35 % des Netto-AZ = 430,46 € (SLV § 2 Abs. 1).",
+            "name": "Vorarlberg",
+            "single": 1229.89,
+            "couplePerPerson": 860.92,
+            "minorRatesMode": "byRank",
+            "minorRates": [
+                393.56,
+                393.56,
+                393.56,
+                270.58,
+                270.58,
+                270.58,
+                209.08
+            ],
+            "singleParentSupplement": [
+                36.9
+            ],
+            "housing": {
+                "share": 0.4,
+                "maxShare": 0.7,
+                "includesMinors": true,
+                "includesSupplements": true,
+                "reduceToActualCost": true,
+                "capByHouseholdSize": [
+                    650,
+                    800,
+                    875,
+                    960,
+                    1100,
+                    1240
+                ]
+            },
+            "wohnbeihilfe": "income",
+            "freibetrag": {
+                "rate": 0.25,
+                "cap": 430.46
+            },
+            "incomeBasis": "laufend"
+        }
+    },
+    "laenderStatus": {
+        "_note": "Belegstand je Bundesland und Kategorie (Stand der Prüfung). status: 'belegt' = alle verwendeten Werte mit amtlicher Quelle; 'teilweise' = Teile belegt, der Rest ist im label als ungeprüft ausgewiesen; 'ungeprüft' = keine belegten Landeswerte. Länder ohne eigene Sozialhilfe-Konfiguration rechnen mit Wiener Werten und werden als 'Wiener Werte, ungeprüft' ausgewiesen.",
+        "vienna": {
+            "name": "Wien",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt (WMG-VO 2026)",
+                "sources": [
+                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "belegt",
+                "label": "belegt (WrWbG)",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000697",
+                    "https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag",
+                    "https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "belegt",
+                "label": "belegt (städtische Kindergärten)",
+                "sources": [
+                    "https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "steiermark": {
+            "name": "Steiermark",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "Sozialunterstützung belegt (StSUG-DVO 2026)",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001661",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001656",
+                    "https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "belegt",
+                "label": "Wohnunterstützung belegt (StWUG-DVO)",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001326",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001325"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/",
+                    "https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf",
+                    "https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "lowerAustria": {
+            "name": "Niederösterreich",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt",
+                "sources": [
+                    "https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&Gesetzesnummer=20001239"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html",
+                    "https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "upperAustria": {
+            "name": "Oberösterreich",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt",
+                "sources": [
+                    "https://www.land-oberoesterreich.gv.at/23004.htm",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001049"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000460",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001301"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "salzburg": {
+            "name": "Salzburg",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt)",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001585",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000685"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "tyrol": {
+            "name": "Tirol",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt)",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000455",
+                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html",
+                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "vorarlberg": {
+            "name": "Vorarlberg",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001618",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001631"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft",
+                "sources": [
+                    "https://vorarlberg.at/documents/302033/34132061/Anlage.pdf/94366b1a-427a-0a07-35a1-5b3e09a3b260?t=1784101108624",
+                    "https://vorarlberg.at/-/leistbare-kinderbetreuung-soziale-staffelung-2026/2027"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "carinthia": {
+            "name": "Kärnten",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt",
+                "sources": [
+                    "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000380"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.ktn.gv.at/kinderstipendium"
+                ],
+                "stand": "2026-12-02"
+            }
+        },
+        "burgenland": {
+            "name": "Burgenland",
+            "sozialhilfe": {
+                "status": "belegt",
+                "label": "belegt",
+                "sources": [
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001464",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001445",
+                    "https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/"
+                ],
+                "stand": "2026-12-02"
+            },
+            "wohnbeihilfe": {
+                "status": "ungeprüft",
+                "label": "Näherung, ungeprüft",
+                "sources": [
+                    "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/"
+                ],
+                "stand": "2026-12-02"
+            },
+            "kinderbetreuung": {
+                "status": "teilweise",
+                "label": "Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft",
+                "sources": [
+                    "https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000713"
+                ],
+                "stand": "2026-12-02"
+            }
         }
     }
 }

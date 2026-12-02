@@ -210,7 +210,8 @@ const FormManager = {
             combinedMonthlyNet,
             annualTax: taxResult.annualTax,
             annualTaxLaufend: taxResult.annualTaxLaufend,
-            tariffTax: taxResult.tariffTax
+            tariffTax: taxResult.tariffTax,
+            ...BenefitsCalculator.incomeFacts(taxResult, partnerTaxResult)
         });
 
         document.getElementById('disposableIncome').textContent = this.formatCurrency(benefits.disposableIncome);
@@ -218,10 +219,34 @@ const FormManager = {
         document.getElementById('netIncome').textContent = this.formatCurrency(benefits.trueNetIncome);
         document.getElementById('totalBenefits').textContent = this.formatCurrency(benefits.totalMonthlyBenefits);
 
+        this.renderLandNote(formData.federalState, benefits);
         this.renderBreakdown(formData, taxResult, benefits, partnerTaxResult);
         ChartManager.createChart('incomeChart', formData, formData.monthlyGross);
         RecommendationsManager.generateRecommendations(formData, taxResult, benefits);
         UIState.updateStickyBar(benefits.disposableIncome, benefits.totalHouseholdIncome, benefits.totalMonthlyBenefits);
+    },
+
+    renderLandNote(state, benefits) {
+        const el = document.getElementById('landNote');
+        if (!el || typeof BenefitsCalculator.getLandNote !== 'function') return;
+        const note = BenefitsCalculator.getLandNote(state, benefits);
+        el.replaceChildren();
+        const strong = document.createElement('strong');
+        strong.textContent = `Werte ${note.name}` + (note.stand ? ` (Stand ${note.stand.split('-').reverse().join('.')})` : '') + ': ';
+        el.append(strong);
+        note.items.forEach((item, i) => {
+            if (i > 0) el.append(' · ');
+            const span = document.createElement('span');
+            span.className = item.status === 'belegt' ? 'land-ok' : 'land-unchecked';
+            span.textContent = `${item.title}: ${item.label}`;
+            el.append(span);
+        });
+        el.append(' ');
+        const link = document.createElement('a');
+        link.href = 'berechnungen.html#laender';
+        link.textContent = 'Quellen je Land';
+        el.append(link);
+        el.classList.toggle('has-unchecked', note.ungeprueft);
     },
 
     renderBreakdown(formData, taxResult, benefits, partnerTaxResult = null) {

@@ -237,7 +237,7 @@ const UIState = {
         const hint = document.querySelector('#housingCostGroup .input-hint');
 
         const config = {
-            rent: { label: 'Miete', hint: 'Hauptmietzins ohne Betriebskosten' },
+            rent: { label: 'Miete', hint: 'Bruttomiete: Hauptmietzins inkl. Betriebskosten, ohne Strom/Heizung' },
             owned: { label: 'Wohnnebenkosten', hint: 'Monatliche Betriebskosten (ohne Kredit)' },
             loan: { label: 'Kreditrate + Nebenkosten', hint: 'Monatliche Kreditrate inkl. Betriebskosten' }
         };

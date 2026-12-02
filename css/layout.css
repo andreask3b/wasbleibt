@@ -81,6 +81,28 @@
     font-weight: 800;
 }
 
+.land-note {
+    margin: 0;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.land-note:empty {
+    display: none;
+}
+
+.land-note.has-unchecked {
+    border-left: 4px solid var(--warning-amber);
+}
+
+.land-note .land-unchecked {
+    font-weight: 700;
+}
+
 .trust-strip {
     padding: var(--spacing-md) var(--spacing-lg);
     background: var(--bg-secondary);

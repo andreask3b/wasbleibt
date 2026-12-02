@@ -1,6 +1,6 @@
 # Verifikation 2026: Rechenwerte, Quellen, Sozialleistungen (`benefits.js`, `calculator.js`)
 
-**Datum:** 2026-11-29 · **Rechenstand:** 2026 · **Vorgänger:** [`archive/Benefits-Verifikation-2025.md`](archive/Benefits-Verifikation-2025.md)
+**Datum:** 2026-11-29, Länderwerte 2026-12-02 · **Rechenstand:** 2026 · **Vorgänger:** [`archive/Benefits-Verifikation-2025.md`](archive/Benefits-Verifikation-2025.md)
 
 Jede Zahl in `js/calculator.js` und `js/data/benefits-data.json` trägt eine Quellen-URL. In der JSON hat
 jeder Werteblock zusätzlich `_status` mit einem der Werte „verifiziert 2026“, „teilweise verifiziert 2026“
@@ -51,20 +51,13 @@ Der Familienbonus Plus ist laut BMF für 2024–2026 unverändert (2.000/700 €
 | Minderjähriges Kind | 326,43 | **332,07 €** (bestätigt den Wert aus Commit b274137) | 83,02 € |
 | Mietbeihilfenobergrenzen | – | 667,78 € (1 Erw.), 776,06–1.648,85 € (1 Erw. + 1–10 Kinder), 899,31 € (Paar), 986,01–1.766,31 € (Paar + 1–10 Kinder) | Obergrenzen enthalten den Grundbetrag |
 
-Status: verifiziert (Primärquelle LGBl.). Die App verwendet die Wiener Werte für **alle** Bundesländer
-(UI-Hinweis vorhanden).
+Status: verifiziert (Primärquelle LGBl.). Seit 2026-12-02 gelten die Wiener Werte nur noch für Wien; die
+übrigen Länder rechnen mit eigenen, belegten Landeswerten (siehe [Laenderwerte-2026.md](Laenderwerte-2026.md)).
 
-### Wohnbeihilfe und Kinderbetreuung
+### Wohnbeihilfe, Kinderbetreuung, Sozialhilfe der Länder
 
-| Block | Status | Details |
-|---|---|---|
-| Wien | teilweise | **8,67 €/m²** ([Stadt Wien](https://www.wien.gv.at/wohnen/wohnbeihilfe-wohnungsaufwand-ahs-info)) und **Mindesteinkommen 2026** 1.229,89 € + 491,95 € je Partner:in + 332,07 € je Kind < 18 + 922,42 € je Kind 18–25 ([Stadt Wien](https://www.wien.gv.at/wohnen/wohnbeihilfe-haushaltseinkommen-ahs-info)) verifiziert. **Höchsteinkommen (1.693,60 … 2.750 €) und Nutzflächen: 2026 nicht verifiziert, unverändert** (auf wien.gv.at nicht veröffentlicht). |
-| Steiermark | teilweise | Höchstbeträge 196,91 / 246,13 / 265,82 / 285,52 / 295,36 € = [StWUG-DVO, Fassung 29.11.2026](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001326). **Einkommensgrenzen der App 2026 nicht verifiziert**: Die DVO verwendet ein gewichtetes Haushaltseinkommen mit Obergrenze 1.680,00 € / Untergrenze 1.308,39 € und Kinderfreibeträgen 130/175/220 € (in der JSON als Referenz hinterlegt, nicht verwendet). |
-| Salzburg | teilweise | Richtwerte ab 1.4.2026: **12,57 €/m²** (Stadt Salzburg u. a.) / **11,17 €/m²** ([salzburg.gv.at](https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe)); übrige Werte nicht verifiziert |
-| Burgenland | teilweise | max. **5 €/m²**, Mindestbetrag **10 €** ([burgenland.at](https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/)); Einkommensgrenzen und Deckel 250 € nicht verifiziert |
-| OÖ, NÖ, Tirol, Vorarlberg, Kärnten | 2026 nicht verifiziert | Richtwerte aus dem Rechenstand 2025 unverändert, Quellen-URLs aktualisiert, wo sie 404 lieferten |
-| Kinderbetreuung Wien | verifiziert | Kindergarten beitragsfrei, Essen **99,49 €/Monat ab September 2026** ([Stadt Wien](https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten)) |
-| Kinderbetreuung übrige Länder | 2026 nicht verifiziert | Schätzwerte unverändert; OÖ-Quelle liefert 404, kein gleichwertiger Ersatz gefunden |
+Seit 2026-12-02 in [Laenderwerte-2026.md](Laenderwerte-2026.md) dokumentiert (je Land und Kategorie: belegt
+mit Quelle und Stand oder als ungeprüft gekennzeichnet; `laenderStatus` in der JSON, Test `test/laender.test.mjs`).
 
 ## 2. Familienbeihilfe vs. Sozialhilfe: abgeglichen
 
@@ -115,13 +108,17 @@ niedriger Steuer).
 
 ### Referenzfälle (App, Rechenstand 2026, Wien)
 
+Stand 2026-12-02 (nach Umstellung der Wiener Wohnbeihilfe auf das WrWbG-Verfahren, Punkt D): Beim Paar-Fall ist
+jetzt die Wohnbeihilfe (395,21 €) günstiger als die Mindestsicherung (271,60 €), daher wird sie angesetzt.
+
+
 | Fall | Netto lfd. | Familienbeihilfe | Kindermehrbetrag/Mt. | Steuergutschr./Mt. | Mindestsicherung | Wohnbeihilfe | Was bleibt |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Single, 1.000 € brutto, Miete 700 €, 50 m² | 846,30 | 0,00 | 0,00 | 0,00 | 743,90 | 0,00 | 890,20 |
 | Single, 2.500 € brutto, Miete 800 €, 50 m² | 1.899,58 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 | 1.099,58 |
 | Alleinerz., 2 Kinder (4, 7), 1.500 € brutto, Miete 800 €, 70 m² | 1.269,45 | 455,00 | 90,63 | 69,00 | 951,07 | 0,00 | 2.035,15 |
 | Alleinerz., 2 Kinder (4, 7), 0 € brutto, Miete 800 € | 0,00 | 455,00 | 0,00 | 69,00 | 2.220,52 | 0,00 | 1.944,52 |
-| Paar, 3.000 € + 0 €, 1 Kind (2), Miete 900 €, 75 m² | 2.168,83 | 209,30 | 0,00 | 217,67 | 271,60 | 0,00 | 1.967,40 |
+| Paar, 3.000 € + 0 €, 1 Kind (2), Miete 900 €, 75 m² | 2.168,83 | 209,30 | 0,00 | 217,67 | 0,00 | 395,21 | 2.091,01 |
 
 ## 4. Offene Punkte D und E (Wohnbeihilfe-Verfahren)
 
@@ -136,23 +133,35 @@ niedriger Steuer).
 keine Zumutbarkeitstabelle (Wien), keine Formeln oder Parameter je Land, keine Entscheidung zur gewünschten
 Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen“.
 
-**Entscheidung:** Kein Verfahren erfunden; D und E bleiben **offen**. Umgesetzt wurden nur belegte
-Rahmenregeln (Wien: Mindesteinkommen und Ausschluss neben Mindestsicherung, siehe 3.2) und belegte Parameter
-(Wien 8,67 €/m², Salzburg- und Burgenland-Sätze, Steiermark-Höchstbeträge). Für die Umsetzung von D/E wird
-benötigt: (D) die aktuelle Zumutbarkeitstabelle nach Wiener Wohnbauförderungsgesetz/DVO samt Höchsteinkommen
-und Nutzflächen; (E) je Land die Berechnungsvorschrift (Gesetz/Richtlinie/Verordnung) und die gewünschte
-Abbildungstiefe. Für die Steiermark liegt die DVO vor (gewichtetes Einkommen, Ober-/Untergrenze); das
-Einschleifverfahren zwischen den Grenzen ergibt sich aber aus dem StWUG und wurde nicht nachgebaut.
+**Entscheidung (2026-11-29):** Kein Verfahren erfunden; D und E blieben zunächst offen.
+
+**Einordnung und Umsetzung (2026-12-02):**
+
+- **D – erledigt.** Das Verfahren steht vollständig im Wiener Wohnbeihilfegesetz
+  ([WrWbG, RIS LrW 20000697](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000697),
+  LGBl. für Wien Nr. 65/2025): Mindest-/Höchsthaushaltseinkommen (§ 4), angemessene Nutzfläche 60/+15/+10 m²
+  (§ 6 Abs. 1), Höchstsatz je m² = Richtwert + 2 € BK, valorisiert (§ 6 Abs. 4), Nullzumutbarkeitsgrenze
+  75/37,5/27 % des Mindeststandards und Zumutbarkeitsstufen 22,5 % zu 50/70/90/100 % (§ 7 Abs. 7), Höhe § 8.
+  Umgesetzt in `calculateWohnbeihilfeVienna`, Parameter in `wohnbeihilfe.vienna`. Höchstsatz ab 1.4.2026:
+  6,74 € (Richtwert, [Statistik Austria](https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf))
+  + 2,02 € = **8,76 €/m²** (abgeleitet; wien.gv.at nennt noch 8,67 € für Jänner–März). Die bisherigen
+  Höchsteinkommen 1.693,60 … 2.750 € (nicht belegt) sind entfernt; das Höchsteinkommen ergibt sich aus § 4 Abs. 4.
+- **E – Steiermark erledigt, übrige Länder eingeordnet.** Steiermark: StWUG § 4 + StWUG-DVO §§ 1–6 vollständig
+  nachgebaut (Jahresnetto/12, FB zählt, Kinderfreibeträge, Gewichtung, lineare Einschleifung zwischen
+  1.308,39 € und 1.680,00 €, Höchstbeträge 1–8 Personen, keine Wohnunterstützung neben Sozialunterstützung).
+  OÖ, NÖ, Sbg, Tirol, Vbg, Ktn, Bgld: Die Landesverfahren sind **nicht** nachgebaut; das Näherungsmodell bleibt
+  und ist in Rechner und `berechnungen.html` als **„Näherung, ungeprüft“** gekennzeichnet. Bewusst nicht
+  „Wiener Werte“, weil diese Länder keine Wiener Werte verwenden. Belegt und umgesetzt ist dagegen das
+  Zusammenspiel Wohnbeihilfe ↔ Sozialhilfe je Land (siehe Laenderwerte-2026.md).
 
 ## 5. Weitere offene Punkte / bekannte Vereinfachungen
 
-- Sozialhilfe außerhalb Wiens: Landesrichtsätze und Wohnkostenregeln weichen ab; die App nutzt Wien-Werte.
+- Sozialhilfe außerhalb Wiens: seit 2026-12-02 mit Landeswerten; Vereinfachungen siehe Laenderwerte-2026.md.
 - Mindestsicherung: Partner:innen ohne Anspruch (§ 10 Abs. 1 WMG), Vermögen, Unterhalt und
   Altersstufen 18–25 sind nicht modelliert; Kinder ≥ 18 werden wie minderjährige Kinder behandelt.
-- Wohnkosten: Das Eingabefeld ist „Hauptmietzins ohne Betriebskosten“; Mietbeihilfe und Wohnbeihilfe
-  stellen real teils auf Bruttomiete bzw. Wohnungsaufwand ab. Bei „Eigentum (mit Kredit)“ wird der
-  Betrag wie Miete behandelt (unverändert gegenüber vorher).
+- Wohnkosten: Das Eingabefeld ist seit 2026-12-02 die **Bruttomiete** (Hauptmietzins inkl. Betriebskosten,
+  ohne Strom/Heizung), weil Wohnbeihilfe und Sozialhilfe auf den Wohnungsaufwand abstellen. Bei „Eigentum
+  (mit Kredit)“ wird der Betrag wie Miete behandelt (unverändert gegenüber vorher).
 - AVAB-Partnergrenze: Partner-„Einkünfte“ werden als Monatsbrutto × 12 angenähert (unverändert).
-- Burgenland: laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung; nicht modelliert
-  (die Exklusivität ist nur für Wien umgesetzt).
-- Kinderbetreuungskosten außer Wien: Schätzwerte, nicht verifiziert.
+- Wohnbeihilfe außerhalb Wien/Steiermark: Näherung, ungeprüft (Punkt E).
+- Kinderbetreuung: landesweite Regeln belegt, Gemeinde-/Trägerbeiträge und Essen Schätzwerte (ungeprüft).

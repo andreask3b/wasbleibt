@@ -158,11 +158,12 @@ const RecommendationsManager = {
         };
 
         let partnerNetIncome = 0;
+        let partnerTaxResult = null;
         // Konsistent mit Chart/Hero: laufendes Netto als Vergleichsbasis.
         let combinedMonthlyNet = taxResult.netLaufend;
 
         if (formData.familyStatus === 'married' && formData.partnerIncome > 0) {
-            const partnerTaxResult = TaxCalculator.calculateMonthlyNet(formData.partnerIncome, { federalState: formData.federalState });
+            partnerTaxResult = TaxCalculator.calculateMonthlyNet(formData.partnerIncome, { federalState: formData.federalState });
             partnerNetIncome = partnerTaxResult.netLaufend;
             combinedMonthlyNet += partnerTaxResult.netLaufend;
         }
@@ -174,7 +175,8 @@ const RecommendationsManager = {
             combinedMonthlyNet,
             annualTax: taxResult.annualTax,
             annualTaxLaufend: taxResult.annualTaxLaufend,
-            tariffTax: taxResult.tariffTax
+            tariffTax: taxResult.tariffTax,
+            ...BenefitsCalculator.incomeFacts(taxResult, partnerTaxResult)
         });
 
         return formData.wiedereinsteiger

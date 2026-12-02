@@ -51,7 +51,8 @@ const ChartManager = {
                 combinedMonthlyNet,
                 annualTax: taxResult.annualTax,
                 annualTaxLaufend: taxResult.annualTaxLaufend,
-                tariffTax: taxResult.tariffTax
+                tariffTax: taxResult.tariffTax,
+                ...BenefitsCalculator.incomeFacts(taxResult, partnerTaxResult)
             });
 
             points.push({

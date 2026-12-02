@@ -98,7 +98,8 @@ const PovertyTrapPage = {
             partnerNetIncome: 0,
             annualTax: taxResult.annualTax,
             annualTaxLaufend: taxResult.annualTaxLaufend,
-            tariffTax: taxResult.tariffTax
+            tariffTax: taxResult.tariffTax,
+            ...BenefitsCalculator.incomeFacts(taxResult)
         });
 
         return { taxResult, benefits };
