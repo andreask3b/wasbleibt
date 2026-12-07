@@ -162,8 +162,10 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
   nicht nachgebaut, Details in `wohnbeihilfe.tyrol._note`. Vorarlberg (seit 2026-12-07, Status „teilweise“): Wohnbeihilferichtlinie 2026
   nachgebaut (`calculateWohnbeihilfeVorarlberg`, mit dem Wohnbeihilfe-Rechner 2026 des Landes an 434 Fällen abgeglichen: 369 von 378 vergleichbaren
   Fällen auf den Cent gleich, 9 Abweichungen wegen der 35-%-Grenze im Landesrechner); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und
-  Beschäftigungserfordernis ungeprüft, Details in `wohnbeihilfe.vorarlberg._note`. Kärnten (seit 2026-12-07, Status „teilweise“): Kärntner Wohnbeihilfegesetz (K-WBHG § 6, § 7) mit der Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025) nachgebaut (`calculateWohnbeihilfeKaernten`, Wohnbeihilfe und Betriebskostenunterstützung; förderrelevant je Bestandteil, Gegenprobe fünf Rechenbeispiele der Informationsbroschüre BW18 / Flyer BW491, Stand Juli 2026: 294,65 / 254,09 statt 254,10 / 480,68 / 126,00 / 51,99 €); Bruttomiete als Pauschalmiete (Hauptmietzins 61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft, Details in `wohnbeihilfe.carinthia._note`. Bgld: Das Landesverfahren ist **nicht** nachgebaut; das Näherungsmodell bleibt
-  und ist in Rechner und `berechnungen.html` als **„Näherung, ungeprüft“** gekennzeichnet. Bewusst nicht
+  Beschäftigungserfordernis ungeprüft, Details in `wohnbeihilfe.vorarlberg._note`. Kärnten (seit 2026-12-07, Status „teilweise“): Kärntner Wohnbeihilfegesetz (K-WBHG § 6, § 7) mit der Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025) nachgebaut (`calculateWohnbeihilfeKaernten`, Wohnbeihilfe und Betriebskostenunterstützung; förderrelevant je Bestandteil, Gegenprobe fünf Rechenbeispiele der Informationsbroschüre BW18 / Flyer BW491, Stand Juli 2026: 294,65 / 254,09 statt 254,10 / 480,68 / 126,00 / 51,99 €); Bruttomiete als Pauschalmiete (Hauptmietzins 61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft, Details in `wohnbeihilfe.carinthia._note`. Burgenland (seit 2026-12-07, Status „teilweise“): Bgld. WFG 2018 § 18 und Richtlinie für die Gewährung von Wohnbeihilfen (ab 1.1.2026, Anlage 1, Richtwert 6,15 €/m², Deckel 5 €/m² und 250 €)
+  nachgebaut (`calculateWohnbeihilfeBurgenland`); das Land veröffentlicht weder Rechner noch Rechenbeispiele, Gegenprobe nur durch eine unabhängige Nachrechnung (Python, Tabelle direkt aus dem PDF-Text, rund 15.900 Fälle, 0 Abweichungen) und von Hand
+  gerechnete Tests; Hauptmietzins aus der Bruttomiete (Betriebskosten 1,908 €/m², 10 % USt), Richtwert × tatsächliche Fläche, Genossenschaftswohnungen (WGG), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft,
+  Details in `wohnbeihilfe.burgenland._note`. Das Näherungsmodell mit **„Näherung, ungeprüft“** gilt damit nur noch für NÖ. Bewusst nicht
   „Wiener Werte“, weil dieses Land keine Wiener Werte verwendet. Belegt und umgesetzt ist dagegen das
   Zusammenspiel Wohnbeihilfe ↔ Sozialhilfe je Land (siehe Laenderwerte-2026.md).
 
@@ -176,6 +178,6 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
   ohne Strom/Heizung), weil Wohnbeihilfe und Sozialhilfe auf den Wohnungsaufwand abstellen. Bei „Eigentum
   (mit Kredit)“ wird der Betrag wie Miete behandelt (unverändert gegenüber vorher).
 - AVAB-Partnergrenze: Partner-„Einkünfte“ werden als Monatsbrutto × 12 angenähert (unverändert).
-- Wohnbeihilfe außerhalb Wien/Steiermark: Näherung, ungeprüft (Punkt E).
+- Wohnbeihilfe Niederösterreich: Näherung, ungeprüft (Punkt E; die übrigen Länder sind nachgebaut, siehe Laenderwerte-2026.md).
 - Kinderbetreuung: landesweite Regeln belegt, Gemeinde-/Trägerbeiträge und Essen Schätzwerte (ungeprüft).
 - Tirol: Freibetrag 35 % nach TMSG § 15 Abs. 3 lit. a auch dauerhaft für erwerbstätige Alleinerziehende mit Kind bis zum Ende des Pflichtschulalters; im Modell nur mit Wiedereinsteiger-Haken (konservativ).

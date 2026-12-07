@@ -493,22 +493,64 @@
         },
         "burgenland": {
             "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
+            "_sourceRichtlinie": "https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf",
+            "_sourceGesetz": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001187",
+            "_sourceRichtwert": "https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf",
+            "_sourceBetriebskosten": "https://www.statistik.at/fileadmin/pages/351/ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods",
             "_status": "teilweise verifiziert 2026",
-            "_note": "maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).",
+            "_stand": "2026-12-07",
+            "_note": "Burgenländisches Wohnbauförderungsgesetz 2018 (Bgld. WFG 2018, LGBl. Nr. 60/2018) § 18 und Richtlinie für die Gewährung von Wohnbeihilfen (rückwirkend ab 1.1.2026; sie löst die Richtlinie vom 23.12.2025 ab) § 2, § 5, § 9, § 10 und Anlage 1: Wohnbeihilfe = anrechenbarer Wohnungsaufwand − zumutbarer Wohnungsaufwand, höchstens 5 € je anrechenbarem m² und 250 € im Monat; Beträge bis 10 € werden nicht gewährt. Anrechenbar ist für nicht gemeinnützige Mietwohnungen nur der Hauptmietzins ohne Umsatzsteuer und ohne Betriebskosten (§ 9 Abs. 2), höchstens der Burgenländische Richtwert (6,15 €/m² ab 1.4.2026, Statistik Austria) × Nutzfläche (§ 10 Abs. 1). Anrechenbare Fläche: 50 m² (1 Erwachsener) oder 70 m² (mehr als 1 Erwachsener) + 10 m² je Kind, höchstens tatsächliche Größe und 100 m². Zumutbar: Tabelle Anlage 1 nach Personenzahl und Bemessungsgrundlage ÷ 12 (Stufen von 36 €, ab 1.806 € je nach Spalte 20 % der Bemessungsgrundlage), −30 % bei mindestens 3 Kindern, behindertem Kind oder Erwerbsminderung ab 55 %. Land bietet weder Rechner noch Rechenbeispiele; Gegenprobe nur durch eine unabhängige Nachrechnung des Textes. AUSLEGUNGEN: (1) Das Formular fragt die Bruttomiete inkl. Betriebskosten; Betriebskosten werden mit 1,908 €/m² (Statistik Austria, Mikrozensus 2025, Burgenland, Durchschnitt Hauptmiete inkl. USt) abgezogen, der Rest durch 1,10 geteilt (10 % USt); ein Hauptmietzins-Feld im Rechner fehlt. (2) Richtwertgrenze = Richtwert × tatsächliche Nutzfläche, ohne Zu- und Abschläge. (3) Einkommen = Jahresnetto inkl. Sonderzahlungen ÷ 12 nach Absetzbeträgen (Nettoeinkommen nach § 5 Abs. 2 Z 1 TDBG 2012; Werbungskostenpauschale nicht gesondert abgezogen); das Land liest die Daten aus der Transparenzdatenbank (letztes verfügbares Jahr). (4) Haushalte über 6 Personen: Spalte 6 mit um 73 € je weiterer Person gekürzter Bemessungsgrundlage. (5) Für Genossenschaftswohnungen (WGG) zählt nur der Finanzierungsanteil (§ 9 Abs. 1); der Rechner behandelt sie wie Mietwohnungen (Beihilfe dann eher zu hoch). Nicht erfasst: Staatsbürgerschaft, 2 Jahre Hauptwohnsitz, Befristung unter 3 Jahren, Einliegerwohnung/nahestehende Vermieter, Eigentum anderer Wohnobjekte, Behinderung, Unterhalt, Mietrückstand. Keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (§ 4 Abs. 3, § 5 Abs. 1 lit. c). Stand 2026-12-07.",
             "name": "Burgenland",
-            "incomeLimits": {
-                "1": 1400.0,
-                "2": 2000.0,
-                "3": 2400.0,
-                "4": 2700.0,
-                "5": 3000.0
+            "richtwertPerSqm": 6.15,
+            "ust": 0.1,
+            "betriebskostenPerSqm": 1.908,
+            "area": {
+                "oneAdult": 50,
+                "moreAdults": 70,
+                "perChild": 10,
+                "max": 100
             },
-            "maxRatePerSqm": 5.0,
+            "maxBenefitPerSqm": 5,
             "maxBenefit": 250,
             "minBenefit": 10,
-            "minHousingCostPercent": 0.25,
-            "_stand": "2026-12-02",
-            "_uiLabel": "Näherung, ungeprüft"
+            "zumutbar": {
+                "persons": 6,
+                "starPct": 20,
+                "reductionPct": 30,
+                "extraPersonReduction": 73,
+                "rows": [
+                    [1230, 3, 0, 0, 0, 0, 0],
+                    [1266, 4, 0, 0, 0, 0, 0],
+                    [1302, 6, 3, 0, 0, 0, 0],
+                    [1338, 9, 4, 0, 0, 0, 0],
+                    [1374, 14, 6, 2, 0, 0, 0],
+                    [1410, 20, 10, 4, 0, 0, 0],
+                    [1446, 28, 15, 6, 2, 0, 0],
+                    [1482, 38, 22, 10, 3, 0, 0],
+                    [1518, 50, 30, 16, 6, 1, 0],
+                    [1554, 65, 41, 23, 10, 2, 0],
+                    [1590, 82, 55, 33, 16, 5, 0],
+                    [1626, 103, 71, 45, 24, 10, 1],
+                    [1662, 126, 90, 59, 35, 16, 4],
+                    [1698, 153, 111, 76, 47, 25, 9],
+                    [1734, 183, 137, 96, 63, 36, 16],
+                    [1770, 218, 165, 120, 81, 50, 26],
+                    [1806, "*", 198, 147, 103, 67, 38],
+                    [1842, "*", 234, 177, 128, 86, 52],
+                    [1878, "*", "*", 211, 156, 109, 70],
+                    [1914, "*", "*", 250, 189, 136, 91],
+                    [1950, "*", "*", "*", 225, 166, 115],
+                    [1986, "*", "*", "*", 265, 200, 143],
+                    [2022, "*", "*", "*", "*", 238, 175],
+                    [2058, "*", "*", "*", "*", 281, 211],
+                    [2094, "*", "*", "*", "*", "*", 251],
+                    [2130, "*", "*", "*", "*", "*", 296],
+                    [2166, "*", "*", "*", "*", "*", "*"],
+                    [2202, "*", "*", "*", "*", "*", "*"],
+                    [2238, "*", "*", "*", "*", "*", "*"]
+                ]
+            },
+            "_uiLabel": "Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, Deckel) belegt, keine Rechenbeispiele des Landes; Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale 1,908 €/m², 10 % USt), Genossenschaftswohnungen, Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft"
         }
     },
     "childcareCosts": {
@@ -1259,12 +1301,17 @@
                 "stand": "2026-12-02"
             },
             "wohnbeihilfe": {
-                "status": "ungeprüft",
-                "label": "Näherung, ungeprüft",
+                "status": "teilweise",
+                "label": "Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, Deckel) belegt, keine Rechenbeispiele des Landes; Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale 1,908 €/m², 10 % USt), Genossenschaftswohnungen, Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft",
                 "sources": [
-                    "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/"
+                    "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
+                    "https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001187",
+                    "https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf",
+                    "https://www.statistik.at/fileadmin/pages/351/ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001464"
                 ],
-                "stand": "2026-12-02"
+                "stand": "2026-12-07"
             },
             "kinderbetreuung": {
                 "status": "teilweise",

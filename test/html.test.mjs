@@ -87,7 +87,8 @@ const ALLOWED_2025 = [
     /Nr\. 72\/2025/,                          // LGBl.-Zitat
     /S\.WF[GV] 2025/,                         // Kurztitel Salzburger Wohnbauförderungsgesetz/-verordnung 2025
     /Ausgabe 1\.1\.2025/,                      // Tiroler Richtlinie Mietzins- und Annuitätenbeihilfe
-    /Wohnbeihilfeverordnung 2026 \(LGBl\. Nr\. 72\/2025\)/ // Kärntner Wohnbeihilfeverordnung 2026, kundgemacht 2025
+    /Wohnbeihilfeverordnung 2026 \(LGBl\. Nr\. 72\/2025\)/, // Kärntner Wohnbeihilfeverordnung 2026, kundgemacht 2025
+    /Mikrozensus 2025/                        // Statistik Austria, Mikrozensus Wohnen 2025 (Betriebskosten je m², Burgenland)
 ];
 
 test('Kein veraltetes "2025"-Label in nutzersichtbarem HTML', () => {

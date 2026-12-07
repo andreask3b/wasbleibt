@@ -1689,7 +1689,7 @@ test('berechnungen.html: Kärnten-Wohnbeihilfe ohne Näherungs-Label, mit Quelle
     const lt = textOf(sectionById(html, 'laender'));
     assert.ok(lt.includes(data.laenderStatus.carinthia.wohnbeihilfe.label));
     assert.ok(!/Niederösterreich, Kärnten und im Burgenland/.test(lt));
-    assert.match(textOf(sec.slice(0, sec.indexOf('<h3'))), /Vorarlberg und Kärnten bildet der Rechner/);
+    assert.match(textOf(sec.slice(0, sec.indexOf('<h3'))), /Kärnten und das Burgenland bildet der Rechner/);
 });
 
 
@@ -1806,4 +1806,283 @@ test('form.js getFormData (H8): weeklyHours nur im Stundenmodus, im Gehaltsmodus
         delete globalThis.document;
         delete globalThis.ChildrenManager;
     }
+});
+
+// Burgenland: Bgld. WFG 2018 § 18 und Richtlinie für die Gewährung von Wohnbeihilfen (ab 1.1.2026); alle Werte von Hand aus dem Richtlinientext gerechnet
+// (das Land veröffentlicht keinen Rechner und keine Rechenbeispiele)
+const bgc = () => data.wohnbeihilfe.burgenland;
+const bg = (o = {}) => B.calculateWohnbeihilfeBurgenland({
+    householdSize: 1, numAdults: 1, numChildren: 0, childrenAges: [], familyStatus: 'single', housingType: 'rent',
+    apartmentSize: 50, annualNetMonthly: 1500, monthlyRent: 600, hauptmietzins: 300, betriebskosten: 100, ...o
+});
+
+test('Burgenland Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus Richtlinie 2026, Gesetz, Richtwert und Statistik Austria', () => {
+    const st = data.laenderStatus.burgenland.wohnbeihilfe;
+    assert.equal(st.status, 'teilweise');
+    assert.match(st.label, /ungeprüft/);
+    assert.match(st.label, /Wohnbeihilferichtlinie 2026/);
+    assert.match(st.label, /keine Rechenbeispiele des Landes/);
+    assert.equal(st.stand, '2026-12-07');
+    const c = bgc();
+    for (const k of ['_source', '_sourceRichtlinie', '_sourceGesetz', '_sourceRichtwert', '_sourceBetriebskosten']) {
+        assert.match(c[k], OFFICIAL, `${k} amtlich`);
+        assert.ok(st.sources.includes(c[k]), `${k} in laenderStatus`);
+    }
+    assert.match(c._sourceRichtlinie, /burgenland\.at\/fileadmin\/.*Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen\.pdf$/);
+    assert.match(c._sourceGesetz, /Gesetzesnummer=20001187$/);
+    assert.equal(c._stand, '2026-12-07');
+    assert.equal(c._status, 'teilweise verifiziert 2026');
+    assert.ok(c._uiLabel === st.label, 'UI-Label = laenderStatus-Label');
+    assert.equal(c.richtwertPerSqm, 6.15);            // Statistik Austria, ab 1.4.2026 (vorher 6,09)
+    assert.equal(c.betriebskostenPerSqm, 1.908);      // Mikrozensus 2025, Burgenland
+    assert.equal(c.maxBenefitPerSqm, 5);
+    assert.equal(c.maxBenefit, 250);
+    assert.equal(c.minBenefit, 10);
+    assert.deepEqual(c.area, { oneAdult: 50, moreAdults: 70, perChild: 10, max: 100 });
+    assert.equal(c.zumutbar.starPct, 20);
+    assert.equal(c.zumutbar.reductionPct, 30);
+    assert.equal(c.zumutbar.extraPersonReduction, 73);
+    for (const alt of ['incomeLimits', 'maxRatePerSqm', 'minHousingCostPercent']) assert.ok(!(alt in c), `alter Näherungsparameter ${alt} entfernt`);
+    assert.match(c._note, /Richtlinie/);
+    assert.match(c._note, /AUSLEGUNGEN/);
+    assert.equal(data.sozialhilfeLaender.burgenland.wohnbeihilfe, 'excluded');
+});
+
+test('Burgenland Wohnbeihilfe: Anlage 1 – Stichproben aus der Richtlinie (Stufen ab, nicht dazwischen), Spaltenkopf und „–“ / „*“', () => {
+    const z = bgc().zumutbar;
+    assert.equal(z.rows.length, 29);
+    assert.equal(z.rows[0][0], 1230);
+    assert.equal(z.rows[28][0], 2238);
+    z.rows.forEach((r, i) => { assert.equal(r.length, 7); if (i) assert.equal(r[0] - z.rows[i - 1][0], 36, `Stufe ${i}`); });
+    const cell = (ab, persons) => z.rows.find(r => r[0] === ab)[persons];
+    assert.equal(cell(1230, 1), 3);
+    assert.equal(cell(1302, 2), 3);
+    assert.equal(cell(1374, 3), 2);
+    assert.equal(cell(1446, 4), 2);
+    assert.equal(cell(1518, 5), 1);
+    assert.equal(cell(1626, 6), 1);
+    assert.equal(cell(1662, 1), 126);
+    assert.equal(cell(1770, 1), 218);
+    assert.equal(cell(1806, 1), '*');
+    assert.equal(cell(1806, 2), 198);
+    assert.equal(cell(1914, 3), 250);
+    assert.equal(cell(1914, 4), 189);
+    assert.equal(cell(2130, 6), 296);
+    assert.equal(cell(2166, 6), '*');
+    assert.equal(cell(2238, 6), '*');
+    // Zumutbar je Stufe: erst ab der Schwelle, davor die Stufe darunter
+    const zum = (income, persons = 1, adults = 1) => bg({ householdSize: persons, numAdults: adults, numChildren: persons - adults, childrenAges: Array(persons - adults).fill(5), annualNetMonthly: income }).reasonableHousingCost;
+    assert.equal(zum(1229.99), 0);
+    assert.equal(zum(1230), 3);
+    assert.equal(zum(1265.99), 3);
+    assert.equal(zum(1266), 4);
+    assert.equal(zum(1769.99), 183);
+    assert.equal(zum(1770), 218);
+    assert.equal(zum(1805.99), 218);
+    assert.equal(zum(1806), 361.2);      // 20 % von 1.806
+    assert.equal(zum(2000), 400);        // 20 % von 2.000
+    assert.equal(zum(1662, 2, 2), 90);   // 2 Personen
+    assert.equal(zum(1626, 3, 2), 45);   // 3 Personen
+    assert.equal(zum(1590, 4, 2), 16);   // 4 Personen
+    assert.equal(zum(1700, 5, 3), 25);   // 5 Personen (3 Erwachsene, 2 Kinder), Stufe 1698
+    assert.equal(zum(1700, 6, 3), 6.3);  // 6 Personen (3 Erwachsene, 3 Kinder ⇒ −30 %: 9 × 0,7 = 6,30)
+});
+
+test('Burgenland Wohnbeihilfe: Rechenbeispiele von Hand (anrechenbar − zumutbar, Deckel je m² und 250 €, Richtwert)', () => {
+    // A: 1 Erwachsener, 50 m², Hauptmietzins 300, Einkommen 1.500 (Stufe 1482: 38): 300 − 38 = 262 → Deckel 250
+    const a = bg();
+    assert.equal(a.assessableHousingCost, 300);
+    assert.equal(a.reasonableHousingCost, 38);
+    assert.equal(a.benefitCap, 250);
+    assert.equal(a.amount, 250);
+    assert.equal(a.eligible, true);
+    // B: Einkommen 1.800 (Stufe 1770: 218): 300 − 218 = 82
+    assert.equal(bg({ annualNetMonthly: 1800 }).amount, 82);
+    // C: Einkommen 1.806: 20 % = 361,20 > Hauptmietzins 300 → nichts
+    const c = bg({ annualNetMonthly: 1806 });
+    assert.equal(c.amount, 0);
+    assert.equal(c.eligible, false);
+    // D: 2 Erwachsene, 70 m², HMZ 400 (Richtwertgrenze 430,50), Einkommen 1.850 (Stufe 1842, 2 Pers.: 234): 400 − 234 = 166
+    const d = bg({ householdSize: 2, numAdults: 2, familyStatus: 'married', apartmentSize: 70, hauptmietzins: 400, annualNetMonthly: 1850 });
+    assert.equal(d.eligibleArea, 70);
+    assert.equal(d.richtwertCap, 430.5);
+    assert.equal(d.amount, 166);
+    // E: 2 Erwachsene, Einkommen 1.900 (Stufe 1878, 2 Pers.: *): 20 % = 380; 400 − 380 = 20
+    assert.equal(bg({ householdSize: 2, numAdults: 2, familyStatus: 'married', apartmentSize: 70, hauptmietzins: 400, annualNetMonthly: 1900 }).amount, 20);
+    // F: Richtwertgrenze: 60 m², HMZ 500 → min(500, 6,15 × 60 = 369,00); Fläche 50 (1 Erwachsener); Einkommen 1.700 (Stufe 1698: 153): 369 − 153 = 216
+    const f = bg({ apartmentSize: 60, hauptmietzins: 500, annualNetMonthly: 1700 });
+    assert.equal(f.richtwertCap, 369);
+    assert.equal(f.assessableHousingCost, 369);
+    assert.equal(f.eligibleArea, 50);
+    assert.equal(f.amount, 216);
+    // G: kleine Wohnung 40 m²: Fläche 40, Richtwertgrenze 246,00, Deckel 5 × 40 = 200; HMZ 250, Einkommen 1.400 (Stufe 1374: 14): 246 − 14 = 232 → 200
+    const g = bg({ apartmentSize: 40, hauptmietzins: 250, annualNetMonthly: 1400 });
+    assert.equal(g.eligibleArea, 40);
+    assert.equal(g.richtwertCap, 246);
+    assert.equal(g.benefitCap, 200);
+    assert.equal(g.amount, 200);
+    // H: große Wohnung (90 m², 1 Erwachsener) wird nicht anteilig gekürzt: Fläche 50 (Deckel 250), Richtwertgrenze 6,15 × 90 = 553,50
+    const h = bg({ apartmentSize: 90, hauptmietzins: 700, annualNetMonthly: 1700 });
+    assert.equal(h.eligibleArea, 50);
+    assert.equal(h.assessableHousingCost, 553.5);
+    assert.equal(h.amount, 250);
+});
+
+test('Burgenland Wohnbeihilfe: Fläche 50 / 70 m² + 10 je Kind, höchstens tatsächlich und 100 m²; Alleinerziehende ohne Sonderfläche; volljährige Kinder zählen als Erwachsene', () => {
+    const area = (o) => bg({ apartmentSize: 150, hauptmietzins: 100, annualNetMonthly: 1500, ...o }).eligibleArea;
+    assert.equal(area({}), 50);
+    assert.equal(area({ householdSize: 2, numChildren: 1, childrenAges: [4] }), 60);          // Alleinerziehende: 50 + 10
+    assert.equal(area({ householdSize: 3, numChildren: 2, childrenAges: [4, 9] }), 70);
+    assert.equal(area({ householdSize: 2, numAdults: 2, familyStatus: 'married' }), 70);
+    assert.equal(area({ householdSize: 5, numAdults: 2, numChildren: 3, childrenAges: [1, 2, 3], familyStatus: 'married' }), 100);
+    assert.equal(area({ householdSize: 8, numAdults: 2, numChildren: 6, childrenAges: [1, 2, 3, 4, 5, 6], familyStatus: 'married' }), 100); // Obergrenze
+    assert.equal(area({ apartmentSize: 45 }), 45);                                              // höchstens tatsächliche Größe
+    assert.equal(area({ householdSize: 2, numChildren: 1, childrenAges: [17] }), 60);          // 17 = Kind
+    assert.equal(area({ householdSize: 2, numChildren: 1, childrenAges: [18] }), 70);          // 18 = zweiter Erwachsener
+    assert.equal(area({ apartmentSize: 0 }), 50);                                               // ohne Größe: anrechenbare Fläche
+    // Deckel 5 € je anrechenbarem m²: 30 m²-Wohnung, 1 Erwachsener: 150 €
+    assert.equal(bg({ apartmentSize: 30, hauptmietzins: 300, annualNetMonthly: 1230 }).benefitCap, 150);
+    assert.equal(bg({ apartmentSize: 30, hauptmietzins: 300, annualNetMonthly: 1230 }).amount, 150);
+});
+
+test('Burgenland Wohnbeihilfe: zumutbarer Aufwand sinkt um 30 % bei mindestens 3 Kindern, ab 7 Personen Bemessungsgrundlage −73 € je weiterer Person', () => {
+    const fam = (kids, income, o = {}) => bg({ householdSize: 2 + kids, numAdults: 2, numChildren: kids, childrenAges: Array(kids).fill(7), familyStatus: 'married', apartmentSize: 100, hauptmietzins: 500, annualNetMonthly: income, ...o });
+    // 3 Kinder, 5 Personen, Einkommen 2.000 (Stufe 1986, 5 Pers.: 200): 200 × 0,7 = 140; 500 − 140 = 360 → Deckel 250
+    const a = fam(3, 2000);
+    assert.equal(a.reducedBy30Percent, true);
+    assert.equal(a.reasonableHousingCost, 140);
+    assert.equal(a.amount, 250);
+    // 3 Kinder, Einkommen 2.200 (Stufe 2166, 5 Pers.: *): 20 % = 440 × 0,7 = 308; 500 − 308 = 192
+    const b = fam(3, 2200);
+    assert.equal(b.reasonableHousingCost, 308);
+    assert.equal(b.amount, 192);
+    // 2 Kinder: keine Kürzung (4 Pers., Stufe 1986: 265)
+    const c = fam(2, 2000);
+    assert.equal(c.reducedBy30Percent, false);
+    assert.equal(c.reasonableHousingCost, 265);
+    // Kürzung auf Cent: 3 Kinder, 5 Personen, Stufe 1518: 1 → 0,70
+    assert.equal(fam(3, 1520).reasonableHousingCost, 0.7);
+    // 7 Personen (2 Erwachsene, 5 Kinder): Spalte 6 bei Bemessungsgrundlage − 73; 1.700 − 73 = 1.627 → Stufe 1626: 1; mit 30 % = 0,70
+    const d = fam(5, 1700);
+    assert.equal(d.persons, 7);
+    assert.equal(d.reasonableHousingCost, 0.7);
+    // 8 Personen: 1.700 − 146 = 1.554 → Stufe 1554, Spalte 6: 0 → nichts zumutbar
+    assert.equal(fam(6, 1700).reasonableHousingCost, 0);
+    // 7 Personen, hohe Bemessungsgrundlage: 2.300 − 73 = 2.227 → Stufe 2202 → „*“ = 20 % von 2.227 = 445,40, × 0,7 = 311,78
+    assert.equal(fam(5, 2300).reasonableHousingCost, 311.78);
+});
+
+test('Burgenland Wohnbeihilfe: Beträge bis 10 € werden nicht gewährt, 10,01 € schon (§ 10 Abs. 3)', () => {
+    // 1 Person, Stufe 1770: zumutbar 218 → Hauptmietzins 228 = genau 10 €
+    const ten = bg({ annualNetMonthly: 1770, hauptmietzins: 228 });
+    assert.equal(ten.amount, 0);
+    assert.equal(ten.eligible, false);
+    assert.match(ten.reason, /bis 10 €/);
+    const over = bg({ annualNetMonthly: 1770, hauptmietzins: 228.01 });
+    assert.equal(over.amount, 10.01);
+    assert.equal(over.eligible, true);
+    assert.equal(bg({ annualNetMonthly: 1770, hauptmietzins: 200 }).amount, 0);   // negativ → 0
+    assert.equal(bg({ annualNetMonthly: 1770, hauptmietzins: 200 }).eligible, false);
+    assert.ok(bg({ annualNetMonthly: 1770, hauptmietzins: 0 }).amount === 0);
+});
+
+test('Burgenland Wohnbeihilfe: Hauptmietzins aus der Bruttomiete (Betriebskosten 1,908 €/m², 10 % USt) – nur Mietwohnungen', () => {
+    // 1 Erwachsener, 50 m², Bruttomiete 600: BK 95,40; 504,60 / 1,1 = 458,727… → 458,73; Richtwertgrenze 307,50; Einkommen 1.800 (218): 89,50
+    const a = bg({ hauptmietzins: undefined, betriebskosten: undefined, monthlyRent: 600, annualNetMonthly: 1800 });
+    assert.equal(a.pauschalmiete, true);
+    assert.equal(a.betriebskosten, 95.4);
+    assert.equal(a.hauptmietzins, 458.73);
+    assert.equal(a.assessableHousingCost, 307.5);
+    assert.equal(a.amount, 89.5);
+    // Bruttomiete 400: 304,60 / 1,1 = 276,909 → 276,91; unter der Richtwertgrenze: 276,91 − 218 = 58,91
+    const b = bg({ hauptmietzins: undefined, betriebskosten: undefined, monthlyRent: 400, annualNetMonthly: 1800 });
+    assert.equal(b.hauptmietzins, 276.91);
+    assert.equal(b.assessableHousingCost, 276.91);
+    assert.equal(b.amount, 58.91);
+    // Betriebskosten nie größer als die Miete
+    const c = bg({ hauptmietzins: undefined, betriebskosten: undefined, monthlyRent: 50, annualNetMonthly: 1800 });
+    assert.equal(c.betriebskosten, 50);
+    assert.equal(c.hauptmietzins, 0);
+    assert.equal(c.amount, 0);
+    // Grenze der Richtwertwirkung: ab Bruttomiete 434 € (50 m²) steigt die Beihilfe nicht mehr
+    const at = (m) => bg({ hauptmietzins: undefined, betriebskosten: undefined, monthlyRent: m, annualNetMonthly: 1800 }).amount;
+    assert.equal(at(433), 88.91);   // (433 − 95,40) / 1,1 = 306,909 → 306,91 − 218
+    assert.equal(at(434), 89.5);    // 307,82 → Richtwertgrenze 307,50
+    assert.equal(at(1000), 89.5);
+    // Eigentum und Kredit: keine Wohnbeihilfe
+    for (const ht of ['owned', 'loan']) {
+        const o = bg({ housingType: ht });
+        assert.equal(o.amount, 0);
+        assert.equal(o.eligible, false);
+        assert.match(o.reason, /Mieterinnen und Mieter/);
+    }
+});
+
+test('Burgenland Wohnbeihilfe: Einkommen = Jahresnetto/12 nach Absetzbeträgen (Familienbonus und AVAB senken die geschuldete Steuer), ohne Einkünfte nichts', () => {
+    const sc = runScenario({ monthlyGross: 2200, familyStatus: 'single', childrenAges: [5], monthlyRent: 600, apartmentSize: 60, housingType: 'rent', federalState: 'burgenland' });
+    const w = sc.benefits.wohnbeihilfe;
+    assert.equal(w.federalState, 'burgenland');
+    assert.equal(w.persons, 2);
+    assert.equal(w.eligibleArea, 60);
+    assert.ok(w.income > 1500 && w.income < 2200, `Einkommen ${w.income}`);
+    assert.ok(w.amount >= 0 && w.amount <= 250);
+    assert.ok(w.reasonableHousingCost > 0);
+    // ohne Einkünfte: keine Wohnbeihilfe (Richtlinie § 5 Abs. 3), nie negativ
+    const none = bg({ annualNetMonthly: 0, monthlyNetIncome: 0 });
+    assert.equal(none.amount, 0);
+    assert.equal(none.eligible, false);
+    assert.match(none.reason, /Einkünfte/);
+    // Wohnbeihilfe nur neben fehlender Sozialunterstützung (Modus „excluded“): Ausschluss bleibt wirksam
+    const low = runScenario({ monthlyGross: 0, familyStatus: 'single', monthlyRent: 600, housingType: 'rent', federalState: 'burgenland' });
+    assert.equal(low.benefits.wohnbeihilfe.amount, 0);
+});
+
+test('berechnungen.html: Burgenland-Wohnbeihilfe mit Quellen, Stand, Tabelle aus dem Code, Auslegungen und ohne Näherungs-Label', () => {
+    const html = readPage('berechnungen.html');
+    const sec = sectionById(html, 'wohnbeihilfe');
+    const i = sec.indexOf('<!-- Burgenland -->');
+    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(i > 0 && block.length > 500, 'Burgenland-Abschnitt fehlt');
+    const text = textOf(block);
+    assert.ok(!/Näherung, ungeprüft/.test(text), 'Burgenland-Abschnitt trägt noch das Näherungs-Label');
+    const c = bgc();
+    for (const k of ['_source', '_sourceRichtlinie', '_sourceGesetz', '_sourceRichtwert', '_sourceBetriebskosten']) assert.ok(block.includes(c[k].replace(/&/g, '&amp;')), `Quelle ${k}`);
+    assert.ok(text.includes('Stand 07.12.2026'));
+    for (const re of [/Wohnbauförderungsgesetz 2018/, /Wohnbeihilferichtlinie 2026/, /rückwirkend ab 1\.1\.2026/, /löst die bisherige Richtlinie ab/, /ohne Betriebskosten/, /Richtwert von €6,15 je m²/,
+        /Haushaltsgrenzen, nicht je Person/, /Alleinerziehende haben keine Sonderfläche/, /nicht anteilig gekürzt/, /Beträge bis €10 im Monat werden nicht gewährt/, /€10,01 schon/,
+        /weder einen Wohnbeihilfe-Rechner noch amtliche Rechenbeispiele/, /€1,908 je m²/, /10 % Umsatzsteuer/, /ab einer Bruttomiete von €434/, /Genossenschaftswohnungen/, /Transparenzdatenbank/,
+        /Staatsbürgerschaft/, /Behinderung/, /Mietvertragsdauer/, /Sozialunterstützung/, /73 je weiterer Person/, /Sozialhilfe/, /überholt/]) assert.match(text, re);
+    // Tabelle Anlage 1 = Code: jede Zeile
+    const cellTxt = (v) => v === '*' ? '20 %' : v === 0 ? '–' : euro(v).replace(/,00$/, '').replace('€', '€');
+    const eu0 = (v) => '€' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    bgc().zumutbar.rows.forEach((r, idx) => {
+        const first = (idx === 0 || idx === 28 ? 'ab ' : '') + eu0(r[0]);
+        const cells = r.slice(1).map(v => v === '*' ? '20 %' : v === 0 ? '–' : eu0(v)).join(' ');
+        assert.ok(text.includes(`${first} ${cells}`), `Tabellenzeile ${idx}: ${first} ${cells}`);
+    });
+    // Beispiel = Code
+    const ex = bg({ annualNetMonthly: 1700, monthlyRent: 450, hauptmietzins: undefined, betriebskosten: undefined });
+    const exText = textOf(sectionById(html, 'beispiel-wohnbeihilfe-burgenland'));
+    for (const v of [ex.amount, ex.reasonableHousingCost, ex.assessableHousingCost, ex.hauptmietzins, ex.betriebskosten, ex.richtwertCap, ex.benefitCap, 450, 1700]) assert.ok(exText.includes(euro(v)), `Beispiel enthält ${euro(v)}`);
+    assert.equal(ex.amount, 154.5);
+    assert.equal(ex.reasonableHousingCost, 153);
+    assert.equal(ex.assessableHousingCost, 307.5);
+    assert.equal(ex.hauptmietzins, 322.36);
+    // Burgenland steht nicht mehr in der Näherungstabelle, nicht in deren Quellenliste
+    const generic = sec.slice(sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(!/<td><strong>Burgenland<\/strong><\/td>/.test(generic), 'Burgenland noch in der Näherungstabelle');
+    assert.ok(!/>Burgenland<\/a>/.test(generic), 'Burgenland noch in der Quellenliste der Näherung');
+    const lt = textOf(sectionById(html, 'laender'));
+    assert.ok(lt.includes(data.laenderStatus.burgenland.wohnbeihilfe.label));
+    assert.ok(!/Niederösterreich und im Burgenland/.test(lt));
+    assert.match(textOf(sec.slice(0, sec.indexOf('<h3'))), /Kärnten und das Burgenland bildet der Rechner/);
+    // #laender: Burgenland-Zeile mit aktuellem Stand
+    const row = html.match(/<tr id="land-burgenland">[\s\S]*?<\/tr>/)[0];
+    assert.ok(textOf(row).includes('07.12.2026'));
+});
+
+test('berechnungen.html: Kärnten Auslegung (1) nennt den ungerundeten Wert (H7: „= €9,108, kaufmännisch €9,11“)', () => {
+    const t = textOf(readPage('berechnungen.html'));
+    assert.match(t, /= €9,108, kaufmännisch €9,11 ergibt/);
+    assert.ok(!/= €9,11 kaufmännisch €9,11/.test(t));
 });
