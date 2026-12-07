@@ -567,6 +567,75 @@ const BenefitsCalculator = {
     },
 
     /**
+     * Vorarlberg: Wohnbeihilfe nach der Wohnbeihilferichtlinie 2026 (Vorarlberger Landesregierung, Beschluss 25.11.2025,
+     * gültig 1.1.–31.12.2026) auf Grundlage der §§ 15–18 Vorarlberger Wohnbauförderungsgesetz.
+     * Wohnbeihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 6 Richtlinie, § 16 Abs. 1 WFG).
+     * - anrechenbare Nutzfläche (§ 8): 1 Person 50 m², 2 Personen 70 m², 3 Personen 80 m², je weitere Person +10 m², nie mehr als die tatsächliche Fläche.
+     * - anrechenbarer Wohnungsaufwand (§ 7 Abs. 3): Quadratmeterpreis der Wohnung (Miete ÷ tatsächliche Nutzfläche, wie im Wohnbeihilfe-Rechner des Landes)
+     *   inkl. Betriebskostenanteil 2,80 €, höchstens 11,50 €/m², mal anrechenbare Nutzfläche (größere Wohnungen werden damit anteilig gekürzt).
+     * - zumutbarer Wohnungsaufwand (§ 9, Anhang): Prozentsatz (1–40 %) laut Einkommenstabelle; Zeile p gilt bis 1.243 € + 22 € × p + 260 € × (Personen − 1)
+     *   (die Tabelle ist in beide Richtungen linear); bis zur Zeile 1 % gilt immer 1 % (auch nach Abzug einer Begünstigung, wie im Rechner des Landes).
+     * - Begünstigungsklauseln (§ 9 Abs. 2): drei und mehr unterhaltspflichtige Kinder −10 Prozentpunkte, alleinerziehend −5, insgesamt höchstens −15.
+     * - Wohnung unter 25 m² (§ 4 Abs. 1 lit. a): keine Wohnbeihilfe; Beträge unter 7 € monatlich werden nicht ausgezahlt (§ 12 Abs. 2).
+     * AUSLEGUNGEN (siehe wohnbeihilfe.vorarlberg._note): Bruttomiete inkl. Betriebskosten = „Miete ohne Betriebskosten + Pauschale 2,80 €/m²“,
+     * Behinderungsklausel, Vermögen, Vollzeit-/Teilzeiterfordernis u. a. nicht erfasst.
+     */
+    vorarlbergPercent(config, persons, income) {
+        const z = config.zumutbar;
+        const cents = Math.round(income * 100) / 100;
+        // Zeile p (1 % … 40 %) gilt bis Grenze(p) einschließlich: p = ⌈(Einkommen − Basis − 260 × (Personen − 1)) / 22⌉, mindestens 1 %
+        const over = cents - z.baseIncome - (persons - 1) * z.perPerson;
+        const rows = Math.ceil(Math.round(over / z.stepEuro * 1e6) / 1e6);
+        return Math.max(z.minPct, rows);
+    },
+
+    calculateWohnbeihilfeVorarlberg(params) {
+        const { householdSize, numAdults = 1, numChildren = 0, monthlyRent, apartmentSize, housingType, familyStatus } = params;
+        const config = this.getWohnbeihilfeConfig('vorarlberg');
+        const fed = { federalState: 'vorarlberg', federalStateName: 'Vorarlberg' };
+        if (!config || !config.zumutbar) return { eligible: false, amount: 0, reason: 'Keine Daten für Vorarlberg', ...fed };
+        if (housingType && housingType !== 'rent') {
+            return { eligible: false, amount: 0, reason: 'Eigentum: Die Wohnbeihilfe rechnet mit den Kreditrückzahlungen (nicht erfasst)', ...fed };
+        }
+        if (apartmentSize > 0 && apartmentSize < config.minArea) {
+            return { eligible: false, amount: 0, reason: 'Wohnungen unter 25 m² Nutzfläche werden nicht gefördert (Richtlinie § 4 Abs. 1 lit. a)', ...fed };
+        }
+
+        // Haushaltseinkommen: Summe der Nettoeinkommen inkl. Sonderzahlungen (14/12), ohne Familienbeihilfe (§ 4 Abs. 1 lit. i);
+        // ein Jahresausgleich (Veranlagung) wird dem Einkommen zugerechnet: Familienbonus Plus und AVAB/AEAB sind hier eingerechnet
+        const income = (params.annualNetMonthly ?? params.monthlyNetIncome) + (params.taxCreditsMonthly || 0);
+        const persons = Math.max(1, householdSize);
+
+        // anrechenbare Nutzfläche (§ 8)
+        const as = config.appropriateSize;
+        const standardArea = persons <= 3 ? as.byPersons[persons] : as.byPersons[3] + (persons - 3) * as.perAdditional;
+        const eligibleArea = apartmentSize > 0 ? Math.min(apartmentSize, standardArea) : standardArea;
+
+        // anrechenbarer Wohnungsaufwand (§ 7 Abs. 3): m²-Preis (auf Cent gerundet, höchstens 11,50 €) × anrechenbare Nutzfläche
+        const sqmPrice = apartmentSize > 0 ? Math.round(Math.min(config.maxRatePerSqm, monthlyRent / apartmentSize) * 100) / 100 : 0;
+        const assessable = apartmentSize > 0 ? eligibleArea * sqmPrice : Math.min(monthlyRent, eligibleArea * config.maxRatePerSqm);
+
+        // zumutbarer Wohnungsaufwand (§ 9)
+        const tablePct = this.vorarlbergPercent(config, persons, income);
+        const singleParent = familyStatus !== 'married' && numAdults === 1 && numChildren >= 1;
+        const red = config.reduction;
+        const reduction = Math.min(red.cap, (numChildren >= 3 ? red.threeChildren : 0) + (singleParent ? red.singleParent : 0));
+        const pct = Math.max(config.zumutbar.minPct, tablePct - reduction);
+        const reasonable = income * pct / 100;
+
+        const benefit = Math.round((assessable - reasonable) * 100) / 100;
+        const base = {
+            assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
+            zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: sqmPrice, ...fed,
+            warning: 'Nach der Wohnbeihilferichtlinie 2026 gerechnet: Der Betriebskostenanteil im m²-Preis beträgt pauschal 2,80 €/m²; hier wird angenommen, dass die Betriebskosten in der Bruttomiete diesem Anteil entsprechen. Vermögen, Vollzeit-/Teilzeiterfordernis und Behinderung werden nicht geprüft; die Förderstelle prüft die Angemessenheit der Miete, ein Rechtsanspruch besteht nicht.'
+        };
+        if (benefit < config.minBenefit) {
+            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € wird nicht ausgezahlt (Richtlinie § 12 Abs. 2)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', ...base };
+        }
+        return { eligible: true, amount: benefit, ...base };
+    },
+
+    /**
      * Calculate Wohnbeihilfe for other federal states (generic)
      */
     calculateWohnbeihilfeGeneric(params, state) {
@@ -950,6 +1019,7 @@ const BenefitsCalculator = {
                 case 'upperAustria': wohnbeihilfe = this.calculateWohnbeihilfeOOE(wohnParams); break;
                 case 'salzburg': wohnbeihilfe = this.calculateWohnbeihilfeSalzburg(wohnParams); break;
                 case 'tyrol': wohnbeihilfe = this.calculateWohnbeihilfeTirol(wohnParams); break;
+                case 'vorarlberg': wohnbeihilfe = this.calculateWohnbeihilfeVorarlberg(wohnParams); break;
                 default: wohnbeihilfe = this.calculateWohnbeihilfeGeneric(wohnParams, federalState); break;
             }
         }

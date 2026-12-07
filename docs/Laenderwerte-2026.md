@@ -1,6 +1,6 @@
 # Länderwerte 2026: Belegstand je Bundesland
 
-**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg und Tirol 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg, Tirol und Vorarlberg 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
 `wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
 
 Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
@@ -8,7 +8,7 @@ verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel bele
 ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
 Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
 Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
-Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol) 2026-12-07 HTTP 200.
+Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg) 2026-12-07 HTTP 200.
 
 ## Übersicht
 
@@ -20,7 +20,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 | Oberösterreich | belegt: belegt | belegt: belegt (Oö. Wohnbeihilfen-VO 2012) | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
 | Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | teilweise: Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) belegt; Satz je Gemeinde, Bruttomiete und Behinderung ungeprüft; Wohnbeihilfe für geförderte Wohnungen nicht erfasst | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
-| Vorarlberg | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
+| Vorarlberg | belegt: belegt | teilweise: Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und Beschäftigungserfordernis ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
 | Kärnten | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
 | Burgenland | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft |
 
@@ -145,15 +145,19 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 - **Sozialhilfe** (belegt): belegt
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001618>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001631>
-- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
-  - <https://www.vorarlberg.at/web/land-vorarlberg/wohnbeihilfe>
+- **Wohnbeihilfe** (teilweise): Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und Beschäftigungserfordernis ungeprüft
+  - <https://vorarlberg.at/-/wohnbeihilfe>
+  - <https://vorarlberg.at/documents/302033/26772673/Wohnbeihilferichtlinie+2026.pdf/495e1576-aa99-c4dc-d4fd-0ca735446ecf?t=1767090607766>
+  - <https://vorarlberg.at/documents/302033/26772134/Wohnbeihilfe-Rechner+2026+%28unverbindlich%29.xlsx/584fa250-e546-c916-ff1d-278d40a20faf?t=1767090889046>
+  - <https://vorarlberg.at/documents/302033/26796064/Brosch%C3%BCre+Wohnbeihilfe+2026.pdf/99e7aa39-c119-77a7-1a85-2ad498fd9935?t=1767090701005>
+  - <https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20000363>
 - **Kinderbetreuung** (teilweise): 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft
   - <https://vorarlberg.at/documents/302033/34132061/Anlage.pdf/94366b1a-427a-0a07-35a1-5b3e09a3b260?t=1784101108624>
   - <https://vorarlberg.at/-/leistbare-kinderbetreuung-soziale-staffelung-2026/2027>
 
   Sozialhilfe: Sozialleistungsgesetz § 10 Abs. 2: 100/70 %, Kinder 32 % (1.–3.), 22 % (4.–6.), 17 % (ab 7.), bei Alleinerziehenden je Kind +3 %; Basis Netto-AZ-Richtsatz 2026 1.229,89 € (Euro-Beträge abgeleitet). 60 % Lebensunterhalt / 40 % Wohnen (§ 10 Abs. 4, SLV § 3 Abs. 1, Kürzung bei geringerem Wohnbedarf); Wohnkostenpauschale bis 70 % (§ 10 Abs. 5), höchstens 650/800/875/960/1.100/1.240 € je Haushaltsgröße (SLV § 3 Abs. 2). Freibetrag 25 % des Nettoeinkommens, höchstens 35 % des Netto-AZ = 430,46 € (SLV § 2 Abs. 1).
 
-  Wohnbeihilfe: Individuelle Berechnung. Richtwerte (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+  Wohnbeihilfe: Vorarlberger Wohnbeihilfe nach der Wohnbeihilferichtlinie 2026 (Beschluss der Landesregierung vom 25.11.2025, gültig 1.1.–31.12.2026, auf der Landesseite am 7.12.2026 als aktuelle Richtlinie verlinkt) auf Grundlage der §§ 15–18 Vorarlberger Wohnbauförderungsgesetz (§ 16 Abs. 1: Beihilfe = Unterschied zwischen anrechenbarem und zumutbarem Wohnungsaufwand; Einzelheiten in der Richtlinie nach § 18 Abs. 1 lit. i, j). KLASSIFIZIERUNG: einkommensabhängige Wohnbeihilfe für Mietwohnungen (bei Eigentum für Kreditrückzahlungen, hier nicht erfasst); kein Rechtsanspruch, Auszahlung nach Maßgabe der Landesmittel (§ 2 Richtlinie). Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 6). Anrechenbare Nutzfläche (§ 8): 1 Person 50 m², 2 Personen 70 m², 3 Personen 80 m², je weitere Person +10 m², nie mehr als die tatsächliche Fläche. Anrechenbarer Wohnungsaufwand (§ 7 Abs. 3): m²-Preis höchstens 11,50 € einschließlich Betriebskostenanteil von 2,80 €, mal anrechenbare Nutzfläche; im Wohnbeihilfe-Rechner des Landes ist der m²-Preis die Miete geteilt durch die tatsächliche Nutzfläche plus 2,80 € (auf Cent gerundet), größere Wohnungen werden also anteilig gekürzt, kleinere nicht hochgerechnet. Zumutbarer Wohnungsaufwand (§ 9, Anhang): Prozentsatz laut Einkommenstabelle (1–40 %, je Haushaltsgröße 1–10; bis zum Betrag der ersten Zeile immer 1 %) mal Haushaltseinkommen; die Tabelle ist linear: Zeile p gilt bis 1.243 € + 22 € × p + 260 € × (Personen − 1) (alle 400 Tabellenwerte nachgeprüft). Begünstigungsklauseln (§ 9 Abs. 2): drei und mehr unterhaltspflichtige Kinder −10 Prozentpunkte, Alleinerziehende −5, Behinderung/Pflegegeld ab Stufe 2/behindertes Kind −10, zusammen höchstens −15. Wohnungen unter 25 m² sind ausgeschlossen (§ 4 Abs. 1 lit. a); Beträge unter 7 € monatlich werden nicht ausgezahlt (§ 12 Abs. 2); Bewilligung höchstens ein Jahr. Gegenprobe: Der Wohnbeihilfe-Rechner 2026 des Landes (Excel, „unverbindlich“) wurde am 7.12.2026 mit LibreOffice mit 434 Fällen neu berechnet (alle Haushaltsgrößen 1–12, Tabellengrenzen ±0,01 €, größere und kleinere Wohnungen, Mindestgröße, Alleinerziehende, drei Kinder, Obergrenze 11,50 €, Zufallsfälle); von 378 vergleichbaren Fällen stimmen 369 auf den Cent überein, 9 weichen ab (siehe Auslegung 2); 56 Fälle (Behinderungsklausel, widersprüchliche Angaben) sind nicht vergleichbar. Beispiele der Landesbroschüre 2026 (210 €, 690 €, 460 €) stimmen. AUSLEGUNGEN: (1) Betriebskosten: Der Rechner fragt die „Miete ohne Betriebskosten“ und addiert die Pauschale 2,80 €/m². Unser Formular fragt die Bruttomiete inklusive Betriebskosten; wir nehmen an, dass die Betriebskosten darin der Pauschale entsprechen (m²-Preis = Bruttomiete ÷ Nutzfläche, höchstens 11,50 €). Liegen die tatsächlichen Betriebskosten über 2,80 €/m², ist die Beihilfe zu hoch, darunter zu niedrig. (2) Grenze 35 %: Der Rechner meldet „Keine Wohnbeihilfe möglich“, sobald der zumutbare Satz über 35 % liegt; die Richtlinie kennt diese Grenze nicht (die Tabelle reicht bis 40 %, die markierten Richtwerte liegen bis 39 %). Wir rechnen nach der Richtlinie; in den Vergleichsfällen (Haushalte ab 6 Personen mit hoher Miete) ist unser Betrag dann höher als der des Rechners, der keinen Anspruch ausweist. (3) Die Tabelle endet bei 10 Personen und 40 %; für mehr Personen und für Zeilen über 40 % nach Abzug einer Begünstigung setzen wir die Tabellenregel fort (so rechnet der Rechner bis 12 Personen und 51 %). (4) Nach Abzug einer Begünstigung gilt mindestens 1 % (so im Rechner; wörtlich gelesen wäre der Satz bis zu 0 %, die Beihilfe dann um höchstens etwa 14 € höher). (5) Alleinerziehend = „Alleinstehend“ mit Kind, „Paar“ = Ehepaar/eingetragene Partnerschaft; als unterhaltspflichtige Kinder zählen die Kinder mit Familienbeihilfe aus der Eingabe. (6) Einkommen: Jahresnettoeinkommen inklusive Sonderzahlungen ÷ 12, ohne Familienbeihilfe; ein Jahresausgleich wird nach der Richtlinie dem Einkommen zugerechnet, deshalb sind Familienbonus Plus und AVAB/AEAB eingerechnet. Nicht erfasst: Freibetrag 850 € für Einkommen von Kindern bis 25, Abzug amtlich festgesetzter Alimente, Mindesteinkommen bei Selbständigen und Rentnern. (7) Nicht modelliert/ungeprüft: Minderung bei Behinderung (Grad ab 55 %, Pflegegeld ab Stufe 2, behindertes Kind: Beihilfe dann zu niedrig), Vermögen (15.000 € plus 5.000 € je weitere Person, § 4 Abs. 2 lit. b), Beschäftigungserfordernis (§ 4 Abs. 2 lit. g, h: Einkommen aus vollberuflicher Tätigkeit oder Folgeeinkommen), Studierende und Schüler (§ 11), Staatsbürgerschaft/Aufenthalt (§ 5), Untermiete (§ 10), Prüfung der Angemessenheit der Miete durch die Förderstelle (§ 7 Abs. 1 lit. b), Minderung um andere Zuschüsse (§ 7 Abs. 2), Nachweis der Mietzahlung (§ 12 Abs. 1). Die Richtlinie gilt nur bis 31.12.2026. Zusammenspiel: Die Wohnbeihilfe zählt bei der Vorarlberger Sozialhilfe als Einkommen (Modus „income“); umgekehrt zählt die Sozialhilfe nicht zum Einkommen der Wohnbeihilfe (§ 4 Abs. 1 lit. i).
 
   Kinderbetreuung: Landestariftabelle 2026/27 (Mindest-/Höchsttarif, Träger wählt innerhalb): 5-Jährige bis 25 h 0 €; 3–4-Jährige bis 25 h 48–55 €; unter 2 Jahren 277–360 €, 2-Jährige 193–277 € (25 h). Soziale Staffelung (Sozialhilfe, Wohnbeihilfe, geringes Einkommen): 0–6 Jahre bis 25 h beitragsfrei – nicht modelliert. Halbtags-/Ganztags- und Essensbeträge sind Schätzwerte, ungeprüft.
 
@@ -216,12 +220,25 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   Bruttomiete statt Hauptmietzins (+ Instandhaltung/Verwaltung/USt, ohne Betriebskosten), „Paar“ = verheiratet, Behinderungs-Minderung und Einkommen weiterer
   Personen ohne Familienbeihilfe nicht erfasst, 2 Jahre Hauptwohnsitz in der Gemeinde, Staatsbürgerschaft, Studierende, Ermessen/Härtefälle nicht geprüft. Mit neuen Eingaben
   „Gemeinde“ und „davon Betriebskosten“ wäre „belegt“ möglich (Gemeindesätze: auf den Landesseiten keine Tabelle gefunden, nur über den Beihilfenrechner abfragbar).
+- **Vorarlberg – nachgebaut, Status „teilweise“ (Wohnbeihilferichtlinie 2026, Landesregierung 25.11.2025, gültig 1.1.–31.12.2026; §§ 15–18 Vbg. WFG; Stand 2026-12-07):**
+  Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 6). Anrechenbare Nutzfläche 50/70/80 m² (+10 je weitere Person), nie mehr als die tatsächliche
+  Fläche (§ 8); m²-Preis = Miete ÷ tatsächliche Fläche inklusive **Betriebskosten-Pauschale 2,80 €/m²**, höchstens 11,50 €/m² (§ 7 Abs. 3; größere Wohnungen
+  werden anteilig gekürzt); zumutbar = Prozentsatz der Einkommenstabelle (1–40 %, Zeile p bis 1.243 + 22·p + 260·(Personen−1) €; alle 400 Tabellenwerte nachgeprüft)
+  mal Haushaltseinkommen; Begünstigung −10 Prozentpunkte (3+ Kinder, Behinderung), −5 (Alleinerziehende), zusammen höchstens −15 (§ 9 Abs. 2); Wohnung ab 25 m²; Beträge unter 7 €
+  werden nicht ausgezahlt (§ 12 Abs. 2); kein Rechtsanspruch (§ 2). Gegenprobe: Wohnbeihilfe-Rechner 2026 des Landes (Excel, „unverbindlich“), mit LibreOffice an 434 Fällen neu
+  gerechnet: von 378 vergleichbaren Fällen stimmen 369 auf den Cent, 9 weichen ab, weil der Rechner bei einem zumutbaren Satz über 35 % „Keine Wohnbeihilfe möglich“ meldet, die Richtlinie
+  (Tabelle bis 40 %) aber keine solche Grenze kennt (wir folgen der Richtlinie, Beihilfe dann höher als im Rechner); Beispiele 1 und 2 der Broschüre 2026 (210 € und 690 €) stimmen (Beispiel 3 ist Eigentum, Kreditrückzahlung, nicht erfasst).
+  **Offen:** Der Rechner hat keine „Miete ohne Betriebskosten“: Die Bruttomiete (inkl. Betriebskosten) gilt als „Miete ohne Betriebskosten + 2,80 €/m²“; weichen die tatsächlichen
+  Betriebskosten von 2,80 €/m² ab, ist die Beihilfe zu hoch bzw. zu niedrig. Nicht modelliert: Behinderungsklausel (Beihilfe dann zu niedrig), Vermögen (15.000 € + 5.000 € je weitere Person),
+  Beschäftigungserfordernis (§ 4 Abs. 2 lit. g, h), Freibetrag 850 € für Einkommen von Kindern bis 25, Alimente, Studierende, Staatsbürgerschaft, Untermiete, Angemessenheit der Miete,
+  Minderung um andere Zuschüsse, Eigentum (Kreditrückzahlungen). Mit neuen Eingaben „davon Betriebskosten“, „Behinderung“ und „Vermögen“ wäre „belegt“ möglich.
+  Zusammenspiel: Wohnbeihilfe zählt bei der Sozialhilfe als Einkommen (Modus `income`), Sozialhilfe zählt nicht zum Einkommen der Wohnbeihilfe (§ 4 Abs. 1 lit. i).
 - **Niederösterreich – nicht umgesetzt (bewusst):** Die Regeln sind öffentlich (NÖ Wohnungsförderungsrichtlinien 2019,
   §§ 38–50 und Beilage B), aber die Wohnbeihilfe gibt es nur für **geförderte** Wohnungen, der Aufwand ist die
   **Annuität** (je m² gedeckelt, 4,00/4,50/2,00 €), nicht die Miete, und das Einkommen ist das Vorjahres-Jahreseinkommen.
   Der Rechner kennt weder „geförderte Wohnung“ noch Annuität/Förderart. Ohne diese Eingaben wäre jeder Wert erfunden
   → Label bleibt „Näherung, ungeprüft“. Details und Vorschlag für neue Eingaben:
-  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Vbg, Ktn, Bgld: noch nicht bearbeitet.
+  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Ktn, Bgld: noch nicht bearbeitet.
 
 ## Rechenregeln Sozialhilfe der Länder (Modell)
 
@@ -234,5 +251,5 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   (§ 7 Abs. 4 SH-GG). Freibetrag für (Wieder-)Einsteiger:innen je Land (Salzburg: fixer Erwerbsfreibetrag,
   angenommen über 20 Wochenstunden).
 - Nicht modelliert: Zuschläge bei Behinderung, Vermögen, Unterhalt, Sonderbedarfe, 175-%-Deckel, regionale
-  Wohnkosten-Obergrenzen (Salzburg Verordnung, Tirol Bezirkstabelle), Vorarlberger BK-Pauschale je m²,
+  Wohnkosten-Obergrenzen (Salzburg Verordnung, Tirol Bezirkstabelle),
   Tirol Jänner–Juni 2026 (altes System), Steiermark Jänner 2026 (alter Höchstsatz). Kinder ≥ 18 wie Minderjährige.

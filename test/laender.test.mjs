@@ -999,7 +999,7 @@ test('berechnungen.html: Tirol-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, 
     const html = readPage('berechnungen.html');
     const sec = sectionById(html, 'wohnbeihilfe');
     const i = sec.indexOf('<!-- Tirol -->');
-    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    const block = sec.slice(i, sec.indexOf('<!-- Vorarlberg -->'));
     assert.ok(i > 0 && block.length > 500, 'Tirol-Abschnitt fehlt');
     const text = textOf(block);
     assert.ok(!/Näherung, ungeprüft/.test(text), 'Tirol-Abschnitt trägt noch das Näherungs-Label');
@@ -1042,4 +1042,310 @@ test('berechnungen.html: Tirol-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, 
     assert.ok(!/>Tirol<\/a>/.test(generic), 'Tirol noch in der Quellenliste der Näherung');
     const lt = textOf(sectionById(html, 'laender'));
     assert.ok(lt.includes(data.laenderStatus.tyrol.wohnbeihilfe.label));
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Vorarlberg: Wohnbeihilfe nach der Wohnbeihilferichtlinie 2026 (Beschluss 25.11.2025, gültig 1.1.–31.12.2026), §§ 15–18 Vbg. WFG.
+// Handgerechnet nach Richtlinie §§ 6–9 und Anhang (Einkommenstabelle), Beispiele 1 und 2 der Landesbroschüre 2026 und mit dem
+// Wohnbeihilfe-Rechner 2026 des Landes (Excel, mit LibreOffice an 434 Fällen neu berechnet) abgeglichen.
+// AUSLEGUNGEN (siehe wohnbeihilfe.vorarlberg._note): Bruttomiete inkl. Betriebskosten = „Miete ohne Betriebskosten + Pauschale 2,80 €/m²“.
+// ---------------------------------------------------------------------------------------------------------------------
+const vb = (o) => B.calculateWohnbeihilfeVorarlberg({ householdSize: 1, numAdults: 1, numChildren: 0, familyStatus: 'single', monthlyRent: 800, apartmentSize: 50, housingType: 'rent', annualNetMonthly: 1500, ...o });
+const vbPct = (n, income) => B.vorarlbergPercent(data.wohnbeihilfe.vorarlberg, n, income);
+
+test('Vorarlberg Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus der Richtlinie 2026', () => {
+    const st = data.laenderStatus.vorarlberg.wohnbeihilfe;
+    assert.equal(st.status, 'teilweise');
+    assert.notEqual(st.label, 'Näherung, ungeprüft');
+    assert.match(st.label, /ungeprüft/);
+    assert.equal(st.stand, '2026-12-07');
+    for (const u of st.sources) assert.match(u, OFFICIAL, u);
+    const c = data.wohnbeihilfe.vorarlberg;
+    assert.equal(c._status, 'teilweise verifiziert 2026');
+    assert.equal(c._stand, '2026-12-07');
+    assert.notEqual(c._uiLabel, 'Näherung, ungeprüft');
+    for (const k of ['_source', '_sourceRichtlinie', '_sourceRechner', '_sourceBroschuere', '_sourceGesetz']) { assert.match(c[k], OFFICIAL, k); assert.ok(st.sources.includes(c[k]), k); }
+    assert.match(c._sourceRichtlinie, /Wohnbeihilferichtlinie\+2026\.pdf/);
+    assert.match(c._sourceGesetz, /Abfrage=LrVbg&Gesetzesnummer=20000363/);
+    assert.equal(c.maxRatePerSqm, 11.5);                 // § 7 Abs. 3
+    assert.equal(c.betriebskostenPauschale, 2.8);        // § 7 Abs. 3
+    assert.equal(c.minArea, 25);                         // § 4 Abs. 1 lit. a
+    assert.deepEqual(c.appropriateSize, { byPersons: { 1: 50, 2: 70, 3: 80 }, perAdditional: 10 }); // § 8
+    assert.deepEqual(c.zumutbar, { baseIncome: 1243, stepEuro: 22, perPerson: 260, minPct: 1, tableMaxPct: 40, tableMaxPersons: 10 });
+    assert.deepEqual(c.reduction, { threeChildren: 10, singleParent: 5, disability: 10, cap: 15 }); // § 9 Abs. 2
+    assert.equal(c.minBenefit, 7);                       // § 12 Abs. 2
+    assert.equal(c.incomeLimits, undefined);             // alte Näherungswerte entfernt
+    assert.equal(c.maxBenefit, undefined);
+    assert.match(c._note, /Betriebskosten/);
+    assert.match(c._note, /2,80/);
+    assert.match(c._note, /35 %/);
+    assert.match(c._note, /Behinderung/);
+    assert.match(c._note, /Vermögen/);
+    assert.equal(data.sozialhilfeLaender.vorarlberg.wohnbeihilfe, 'income');
+});
+
+test('Vorarlberg Wohnbeihilfe: Einkommenstabelle (Anhang zu § 9) – Zeile p gilt bis 1.243 + 22 p + 260 (n − 1), „bis“ inklusive', () => {
+    // Eckwerte der Tabelle der Richtlinie (Zeile %, Spalte Personen): 1/1 = 1.265, 1/10 = 3.605, 30/1 = 1.903, 20/5 = 2.723, 36/2 = 2.295, 40/1 = 2.123, 40/10 = 4.463
+    const grenze = (p, n) => 1243 + 22 * p + 260 * (n - 1);
+    assert.deepEqual([grenze(1, 1), grenze(1, 10), grenze(30, 1), grenze(20, 5), grenze(36, 2), grenze(40, 1), grenze(40, 10)], [1265, 3605, 1903, 2723, 2295, 2123, 4463]);
+    for (const [p, n, inc] of [[1, 1, 1265], [30, 1, 1903], [20, 5, 2723], [36, 2, 2295], [40, 1, 2123], [40, 10, 4463], [1, 10, 3605]]) {
+        assert.equal(vbPct(n, inc), p, `${p} % bei ${n} P, ${inc} €`);
+        assert.equal(vbPct(n, inc + 0.01), p + 1, `${p + 1} % bei ${n} P, ${inc + 0.01} €`);
+    }
+    // bis zur ersten Zeile immer 1 %
+    assert.equal(vbPct(1, 0), 1);
+    assert.equal(vbPct(1, 1243), 1);
+    assert.equal(vbPct(2, 1525), 1);
+    assert.equal(vbPct(2, 1525.01), 2);
+    // Beispiel 3 der Broschüre: 5 Personen, 3.000 € → Tabelle 33 % (Tabelle: 32 % bis 2.987, 33 % bis 3.009)
+    assert.equal(vbPct(5, 2987), 32);
+    assert.equal(vbPct(5, 3000), 33);
+    assert.equal(vbPct(5, 3009), 33);
+    // Fortsetzung der Tabellenregel über 10 Personen (wie der Rechner des Landes bis 12 Personen)
+    assert.equal(vbPct(11, 3865), 1);
+    assert.equal(vbPct(11, 3865.01), 2);
+});
+
+test('Vorarlberg Wohnbeihilfe: Beispiel 1 der Landesbroschüre 2026 (1 Person, 60 m², 300 € ohne Betriebskosten, 1.500 € → 210 €)', () => {
+    // Im Rechner: Bruttomiete = 300 + 2,80 × 60 = 468 € → 7,80 €/m²; anrechenbar 50 m² × 7,80 = 390; Tabelle bei 1.500 €: 12 % (bis 1.507) = 180
+    const r = vb({ monthlyRent: 468, apartmentSize: 60, annualNetMonthly: 1500 });
+    assert.equal(r.eligible, true);
+    assert.equal(r.ratePerSqm, 7.8);
+    assert.equal(r.eligibleArea, 50);
+    assert.equal(r.assessableHousingCost, 390);
+    assert.equal(r.tablePercent, 12);
+    assert.equal(r.reductionPercent, 0);
+    assert.equal(r.zumutbarPercent, 12);
+    assert.equal(r.reasonableHousingCost, 180);
+    assert.equal(r.amount, 210);
+});
+
+test('Vorarlberg Wohnbeihilfe: Beispiel 2 der Landesbroschüre 2026 (Alleinerziehende, 2 Kinder, 75 m², 600 € ohne Betriebskosten, 2.000 € → 690 €)', () => {
+    // Bruttomiete 600 + 2,80 × 75 = 810 → 10,80 €/m²; 75 m² (80 m² erlaubt) × 10,80 = 810; Tabelle 3 Personen bei 2.000 €: 11 % (bis 2.005); Alleinerziehende −5 → 6 % = 120
+    const r = vb({ householdSize: 3, numChildren: 2, monthlyRent: 810, apartmentSize: 75, annualNetMonthly: 2000 });
+    assert.equal(r.ratePerSqm, 10.8);
+    assert.equal(r.eligibleArea, 75);
+    assert.equal(r.assessableHousingCost, 810);
+    assert.equal(r.tablePercent, 11);
+    assert.equal(r.reductionPercent, 5);
+    assert.equal(r.zumutbarPercent, 6);
+    assert.equal(r.reasonableHousingCost, 120);
+    assert.equal(r.amount, 690);
+    assert.equal(r.eligible, true);
+});
+
+test('Vorarlberg Wohnbeihilfe: anrechenbare Nutzfläche 50/70/80 m², +10 je weitere Person, nie mehr als die tatsächliche (§ 8)', () => {
+    // große Wohnung (200 m², Miete 1.000 € → 5 €/m²): anrechenbare Fläche je Haushaltsgröße
+    const areas = [1, 2, 3, 4, 5, 6, 7, 10].map(n => vb({ householdSize: n, numAdults: n, familyStatus: 'married', monthlyRent: 1000, apartmentSize: 200 }).eligibleArea);
+    assert.deepEqual(areas, [50, 70, 80, 90, 100, 110, 120, 150]);
+    // kleinere Wohnung: tatsächliche Fläche, nicht hochgerechnet
+    const r = vb({ householdSize: 3, numAdults: 2, familyStatus: 'married', numChildren: 1, monthlyRent: 300, apartmentSize: 60, annualNetMonthly: 1763 });
+    assert.equal(r.eligibleArea, 60);
+    assert.equal(r.ratePerSqm, 5);
+    assert.equal(r.assessableHousingCost, 300);
+});
+
+test('Vorarlberg Wohnbeihilfe: größere Wohnung wird anteilig gekürzt (m²-Preis × anrechenbare Fläche, nicht die ganze Miete)', () => {
+    // 1 Person, 100 m², Bruttomiete 800 € = 8,00 €/m²; anrechenbar 50 m² × 8 = 400 (nicht 800); 1.500 € → 12 % = 180 → 220
+    const r = vb({ monthlyRent: 800, apartmentSize: 100 });
+    assert.equal(r.eligibleArea, 50);
+    assert.equal(r.ratePerSqm, 8);
+    assert.equal(r.assessableHousingCost, 400);
+    assert.equal(r.amount, 220);
+    // gleiche Miete in einer 50-m²-Wohnung: 16 €/m² → Deckel 11,50 € → 575 → 395
+    const k = vb({ monthlyRent: 800, apartmentSize: 50 });
+    assert.equal(k.ratePerSqm, 11.5);
+    assert.equal(k.assessableHousingCost, 575);
+    assert.equal(k.amount, 395);
+    // 4 Personen (Paar + 2 Kinder), 130 m², 1.300 € → 10 €/m², anrechenbar 90 m² = 900; 3.000 € bei 4 Personen: Tabelle 2.023 + 22 p ≥ 3.000 → p = 45 (zu hoch) → kein Anspruch;
+    // bei 2.400 €: p = ⌈(2.400 − 2.023) / 22⌉ = 18 (2.419) → 18 % = 432 → 468
+    const f = vb({ householdSize: 4, numAdults: 2, numChildren: 2, familyStatus: 'married', monthlyRent: 1300, apartmentSize: 130, annualNetMonthly: 2400 });
+    assert.equal(f.assessableHousingCost, 900);
+    assert.equal(f.tablePercent, 18);
+    assert.equal(f.amount, 468);
+});
+
+test('Vorarlberg Wohnbeihilfe: m²-Preis auf Cent gerundet, Höchstpreis 11,50 €/m² (§ 7 Abs. 3), Betrag auf Cent', () => {
+    // 500 € / 60 m² = 8,3333 → 8,33 €/m²; 50 m² × 8,33 = 416,50; 1.500 € → 12 % = 180 → 236,50
+    const r = vb({ monthlyRent: 500, apartmentSize: 60 });
+    assert.equal(r.ratePerSqm, 8.33);
+    assert.equal(r.assessableHousingCost, 416.5);
+    assert.equal(r.amount, 236.5);
+    // genau 11,50 €/m² und darüber: gleicher Deckel
+    assert.equal(vb({ monthlyRent: 575, apartmentSize: 50 }).ratePerSqm, 11.5);
+    assert.equal(vb({ monthlyRent: 2000, apartmentSize: 50 }).assessableHousingCost, 575);
+});
+
+test('Vorarlberg Wohnbeihilfe: Wohnung unter 25 m² keine Wohnbeihilfe (§ 4 Abs. 1 lit. a), ab 25 m² schon', () => {
+    const klein = vb({ monthlyRent: 200, apartmentSize: 24.99, annualNetMonthly: 1243 });
+    assert.equal(klein.eligible, false);
+    assert.equal(klein.amount, 0);
+    assert.match(klein.reason, /25 m²/);
+    // 25 m², 200 € → 8 €/m² → 200; 1.243 € → 1 % = 12,43 → 187,57
+    const r = vb({ monthlyRent: 200, apartmentSize: 25, annualNetMonthly: 1243 });
+    assert.equal(r.eligible, true);
+    assert.equal(r.eligibleArea, 25);
+    assert.equal(r.reasonableHousingCost, 12.43);
+    assert.equal(r.amount, 187.57);
+});
+
+test('Vorarlberg Wohnbeihilfe: Beträge unter 7 € monatlich werden nicht ausgezahlt (§ 12 Abs. 2), genau 7,00 € schon', () => {
+    // 1 Person, 50 m², 1.500 € → 12 % = 180; 187 € / 50 m² = 3,74 → 187,00 → 7,00 €
+    const sieben = vb({ monthlyRent: 187, apartmentSize: 50 });
+    assert.equal(sieben.amount, 7);
+    assert.equal(sieben.eligible, true);
+    // 186,50 € → 3,73 → 186,50 → 6,50 €
+    const unter = vb({ monthlyRent: 186.5, apartmentSize: 50 });
+    assert.equal(unter.eligible, false);
+    assert.equal(unter.amount, 0);
+    assert.match(unter.reason, /7 €/);
+    assert.equal(unter.assessableHousingCost, 186.5);
+});
+
+test('Vorarlberg Wohnbeihilfe: kein negativer Betrag, Prozentsatz nie unter 1 % (Begünstigung), kein Anspruch bei hohem Einkommen', () => {
+    // 1 Person, 3.000 €: p = ⌈(3.000 − 1.243) / 22⌉ = 80 → 80 % = 2.400 > 575 → 0
+    const hoch = vb({ annualNetMonthly: 3000 });
+    assert.equal(hoch.tablePercent, 80);
+    assert.equal(hoch.eligible, false);
+    assert.equal(hoch.amount, 0);
+    assert.match(hoch.reason, /nicht niedriger/);
+    // Alleinerziehende mit 1 Kind bei 1.300 € (2 Personen, Tabelle 1 %): 1 % − 5 → mindestens 1 % (Rechner des Landes)
+    const ae = vb({ householdSize: 2, numChildren: 1, monthlyRent: 700, apartmentSize: 70, annualNetMonthly: 1300 });
+    assert.equal(ae.tablePercent, 1);
+    assert.equal(ae.reductionPercent, 5);
+    assert.equal(ae.zumutbarPercent, 1);
+    assert.equal(ae.reasonableHousingCost, 13);
+    // Prozentsatz und Betrag nie negativ (Tabellenschleife über Einkommen und Haushalte)
+    for (const n of [1, 2, 3, 4, 5, 8]) for (const inc of [0, 500, 1300, 2000, 3000, 6000]) {
+        const r = vb({ householdSize: n, numAdults: 1, numChildren: n - 1, monthlyRent: 900, apartmentSize: 90, annualNetMonthly: inc });
+        assert.ok(r.zumutbarPercent >= 1 && r.amount >= 0 && r.reductionPercent >= 0, `${n} P, ${inc} €`);
+    }
+});
+
+test('Vorarlberg Wohnbeihilfe: Begünstigungsklauseln (§ 9 Abs. 2): 3+ Kinder −10, Alleinerziehende −5, zusammen höchstens −15; ohne Kinder keine', () => {
+    // Paar mit 3 Kindern (5 Personen), 3.000 €: Tabelle 33 % (Beispiel 3 der Broschüre) − 10 = 23 % = 690
+    const k3 = vb({ householdSize: 5, numAdults: 2, numChildren: 3, familyStatus: 'married', monthlyRent: 1300, apartmentSize: 110, annualNetMonthly: 3000 });
+    assert.equal(k3.tablePercent, 33);
+    assert.equal(k3.reductionPercent, 10);
+    assert.equal(k3.zumutbarPercent, 23);
+    assert.equal(k3.reasonableHousingCost, 690);
+    // 2 Kinder (4 Personen, Paar): keine Minderung
+    assert.equal(vb({ householdSize: 4, numAdults: 2, numChildren: 2, familyStatus: 'married', annualNetMonthly: 2400 }).reductionPercent, 0);
+    // Alleinerziehende mit 3 Kindern (4 Personen): 10 + 5 = 15 (Obergrenze 15)
+    const ae3 = vb({ householdSize: 4, numAdults: 1, numChildren: 3, monthlyRent: 800, apartmentSize: 90, annualNetMonthly: 2400 });
+    assert.equal(ae3.tablePercent, 18);
+    assert.equal(ae3.reductionPercent, 15);
+    assert.equal(ae3.zumutbarPercent, 3);
+    // Alleinstehend ohne Kind und Paar ohne Kind: keine Minderung
+    assert.equal(vb({}).reductionPercent, 0);
+    assert.equal(vb({ householdSize: 2, numAdults: 2, familyStatus: 'married' }).reductionPercent, 0);
+    // Alleinerziehende mit 2 Kindern: nur −5 (keine 3 Kinder)
+    assert.equal(vb({ householdSize: 3, numAdults: 1, numChildren: 2 }).reductionPercent, 5);
+});
+
+test('Vorarlberg Wohnbeihilfe: Haushaltseinkommen = Jahresnetto/12 inkl. Familienbonus Plus und AVAB/AEAB (Jahresausgleich), Eigentum nicht erfasst', () => {
+    const a = vb({ annualNetMonthly: 1400, taxCreditsMonthly: 100 });
+    assert.equal(a.income, 1500);
+    assert.equal(a.zumutbarPercent, 12);
+    // ohne annualNetMonthly: laufendes Netto
+    assert.equal(vb({ annualNetMonthly: undefined, monthlyNetIncome: 1507 }).zumutbarPercent, 12);
+    assert.equal(vb({ annualNetMonthly: undefined, monthlyNetIncome: 1507.01 }).zumutbarPercent, 13);
+    const own = vb({ housingType: 'owner' });
+    assert.equal(own.eligible, false);
+    assert.match(own.reason, /Eigentum/);
+});
+
+test('Vorarlberg Wohnbeihilfe: Fälle des Wohnbeihilfe-Rechners 2026 des Landes (Excel, 7.12.2026; Rechner: Miete ohne Betriebskosten)', () => {
+    // [Personen, Kinder, alleinerziehend, m², Einkommen, Miete ohne BK, Ergebnis des Rechners]
+    const faelle = [
+        [1, 0, false, 50, 1243, 300, 427.57], [2, 0, false, 70, 1503, 500, 680.77], [3, 0, false, 80, 1763, 600, 806.37],
+        [5, 0, false, 100, 2283, 800, 1057.17], [10, 0, false, 150, 3583, 1300, 1684.67], [5, 3, false, 25, 2540, 150, 169.2],
+        [2, 1, true, 60, 1400, 650, 676], [4, 3, true, 80, 1400, 650, 860.4], [10, 3, false, 140, 3349.44, 755.87, 1114.51],
+        [9, 8, true, 85, 3191.19, 997.2, 945.59], [6, 4, false, 30, 1153.14, 470.34, 333.47], [11, 5, false, 170, 4200, 1500, 1546], [12, 5, false, 170, 4200, 1500, 1913]
+    ];
+    for (const [n, kids, ae, area, inc, rent, expected] of faelle) {
+        const adults = n - kids;
+        const r = vb({ householdSize: n, numAdults: adults, numChildren: kids, familyStatus: adults >= 2 ? 'married' : 'single', monthlyRent: rent + 2.8 * area, apartmentSize: area, annualNetMonthly: inc });
+        assert.equal(r.amount, expected, `${n} P, ${kids} Kinder, ${area} m², ${inc} €, ${rent} €`);
+        assert.equal(r.reductionPercent > 0, ae || kids >= 3);
+    }
+});
+
+test('Vorarlberg Wohnbeihilfe: 35-%-Grenze des Landesrechners gilt nicht (Auslegung: Richtlinie, Tabelle bis 40 %)', () => {
+    // 6 Personen (Ehepaar-Haushalt), 110 m², 900 € ohne Betriebskosten (m²-Preis 10,98 €), 3.313,01 € → Tabelle 36 % (Zeile 36 % gilt bis 3.335 €);
+    // Landesrechner: „Keine Wohnbeihilfe möglich“; Richtlinie: 110 × 10,98 = 1.207,80 − 36 % von 3.313,01 (1.192,68) = 15,12 €
+    const r = vb({ householdSize: 6, numAdults: 6, familyStatus: 'married', monthlyRent: 900 + 2.8 * 110, apartmentSize: 110, annualNetMonthly: 3313.01 });
+    assert.equal(r.tablePercent, 36);
+    assert.equal(r.zumutbarPercent, 36);
+    assert.equal(r.amount, 15.12);
+});
+
+test('Vorarlberg: Zusammenspiel im Rechner (Basis Jahresnetto/12) – Wohnbeihilfe zählt als Einkommen der Sozialhilfe', () => {
+    // 1.800 € brutto, 700 € Miete, 60 m²: Jahresnetto/12 = 1.736,74 → Tabelle 23 % (bis 1.749) = 399,45; m²-Preis 11,67 → 11,50 → 575 − 399,45 = 175,55
+    const sc = runScenario({ monthlyGross: 1800, familyStatus: 'single', monthlyRent: 700, apartmentSize: 60, housingType: 'rent', federalState: 'vorarlberg' });
+    assert.equal(round2(sc.tax.annualNet / 12), 1736.74);
+    assert.equal(sc.benefits.wohnbeihilfe.federalState, 'vorarlberg');
+    assert.equal(sc.benefits.wohnbeihilfe.zumutbarPercent, 23);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 175.55);
+    assert.ok(sc.benefits.wohnbeihilfe.warning.includes('2,80'));
+    // Sozialhilfe: Wohnbeihilfe ist Einkommen (Modus „income“) → um genau den Betrag niedriger als ohne
+    const lo = runScenario({ monthlyGross: 900, familyStatus: 'single', monthlyRent: 600, apartmentSize: 50, housingType: 'rent', federalState: 'vorarlberg' });
+    assert.equal(round2(lo.tax.annualNet / 12), 892.74);
+    assert.equal(lo.benefits.wohnbeihilfe.zumutbarPercent, 1);              // 1 % bis 1.265 €
+    assert.equal(lo.benefits.wohnbeihilfe.amount, 566.07);                  // 575 − 8,93
+    const ohne = B.calculateSozialhilfeLand({ numChildren: 0, familyStatus: 'single', housingType: 'rent', monthlyGross: 900, monthlyNetIncome: lo.tax.netLaufend, monthlyRent: 600, wohnbeihilfe: 0 }, 'vorarlberg');
+    assert.equal(lo.benefits.sozialhilfe.amount, round2(ohne.amount - 566.07));
+    assert.ok(lo.benefits.wohnbeihilfe.eligible);
+});
+
+test('berechnungen.html: Vorarlberg-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, Stand, Betriebskosten-Pauschale und Auslegungen', () => {
+    const html = readPage('berechnungen.html');
+    const sec = sectionById(html, 'wohnbeihilfe');
+    const i = sec.indexOf('<!-- Vorarlberg -->');
+    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(i > 0 && block.length > 500, 'Vorarlberg-Abschnitt fehlt');
+    const text = textOf(block);
+    assert.ok(!/Näherung, ungeprüft/.test(text), 'Vorarlberg-Abschnitt trägt noch das Näherungs-Label');
+    const c = data.wohnbeihilfe.vorarlberg;
+    for (const k of ['_source', '_sourceRichtlinie', '_sourceRechner', '_sourceBroschuere', '_sourceGesetz']) assert.ok(block.includes(c[k].replace(/&/g, '&amp;')), `Quelle ${k}`);
+    assert.ok(text.includes('Stand 07.12.2026'));
+    assert.match(text, /Wohnbeihilferichtlinie 2026/);
+    assert.match(text, /Betriebskostenanteil von €2,80, höchstens €11,50/);
+    assert.match(text, /größere Wohnungen werden damit anteilig gekürzt/);
+    assert.match(text, /unter 25 m² gibt es keine Wohnbeihilfe/);
+    assert.match(text, /Auslegungen/);
+    assert.match(text, /Miete <em>ohne<\/em> Betriebskosten|Miete ohne Betriebskosten/);
+    assert.match(text, /35 %/);
+    assert.match(text, /Beihilfe zu hoch, darunter zu niedrig/);
+    assert.match(text, /Vermögen/);
+    assert.match(text, /Behinderung/);
+    assert.match(text, /unter €7,00 im Monat wird sie nicht ausgezahlt/);
+    assert.match(text, /als Einkommen/);
+    // Tabellenzellen = Code; Prozentsätze nach Abzug mindestens 1 % (kein negativer Wert)
+    const area = (n) => n <= 3 ? c.appropriateSize.byPersons[n] : c.appropriateSize.byPersons[3] + (n - 3) * c.appropriateSize.perAdditional;
+    for (const n of [1, 2, 3, 4, 5, 6]) {
+        const t = vbPct(n, 2000);
+        const ae = Math.max(c.zumutbar.minPct, t - c.reduction.singleParent);
+        const k3 = Math.max(c.zumutbar.minPct, t - c.reduction.threeChildren);
+        const first = c.zumutbar.baseIncome + c.zumutbar.stepEuro + (n - 1) * c.zumutbar.perPerson;
+        const cell = `${t} % (Alleinerziehende: ${n === 1 ? '–' : ae + ' %'}; 3 Kinder: ${n <= 3 ? '–' : k3 + ' %'})`;
+        assert.ok(text.includes(cell), `Tabellenzelle ${n} Personen: ${cell}`);
+        assert.ok(text.includes(`${area(n)} m² ${euro(area(n) * c.maxRatePerSqm)} bis ${euro(first)} ${cell}`), `Tabellenzeile ${n} Personen`);
+        assert.ok(ae >= 1 && k3 >= 1);
+    }
+    assert.ok(!/(Alleinerziehende|3 Kinder):\s*-\d/.test(text), 'negativer Prozentsatz in der Seitentabelle');
+    // Beispiel = Code (Beispiel 2 der Landesbroschüre: 690 €)
+    const r = B.calculateWohnbeihilfeVorarlberg({ householdSize: 3, numAdults: 1, numChildren: 2, familyStatus: 'single', monthlyNetIncome: 2000, monthlyRent: 810, apartmentSize: 75, housingType: 'rent' });
+    assert.equal(r.amount, 690);
+    const ex = textOf(sectionById(html, 'beispiel-wohnbeihilfe-vorarlberg'));
+    for (const v of [r.amount, r.reasonableHousingCost, r.assessableHousingCost, r.ratePerSqm, 810]) assert.ok(ex.includes(euro(v)), `Beispiel enthält ${euro(v)}`);
+    assert.ok(ex.includes('6 %') && ex.includes('11 %'));
+    // Vorarlberg steht nicht mehr in der Näherungstabelle und nicht mehr in deren Quellenliste
+    const generic = sec.slice(sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(!/<td><strong>Vorarlberg<\/strong><\/td>/.test(generic), 'Vorarlberg noch in der Näherungstabelle');
+    assert.ok(!/>Vorarlberg<\/a>/.test(generic), 'Vorarlberg noch in der Quellenliste der Näherung');
+    assert.ok(!/NÖ und Vbg/.test(generic));
+    const lt = textOf(sectionById(html, 'laender'));
+    assert.ok(lt.includes(data.laenderStatus.vorarlberg.wohnbeihilfe.label));
+    assert.ok(!/Niederösterreich, Vorarlberg,/.test(lt));
 });
