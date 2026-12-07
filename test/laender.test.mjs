@@ -324,11 +324,43 @@ test('OÖ Wohnbeihilfe: Geringfügigkeitsgrenze (§ 23 Abs. 4 WFG) und Eigentum'
     assert.equal(ooe({ monthlyNetIncome: 551.10 }).amount, 0);
     assert.match(ooe({ monthlyNetIncome: 551.10 }).reason, /Geringfügigkeitsgrenze/);
     assert.equal(ooe({ monthlyNetIncome: 551.11 }).amount, 166.5);
+    // Je Person, nicht die Haushaltssumme: 525 + 525 = 1.050 über der Grenze, aber niemand allein
+    const split = ooe({
+        householdSize: 2, monthlyNetIncome: 1050, monthlyRent: 700, apartmentSize: 70,
+        annualNetOwnMonthly: 525, annualNetPartnerMonthly: 525
+    });
+    assert.equal(split.amount, 0);
+    assert.match(split.reason, /Geringfügigkeitsgrenze/);
+    // Eine Person allein über der Grenze reicht (Partner:in ohne Einkommen)
+    assert.ok(ooe({
+        householdSize: 2, monthlyNetIncome: 1600, monthlyRent: 700, apartmentSize: 70,
+        annualNetOwnMonthly: 1600, annualNetPartnerMonthly: 0
+    }).amount > 0);
     for (const t of ['owned', 'loan']) {
         const r = ooe({ housingType: t });
         assert.equal(r.amount, 0);
         assert.match(r.reason, /Eigentum/);
     }
+});
+
+test('OÖ Wohnbeihilfe: Geringfügigkeitsgrenze je Person im Rechner (Paar 450/450, 500/500, 1.600/0)', () => {
+    const base = { familyStatus: 'married', monthlyRent: 700, apartmentSize: 70, housingType: 'rent', federalState: 'upperAustria' };
+    // Review F1: beide je 450 € brutto — Jahresnetto/12 = 525,00 je Person, Haushaltssumme 1.050 > 551,10,
+    // aber niemand allein über der Grenze → keine Wohnbeihilfe
+    const low = runScenario({ ...base, monthlyGross: 450, partnerIncome: 450 });
+    assert.equal(low.tax.annualNet / 12, 525);
+    assert.equal(low.partner.annualNet / 12, 525);
+    assert.equal(low.benefits.wohnbeihilfe.amount, 0);
+    assert.match(low.benefits.wohnbeihilfe.reason, /Geringfügigkeitsgrenze/);
+    // 1.600 € + 0 €: nur eine Person hat eigenes Einkommen, das liegt über 551,10 → Anspruch
+    const one = runScenario({ ...base, monthlyGross: 1600, partnerIncome: 0 });
+    assert.ok(one.benefits.wohnbeihilfe.amount > 0);
+    assert.equal(one.benefits.wohnbeihilfe.amount, 222); // 2 Personen, zumutbar 0, 60 m² × 3,70
+    // Review-Fall 500 € + 500 €: laufendes Brutto je 500 < 551,10. Auslegung Jahresnetto/12:
+    // 7.000 / 12 = 583,33 je Person, also über der Grenze → Wohnbeihilfe 222,00 (nicht 0).
+    const mid = runScenario({ ...base, monthlyGross: 500, partnerIncome: 500 });
+    assert.equal(round2(mid.tax.annualNet / 12), 583.33);
+    assert.equal(mid.benefits.wohnbeihilfe.amount, 222);
 });
 
 test('OÖ Wohnbeihilfe im Rechner: Basis Jahresnetto/12, Wiring über calculateAllBenefits', () => {
@@ -369,6 +401,10 @@ test('berechnungen.html: OÖ-Wohnbeihilfe ohne Näherungs-Label, mit Quellen und
     for (const u of data.laenderStatus.upperAustria.wohnbeihilfe.sources) assert.ok(ooeBlock.includes(u.replace(/&/g, '&amp;')), `Quelle ${u}`);
     assert.ok(textOf(ooeBlock).includes('Stand 07.12.2026'));
     assert.ok(textOf(ooeBlock).includes('€1.674,70'), 'Einkommensobergrenze 1 Person');
+    assert.ok(textOf(ooeBlock).includes('mindestens eine Person mit eigenem Einkommen über 551,10 €'));
+    assert.match(textOf(ooeBlock), /Auslegung/);
+    assert.match(textOf(ooeBlock), /Werbungskostenpauschale/);
+    assert.match(textOf(ooeBlock), /Sozialhilfe/);
     // Laender-Abschnitt
     const lt = textOf(sectionById(html, 'laender'));
     assert.ok(lt.includes('belegt (Oö. Wohnbeihilfen-VO 2012)'));

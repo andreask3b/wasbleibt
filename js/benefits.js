@@ -341,9 +341,6 @@ const BenefitsCalculator = {
     },
 
     /**
-     * Calculate Wohnbeihilfe for other federal states (generic)
-     */
-    /**
      * Oberösterreich: Wohnbeihilfe nach Oö. WFG 1993 §§ 23–25 und Oö. Wohnbeihilfen-Verordnung 2012
      * (idF LGBl. Nr. 79/2025, gültig für Bewilligungen mit Laufzeitbeginn 2026).
      * Wohnbeihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 2 Abs. 1 VO).
@@ -365,9 +362,17 @@ const BenefitsCalculator = {
         // Haushaltseinkommen = Jahresnetto inkl. Sonderzahlungen / 12 (§ 2 Z 11, 12 Oö. WFG 1993; Land OÖ: "Sonderzahlungen sind einzurechnen")
         const income = params.annualNetMonthly ?? params.monthlyNetIncome;
 
-        // § 23 Abs. 4 Oö. WFG 1993: Einkommen über der Geringfügigkeitsgrenze im Haushalt erforderlich
-        if (income <= config.geringfuegigkeitsgrenze) {
-            return { eligible: false, amount: 0, reason: 'Kein Einkommen über der Geringfügigkeitsgrenze (§ 23 Abs. 4 Oö. WFG 1993)', income, ...fed };
+        // § 23 Abs. 4 Oö. WFG 1993: unzulässig, wenn weder der Förderungswerber noch eine Person im
+        // gemeinsamen Haushalt (Partner:in, Kind) *eigenes* Einkommen über der Geringfügigkeitsgrenze erzielt.
+        // Geprüft wird also je Person, nicht die Haushaltssumme. Auslegung: Vergleich von Jahresnetto/12
+        // (Einkommen nach § 2 Z 11) mit der monatlichen Grenze nach § 5 Abs. 2 ASVG.
+        const ownMonthly = params.annualNetOwnMonthly;
+        const partnerMonthly = params.annualNetPartnerMonthly;
+        const qualifyingIncome = (ownMonthly != null || partnerMonthly != null)
+            ? Math.max(ownMonthly ?? 0, partnerMonthly ?? 0)
+            : income;
+        if (qualifyingIncome <= config.geringfuegigkeitsgrenze) {
+            return { eligible: false, amount: 0, reason: 'Keine Person im Haushalt mit eigenem Einkommen über der Geringfügigkeitsgrenze (§ 23 Abs. 4 Oö. WFG 1993)', income, qualifyingIncome, ...fed };
         }
 
         const members = Math.max(1, householdSize);
@@ -396,6 +401,9 @@ const BenefitsCalculator = {
         };
     },
 
+    /**
+     * Calculate Wohnbeihilfe for other federal states (generic)
+     */
     calculateWohnbeihilfeGeneric(params, state) {
         const { householdSize, numChildren, monthlyNetIncome, monthlyRent, apartmentSize } = params;
 
@@ -679,7 +687,12 @@ const BenefitsCalculator = {
         } : { annualNet: 0, credits: 0 };
         const a = one(taxResult);
         const b = one(partnerTaxResult);
-        return { annualNetHousehold: a.annualNet + b.annualNet, absetzbetraegeHousehold: a.credits + b.credits };
+        return {
+            annualNetHousehold: a.annualNet + b.annualNet,
+            absetzbetraegeHousehold: a.credits + b.credits,
+            annualNetOwn: a.annualNet,
+            annualNetPartner: b.annualNet
+        };
     },
 
     /**
@@ -758,6 +771,8 @@ const BenefitsCalculator = {
                 monthlyNetIncome: householdNetIncome, monthlyRent, apartmentSize,
                 annualIncomeMonthly,
                 annualNetMonthly: situation.annualNetHousehold != null ? situation.annualNetHousehold / 12 : undefined,
+                annualNetOwnMonthly: situation.annualNetOwn != null ? situation.annualNetOwn / 12 : undefined,
+                annualNetPartnerMonthly: situation.annualNetPartner != null ? situation.annualNetPartner / 12 : undefined,
                 housingType: situation.housingType,
                 familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
             };
