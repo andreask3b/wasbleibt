@@ -451,11 +451,15 @@ const BenefitsCalculator = {
         const pct = Math.min(config.maxPct, Math.max(0, tablePct - reduction));
         const reasonable = Math.round(income * pct) / 100;
 
-        // förderbare Wohnnutzfläche (§ 11 S.WFG)
+        // förderbare Wohnnutzfläche (§ 11 S.WFG): Abs. 1 nach Personen; Alleinerziehende Abs. 2 Z 2
+        // 80 m² + 10 m² je weitere Person (Personen − 2), als Maximum mit Abs. 1, höchstens 150 m² (Abs. 4)
         const sz = config.appropriateSize;
-        let eligibleArea = singleParent
-            ? sz.singleParent
-            : (persons <= sz.bySize.length ? sz.bySize[persons - 1] : sz.bySize[sz.bySize.length - 1] + (persons - sz.bySize.length) * sz.furtherPerson);
+        const byPersons = persons <= sz.bySize.length
+            ? sz.bySize[persons - 1]
+            : sz.bySize[sz.bySize.length - 1] + (persons - sz.bySize.length) * sz.furtherPerson;
+        const sp = sz.singleParent || {};
+        const singleParentArea = (sp.base ?? 80) + Math.max(0, persons - (sp.basePersons ?? 2)) * (sp.furtherPerson ?? sz.furtherPerson ?? 10);
+        let eligibleArea = singleParent ? Math.max(byPersons, singleParentArea) : byPersons;
         eligibleArea = Math.min(eligibleArea, sz.max);
         const area = apartmentSize > 0 ? apartmentSize : eligibleArea;
 
@@ -466,6 +470,10 @@ const BenefitsCalculator = {
 
         let benefit = Math.round((relevant - reasonable) * 100) / 100;
         const base = { assessableHousingCost: Math.round(relevant * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed };
+        // H5: Die 12,57-€/m²-Grenze ist eine Anspruchsvoraussetzung (Hauptmietzins ohne BK), keine bloße Kappung
+        if (apartmentSize > 0 && monthlyRent / apartmentSize > config.hauptmietzinsLimit.core) {
+            base.warning = 'Bruttomiete über 12,57 €/m²: Die erweiterte Wohnbeihilfe ist dann oft ausgeschlossen (die Grenze gilt für den Hauptmietzins ohne Betriebskosten).';
+        }
         if (benefit < config.minBenefit) {
             return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 5 € (§ 25 Abs. 2 S.WFV 2025)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der maßgebliche', ...base };
         }

@@ -379,7 +379,8 @@ const FormManager = {
             rows.push({
                 label: `${label} (${stateNames[formData.federalState] || formData.federalState})`,
                 value: benefits.wohnbeihilfe.amount,
-                color: CLR.wohnbeihilfe
+                color: CLR.wohnbeihilfe,
+                info: benefits.wohnbeihilfe.warning || undefined
             });
         }
 

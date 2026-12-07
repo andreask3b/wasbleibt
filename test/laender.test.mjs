@@ -440,7 +440,7 @@ test('Salzburg Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus Gese
     assert.equal(round2(668.1 + 100 * 45.9), 5258.1);
     assert.equal(c.maxPct, 25);
     assert.deepEqual(c.reductions, { perChild: 4, singleParent: 3, manyChildren: 1, manyChildrenFrom: 3 });
-    assert.deepEqual(c.appropriateSize, { bySize: [55, 65, 80, 90], furtherPerson: 10, singleParent: 80, max: 150 });
+    assert.deepEqual(c.appropriateSize, { bySize: [55, 65, 80, 90], furtherPerson: 10, singleParent: { base: 80, basePersons: 2, furtherPerson: 10 }, max: 150 });
     // Richtwert 9,31 € (ab 1.4.2026) + 35 % bzw. + 20 %, kaufmännisch auf 2 Stellen: 12,57 / 11,17
     assert.equal(round2(c.hauptmietzinsLimit.richtwert * 1.35), c.hauptmietzinsLimit.core);
     assert.equal(round2(c.hauptmietzinsLimit.richtwert * 1.2), c.hauptmietzinsLimit.other);
@@ -546,9 +546,23 @@ test('Salzburg Wohnbeihilfe: förderbare Fläche, anteilige Kürzung und Mietobe
     assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map(n => sbg({ householdSize: n, numChildren: 0, familyStatus: 'married' }).eligibleArea), [55, 65, 80, 90, 100, 110, 120]);
     assert.equal(area(10), 150);
     assert.equal(area(11), 150);
-    // Auslegung (wörtlich § 11 Abs. 2 Z 2): Alleinerziehende 80 m² (auch mit 1 oder 3 Kindern)
-    assert.equal(sbg({ householdSize: 2, numChildren: 1, familyStatus: 'single' }).eligibleArea, 80);
-    assert.equal(sbg({ householdSize: 4, numChildren: 3, familyStatus: 'single' }).eligibleArea, 80);
+    // § 11 Abs. 2 Z 2: Alleinerziehende 80 m² + 10 m² je weitere Person, als Maximum mit Abs. 1
+    assert.equal(sbg({ householdSize: 2, numChildren: 1, familyStatus: 'single' }).eligibleArea, 80); // AE + 1
+    assert.equal(sbg({ householdSize: 3, numChildren: 2, familyStatus: 'single' }).eligibleArea, 90); // AE + 2
+    assert.equal(sbg({ householdSize: 4, numChildren: 3, familyStatus: 'single' }).eligibleArea, 100); // AE + 3
+    assert.equal(sbg({ householdSize: 5, numChildren: 4, familyStatus: 'single' }).eligibleArea, 110);
+    // Review F1: AE + 2 / + 3, 120 m², Aufwand 1.200 €, Einkommen 1.650 € → zumutbar 0 (Abschläge ≥ Tabelle) → WBH = 1.200 × Fläche/120
+    const ae2 = sbg({ householdSize: 3, numChildren: 2, familyStatus: 'single', monthlyNetIncome: 1650, monthlyRent: 1200, apartmentSize: 120 });
+    assert.equal(ae2.eligibleArea, 90);
+    assert.equal(ae2.zumutbarPercent, 0);
+    assert.equal(ae2.assessableHousingCost, 900);
+    assert.equal(ae2.amount, 900);
+    const ae3 = sbg({ householdSize: 4, numChildren: 3, familyStatus: 'single', monthlyNetIncome: 1650, monthlyRent: 1200, apartmentSize: 120 });
+    assert.equal(ae3.eligibleArea, 100);
+    assert.equal(ae3.zumutbarPercent, 0);
+    assert.equal(ae3.amount, 1000);
+    // Landesbeispiel bleibt 557,50 (AE + 1, 80 m²)
+    assert.equal(sbg({ householdSize: 2, numChildren: 1, familyStatus: 'single', monthlyNetIncome: 1650, monthlyRent: 640, apartmentSize: 80 }).amount, 557.5);
     // 1 Person, 80 m² (förderbar 55), Miete 800 ≤ 12,57 × 80 = 1.005,60: maßgeblich 800 × 55/80 = 550,00; 1.200 € → 81,00 → 469,00
     const big = sbg({ monthlyNetIncome: 1200, monthlyRent: 800, apartmentSize: 80 });
     assert.equal(big.assessableHousingCost, 550);
@@ -561,6 +575,18 @@ test('Salzburg Wohnbeihilfe: förderbare Fläche, anteilige Kürzung und Mietobe
     const huge = sbg({ monthlyNetIncome: 1200, monthlyRent: 1500, apartmentSize: 100 });
     assert.equal(huge.assessableHousingCost, 691.35);
     assert.equal(huge.amount, 610.35);
+});
+
+test('Salzburg Wohnbeihilfe: Warnung bei Bruttomiete über 12,57 €/m² (H5)', () => {
+    const high = sbg({ monthlyNetIncome: 1200, monthlyRent: 900, apartmentSize: 50 }); // 18 €/m²
+    assert.ok(high.amount > 0);
+    assert.match(high.warning, /12,57 €\/m²/);
+    assert.match(high.warning, /Hauptmietzins/);
+    const ok = sbg({ monthlyNetIncome: 1200, monthlyRent: 600, apartmentSize: 50 }); // 12 €/m²
+    assert.equal(ok.warning, undefined);
+    // Genau auf der Grenze: keine Warnung
+    const at = sbg({ monthlyNetIncome: 1200, monthlyRent: 12.57 * 50, apartmentSize: 50 });
+    assert.equal(at.warning, undefined);
 });
 
 test('Salzburg Wohnbeihilfe: Mindestbetrag 5 € (§ 25 Abs. 2 S.WFV) und Eigentum', () => {
@@ -636,7 +662,14 @@ test('berechnungen.html: Salzburg-Wohnbeihilfe ohne Näherungs-Label, mit Quelle
     assert.ok(block.includes('wbf_miete.pdf'), 'Broschüre');
     assert.ok(text.includes('Stand 07.12.2026'));
     assert.match(text, /Auslegungen/);
-    assert.match(text, /Obergrenze/);
+    assert.match(text, /Obergrenze bezogen auf die Miete/);
+    assert.match(text, /zu niedrig/);
+    assert.ok(text.includes('+ 10 m² je weitere Person') || text.includes('+10 m² je weitere Person'));
+    assert.ok(!/wörtlich/.test(text), '„wörtlich“ darf in der Flächenregel nicht mehr stehen');
+    assert.match(text, /§ 13 Abs\. 2 Z 5/);
+    assert.match(text, /offen/);
+    assert.match(text, /wirkt es sich nicht aus/);
+    assert.ok(!/kein Höchsteinkommen/.test(text));
     const r = B.calculateWohnbeihilfeSalzburg({ householdSize: 2, numChildren: 1, familyStatus: 'single', monthlyNetIncome: 1650, monthlyRent: 640, apartmentSize: 80, housingType: 'rent' });
     const ex = textOf(sectionById(html, 'beispiel-wohnbeihilfe-salzburg'));
     assert.ok(ex.includes(euro(r.amount)) && ex.includes(euro(r.reasonableHousingCost)), 'Beispiel = Code');
