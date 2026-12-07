@@ -324,7 +324,7 @@
                 <h2>Wohnbeihilfe</h2>
                 <p class="section-intro">
                     Die Wohnbeihilfe ist Ländersache, die Verfahren unterscheiden sich grundlegend. Für
-                    <strong>Wien</strong>, die <strong>Steiermark</strong>, <strong>Oberösterreich</strong>, <strong>Salzburg</strong>, <strong>Tirol</strong> (Mietzinsbeihilfe) und <strong>Vorarlberg</strong> bildet der Rechner das gesetzliche
+                    <strong>Wien</strong>, die <strong>Steiermark</strong>, <strong>Oberösterreich</strong>, <strong>Salzburg</strong>, <strong>Tirol</strong> (Mietzinsbeihilfe), <strong>Vorarlberg</strong> und <strong>Kärnten</strong> bildet der Rechner das gesetzliche
                     Verfahren nach. Für die übrigen Länder verwendet er ein Näherungsmodell (<strong>Näherung,
                     ungeprüft</strong>). Als Wohnkosten zählt die Bruttomiete (Hauptmietzins inkl. Betriebskosten,
                     ohne Strom und Heizung).
@@ -857,6 +857,138 @@
                     <a href="https://vorarlberg.at/documents/302033/26772134/Wohnbeihilfe-Rechner+2026+%28unverbindlich%29.xlsx/584fa250-e546-c916-ff1d-278d40a20faf?t=1767090889046" target="_blank" rel="noopener">Wohnbeihilfe-Rechner 2026 des Landes</a> | <a href="https://vorarlberg.at/documents/302033/26796064/Brosch%C3%BCre+Wohnbeihilfe+2026.pdf/99e7aa39-c119-77a7-1a85-2ad498fd9935?t=1767090701005" target="_blank" rel="noopener">Broschüre Wohnbeihilfe 2026</a> |
                     <a href="https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20000363" target="_blank" rel="noopener">RIS – Vorarlberger Wohnbauförderungsgesetz (§§ 15–18)</a> · Stand 07.12.2026</p>
 
+                <!-- Kärnten -->
+                <h3>Kärnten (Kärntner Wohnbeihilfegesetz)</h3>
+                <p><strong>Modell (Gesetz und Verordnung belegt, einzelne Eingaben vereinfacht):</strong> Die Wohnbeihilfe nach dem Kärntner Wohnbeihilfegesetz (K-WBHG) mit der
+                    Kärntner Wohnbeihilfeverordnung 2026 ist ein Rechenverfahren: Beihilfe = <strong>förderrelevante</strong> − <strong>zumutbare</strong> Wohn- und Betriebskosten (§ 6 Abs. 1), höchstens die
+                    tatsächlich geleisteten Kosten und €500 im Monat. Förderrelevant ist die Wohnungsgröße mal €4,00 Wohnkostenfaktor plus €2,50 Betriebskostenfaktor je m²;
+                    als Größe zählt die tatsächliche Fläche, höchstens 50 m² für eine Person und 10 m² für jede weitere Person im Haushalt (auch Kinder; für Alleinerziehende gibt es keine Sonderregel),
+                    kleinere Wohnungen zählen fiktiv mit 50 m². Größere Wohnungen werden nicht anteilig gekürzt: nur der förderrelevante Aufwand ist gedeckelt, die tatsächlichen Kosten bleiben die Obergrenze.
+                    Die <strong>zumutbaren Kosten</strong> sind ein Prozentsatz je Einkommensteil des monatlichen Familieneinkommens (Haushaltsgrenzen, nicht je Person); die Grenzbeträge steigen um €200 je haushaltsangehörigem minderjährigen Kind
+                    (Behinderung ebenso, hier nicht erfasst). Die Prozentsätze sind marginal: nur der Teil des Einkommens im jeweiligen Bereich wird mit dem Satz belastet, es gibt keine negativen Sätze. Beträge unter €5 im Monat werden nicht geleistet (§ 9 Abs. 7).
+                    Wohnbeihilfe gibt es nicht, wenn der Hauptmietzins über €11,66 je m² liegt (§ 6 Abs. 4). Eigentum ohne Kredit: <strong>Betriebskostenunterstützung</strong> (§ 7) = Fläche × €2,50 abzüglich
+                    38,46 % der zumutbaren Kosten, höchstens die tatsächlichen Betriebskosten und €192,30. Es gibt kein Beschäftigungserfordernis und keinen Vermögenstest.
+                    Mit der Sozialhilfe: Eine Leistung nach dem K-WBHG ersetzt den Wohnbedarf-Anteil der Sozialhilfe (siehe <a href="#sozialhilfe">Sozialhilfe</a>).</p>
+                <div class="table-wrapper">
+                    <table class="calc-table">
+                        <thead>
+                            <tr>
+                                <th>Einkommensteil (monatlich, ohne Kind)</th>
+                                <th>mit 1 minderjährigem Kind</th>
+                                <th>mit 2 minderjährigen Kindern</th>
+                                <th>zumutbar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>bis €1.027,00</td>
+                                <td>bis €1.227,00</td>
+                                <td>bis €1.427,00</td>
+                                <td>0 %</td>
+                            </tr>
+                            <tr>
+                                <td>€1.027,01 bis €1.233,00</td>
+                                <td>€1.227,01 bis €1.433,00</td>
+                                <td>€1.427,01 bis €1.633,00</td>
+                                <td>30 %</td>
+                            </tr>
+                            <tr>
+                                <td>€1.233,01 bis €1.438,00</td>
+                                <td>€1.433,01 bis €1.638,00</td>
+                                <td>€1.633,01 bis €1.838,00</td>
+                                <td>40 %</td>
+                            </tr>
+                            <tr>
+                                <td>€1.438,01 bis €1.643,00</td>
+                                <td>€1.638,01 bis €1.843,00</td>
+                                <td>€1.838,01 bis €2.043,00</td>
+                                <td>50 %</td>
+                            </tr>
+                            <tr>
+                                <td>€1.643,01 bis €1.849,00</td>
+                                <td>€1.843,01 bis €2.049,00</td>
+                                <td>€2.043,01 bis €2.249,00</td>
+                                <td>60 %</td>
+                            </tr>
+                            <tr>
+                                <td>über €1.849,00</td>
+                                <td>über €2.049,00</td>
+                                <td>über €2.249,00</td>
+                                <td>70 %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-wrapper">
+                    <table class="calc-table">
+                        <thead>
+                            <tr>
+                                <th>Haushaltsgröße</th>
+                                <th>Größte förderrelevante Fläche</th>
+                                <th>Höchstens förderrelevant (Wohnbeihilfe)</th>
+                                <th>Höchstens förderrelevant (Betriebskostenunterstützung)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1 Person</td>
+                                <td>50 m²</td>
+                                <td>€325,00</td>
+                                <td>€125,00</td>
+                            </tr>
+                            <tr>
+                                <td>2 Personen</td>
+                                <td>60 m²</td>
+                                <td>€390,00</td>
+                                <td>€150,00</td>
+                            </tr>
+                            <tr>
+                                <td>3 Personen</td>
+                                <td>70 m²</td>
+                                <td>€455,00</td>
+                                <td>€175,00</td>
+                            </tr>
+                            <tr>
+                                <td>4 Personen</td>
+                                <td>80 m²</td>
+                                <td>€520,00</td>
+                                <td>€200,00</td>
+                            </tr>
+                            <tr>
+                                <td>5 Personen</td>
+                                <td>90 m²</td>
+                                <td>€585,00</td>
+                                <td>€225,00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="info-note">
+                    <strong>Auslegungen und Grenzen des Rechners:</strong> (1) Das Land bietet <strong>keinen</strong> Wohnbeihilfe-Rechner; die Werte sind nach Gesetz und Verordnung gerechnet und per Hand nachgeprüft, eine Gegenprobe mit
+                    dem Landesverfahren gibt es nicht. (2) Hauptmietzins: Unser Formular fragt die Bruttomiete inklusive Betriebskosten. Ohne getrennte Aufstellung gilt nach § 6 Abs. 5 ein Hauptmietzins von 61,54 % der Miete;
+                    das wird hier angenommen. Daraus folgt: Bei 50 m² gibt es ab einer Bruttomiete von €948 (Hauptmietzins über €11,66 je m²) keine Wohnbeihilfe mehr, ein Sprung auf null. Weicht der tatsächliche Hauptmietzins vom Anteil ab, kann das Ergebnis abweichen
+                    (ungeprüft). (3) Einkommen: Jahreseinkommen inklusive Sonderzahlungen geteilt durch 12 (Bruttobezüge abzüglich Sozialversicherung und Lohnsteuer, § 5 Abs. 3 Z 1); Familienbeihilfe und Wohnbeihilfen zählen nicht.
+                    Der <strong>Familienbonus Plus</strong> steht in § 5 Abs. 3 Z 1 lit. e unter den Abzügen; der Rechner zählt ihn nicht zum Einkommen (Lohnsteuer ohne Familienbonus). Würde man ihn zusätzlich abziehen, wäre die Beihilfe höher (ungeprüft);
+                    AVAB/AEAB stehen nicht in der Liste und sind im Einkommen enthalten. Maßgeblich ist laut Gesetz das Vorjahreseinkommen (§ 5 Abs. 5), der Rechner nimmt das eingegebene Einkommen.
+                    (4) Die tatsächlichen Kosten umfassen auch die nachgewiesenen Heizkosten; das Formular fragt sie nicht, die Obergrenze ist daher eher zu niedrig.
+                    (5) Eigentum mit Kredit: Die Betriebskostenunterstützung rechnet nur mit den Betriebskosten, im Formular stehen Kreditrate und Betriebskosten in einem Feld; ohne Kredit gilt die eingegebene Wohnnebenkosten-Summe als Betriebskosten.
+                    Nicht geprüft: Behinderung (Grad ab 50 %: Grenzbeträge +€200), Alter (volljährig), dringendes ganzjähriges Wohnbedürfnis (regelmäßig bewohnt), Staatsbürgerschaft (Österreicher oder Gleichgestellte, z. B. EU/EWR, Asylberechtigte; keine Grundversorgung), Hauptmieter, Mietvertrag mit nahestehenden Personen oder dem Dienstgeber,
+                    Zahlungsrückstand von drei Monaten, Einkommen aus Arbeitslosengeld, Notstandshilfe, Pension oder Sozialhilfe (§ 5 Abs. 3 Z 5; ohne Erwerbseinkommen ist die Beihilfe daher eher zu hoch) und Unterhalt, andere Zuschüsse zur Miete (§ 8 Abs. 1).
+                    Die Zuerkennung gilt höchstens ein Jahr (Pension: zwei Jahre). Ab 1.1.2027 gilt die Wohnbeihilfeverordnung 2027 (LGBl. Nr. 79/2026) mit höheren Grenzbeträgen (€1.056 / €1.268 / €1.478 / €1.689 / €1.901); der Rechner rechnet mit der Verordnung 2026.
+                </p>
+                <div class="formula-box" id="beispiel-wohnbeihilfe-kaernten">
+                    <h4>Beispielrechnung (Kärnten)</h4>
+                    <code>
+                        <strong>Annahme:</strong> 1 Person, 50 m², Bruttomiete €600,00, Familieneinkommen €1.500,00 im Monat<br>
+                        <strong>1. Förderrelevant:</strong> 50 m² × (€4,00 + €2,50) = €325,00<br>
+                        <strong>2. Zumutbar:</strong> 30 % × €206,00 (€1.027,01 bis €1.233,00) + 40 % × €205,00 (bis €1.438,00) + 50 % × €62,00 (bis €1.500,00) = €174,80<br>
+                        <strong>3. Wohnbeihilfe:</strong> €325,00 − €174,80 = <strong>€150,20/Monat</strong> (tatsächliche Kosten €600,00, Höchstbetrag €500,00 nicht erreicht;
+                        Hauptmietzins €369,24 = €7,38 je m², unter €11,66)
+                    </code>
+                </div>
+                <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000951" target="_blank" rel="noopener">RIS – Kärntner Wohnbeihilfegesetz (K-WBHG)</a> | <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html" target="_blank" rel="noopener">Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025)</a> |
+                    <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html" target="_blank" rel="noopener">Wohnbeihilfeverordnung 2027 (LGBl. Nr. 79/2026)</a> | <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58" target="_blank" rel="noopener">Land Kärnten – Wohnbeihilfe und Betriebskostenunterstützung</a> · Stand 07.12.2026</p>
+
                 <!-- Andere Bundesländer -->
                 <h3>Weitere Bundesländer</h3>
                 <p><strong>Näherung, ungeprüft:</strong> Für die übrigen Bundesländer sind die Landesverfahren (noch) nicht
@@ -883,12 +1015,6 @@
                                 <td>€1.500,00*</td>
                                 <td>€280</td>
                                 <td>25%</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Kärnten</strong></td>
-                                <td>€1.800,00</td>
-                                <td>€500</td>
-                                <td>30%</td>
                             </tr>
                             <tr>
                                 <td><strong>Burgenland</strong></td>
@@ -926,8 +1052,6 @@
                 <div class="formula-box">
                     <strong>Quellen:</strong><br>
                     <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">Niederösterreich</a> |
-                    <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH"
-                        target="_blank" rel="noopener">Kärnten</a> |
                     <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">Burgenland</a>
                 </div>
             </section>
@@ -1370,7 +1494,7 @@
                             <tr id="land-carinthia">
                                 <td>Kärnten</td>
                                 <td>belegt <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000380" target="_blank" rel="noopener">[2]</a></td>
-                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft</strong> <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000951" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html" target="_blank" rel="noopener">[3]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html" target="_blank" rel="noopener">[4]</a></td>
                                 <td><strong>Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ktn.gv.at/kinderstipendium" target="_blank" rel="noopener">[1]</a></td>
                                 <td>02.12.2026</td>
                             </tr>
@@ -1421,7 +1545,7 @@
                 </div>
                 <p class="info-note">
                     Wohnbeihilfe: Nachgebaut sind Wien, die Steiermark, Oberösterreich, Salzburg, Tirol (Mietzinsbeihilfe; die Wohnbeihilfe für geförderte
-                    Wohnungen nicht) und Vorarlberg. In Niederösterreich, Kärnten und im Burgenland sind die Landesverfahren (noch) nicht nachgebaut; der Rechner
+                    Wohnungen nicht), Vorarlberg und Kärnten. In Niederösterreich und im Burgenland sind die Landesverfahren (noch) nicht nachgebaut; der Rechner
                     verwendet dort ein Näherungsmodell mit Landesparametern (Näherung, ungeprüft). Kinderbetreuung: Essensbeiträge und
                     Beiträge, die Gemeinden oder Träger festlegen, sind Schätzwerte (ungeprüft).
                 </p>

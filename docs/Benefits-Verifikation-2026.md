@@ -162,9 +162,9 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
   nicht nachgebaut, Details in `wohnbeihilfe.tyrol._note`. Vorarlberg (seit 2026-12-07, Status „teilweise“): Wohnbeihilferichtlinie 2026
   nachgebaut (`calculateWohnbeihilfeVorarlberg`, mit dem Wohnbeihilfe-Rechner 2026 des Landes an 434 Fällen abgeglichen: 369 von 378 vergleichbaren
   Fällen auf den Cent gleich, 9 Abweichungen wegen der 35-%-Grenze im Landesrechner); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und
-  Beschäftigungserfordernis ungeprüft, Details in `wohnbeihilfe.vorarlberg._note`. Ktn, Bgld: Die Landesverfahren sind **nicht** nachgebaut; das Näherungsmodell bleibt
+  Beschäftigungserfordernis ungeprüft, Details in `wohnbeihilfe.vorarlberg._note`. Kärnten (seit 2026-12-07, Status „teilweise“): Kärntner Wohnbeihilfegesetz (K-WBHG § 6, § 7) mit der Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025) nachgebaut (`calculateWohnbeihilfeKaernten`, Wohnbeihilfe und Betriebskostenunterstützung; das Land bietet keinen Rechner, daher von Hand nach dem Gesetzestext gerechnet); Bruttomiete als Pauschalmiete (Hauptmietzins 61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft, Details in `wohnbeihilfe.carinthia._note`. Bgld: Das Landesverfahren ist **nicht** nachgebaut; das Näherungsmodell bleibt
   und ist in Rechner und `berechnungen.html` als **„Näherung, ungeprüft“** gekennzeichnet. Bewusst nicht
-  „Wiener Werte“, weil diese Länder keine Wiener Werte verwenden. Belegt und umgesetzt ist dagegen das
+  „Wiener Werte“, weil dieses Land keine Wiener Werte verwendet. Belegt und umgesetzt ist dagegen das
   Zusammenspiel Wohnbeihilfe ↔ Sozialhilfe je Land (siehe Laenderwerte-2026.md).
 
 ## 5. Weitere offene Punkte / bekannte Vereinfachungen

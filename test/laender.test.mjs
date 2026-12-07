@@ -1356,7 +1356,7 @@ test('berechnungen.html: Vorarlberg-Wohnbeihilfe ohne Näherungs-Label, mit Quel
     const html = readPage('berechnungen.html');
     const sec = sectionById(html, 'wohnbeihilfe');
     const i = sec.indexOf('<!-- Vorarlberg -->');
-    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    const block = sec.slice(i, sec.indexOf('<!-- Kärnten -->'));
     assert.ok(i > 0 && block.length > 500, 'Vorarlberg-Abschnitt fehlt');
     const text = textOf(block);
     assert.ok(!/Näherung, ungeprüft/.test(text), 'Vorarlberg-Abschnitt trägt noch das Näherungs-Label');
@@ -1412,4 +1412,318 @@ test('berechnungen.html: Vorarlberg-Wohnbeihilfe ohne Näherungs-Label, mit Quel
     const lt = textOf(sectionById(html, 'laender'));
     assert.ok(lt.includes(data.laenderStatus.vorarlberg.wohnbeihilfe.label));
     assert.ok(!/Niederösterreich, Vorarlberg,/.test(lt));
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Kärnten: Kärntner Wohnbeihilfegesetz (K-WBHG § 6, § 7) mit der Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025); alle Werte von Hand gerechnet
+// (das Land bietet keinen Rechner).
+// ---------------------------------------------------------------------------------------------------------------
+const kc = () => data.wohnbeihilfe.carinthia;
+const kt = (o) => B.calculateWohnbeihilfeKaernten({ householdSize: 1, numAdults: 1, numChildren: 0, childrenAges: [], familyStatus: 'single', monthlyRent: 600, apartmentSize: 50, housingType: 'rent', annualNetMonthly: 1500, ...o });
+
+test('Kärnten Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus K-WBHG und Wohnbeihilfeverordnung 2026', () => {
+    const st = data.laenderStatus.carinthia.wohnbeihilfe;
+    assert.equal(st.status, 'teilweise');
+    assert.notEqual(st.label, 'Näherung, ungeprüft');
+    assert.match(st.label, /ungeprüft/);
+    assert.equal(st.stand, '2026-12-07');
+    for (const u of st.sources) assert.match(u, OFFICIAL, u);
+    const c = kc();
+    assert.equal(c._status, 'teilweise verifiziert 2026');
+    assert.equal(c._stand, '2026-12-07');
+    for (const k of ['_source', '_sourceGesetz', '_sourceVerordnung', '_sourceVerordnung2027']) { assert.match(c[k], OFFICIAL, k); assert.ok(st.sources.includes(c[k]), k); }
+    assert.match(c._source, /ktn\.gv\.at\/Service\/Formulare-und-Leistungen\/BW-L58$/);        // aktuelle Landesseite (SG-A14-WBH ist leer)
+    assert.match(c._sourceGesetz, /Abfrage=LrK&Gesetzesnummer=20000951/);
+    assert.match(c._sourceVerordnung, /LGBLA_KA_20251127_72/);
+    assert.match(c._sourceVerordnung2027, /LGBLA_KA_20261202_79/);
+    assert.equal(c.wohnkostenfaktor, 4);                  // § 6 Abs. 2 Z 1
+    assert.equal(c.betriebskostenfaktor, 2.5);            // § 6 Abs. 2 Z 2
+    assert.deepEqual(c.appropriateSize, { first: 50, perAdditional: 10 }); // § 6 Abs. 2, 3
+    assert.equal(c.maxRentPerSqm, 11.66);                 // § 6 Abs. 4
+    assert.equal(c.pauschalHauptmietzinsShare, 0.6154);   // § 6 Abs. 5
+    assert.equal(c.maxBenefit, 500);                      // § 6 Abs. 8
+    assert.equal(c.maxBetriebskostenunterstuetzung, 192.3); // § 7 Abs. 5 = 38,46 % × 500 (Landesseite: 192,30 €)
+    assert.equal(c.bkuShare, 0.3846);                     // § 7 Abs. 4, 5
+    assert.equal(c.minBenefit, 5);                        // § 9 Abs. 7
+    assert.equal(c.zumutbar.childShift, 200);             // § 6 Abs. 7
+    // Verordnung 2026 (LGBl. Nr. 72/2025): Grenzbeträge 1.027 / 1.233 / 1.438 / 1.643 / 1.849 mit 0 / 30 / 40 / 50 / 60 / 70 %
+    assert.deepEqual(c.zumutbar.bands, [
+        { upTo: 1027, pct: 0 }, { upTo: 1233, pct: 30 }, { upTo: 1438, pct: 40 }, { upTo: 1643, pct: 50 }, { upTo: 1849, pct: 60 }, { pct: 70 }
+    ]);
+    // Verordnung 2027 (LGBl. Nr. 79/2026, ab 1.1.2027) nur hinterlegt, nicht angewendet
+    assert.deepEqual(c.zumutbar.bands2027.map(b => b.upTo), [1056, 1268, 1478, 1689, 1901, undefined]);
+    assert.equal(c.incomeLimits, undefined);              // alte Näherungswerte entfernt
+    for (const re of [/keinen Rechner|keinen? Rechner/, /61,54 %/, /Familienbonus/, /Heizkosten/, /Behinderung/, /Staatsbürgerschaft/, /Betriebskostenunterstützung/, /11,66/, /192,30/, /200 € je minderjährigem Kind/]) assert.match(c._note, re);
+    assert.equal(data.sozialhilfeLaender.carinthia.wohnbeihilfe, 'housing');
+});
+
+test('Kärnten Wohnbeihilfe: zumutbare Kosten je Einkommensteil (Verordnung 2026), Grenzen inklusive, marginal, nie negativ', () => {
+    const c = kc();
+    const z = (i, k = 0) => B.kaerntenZumutbar(c, i, k);
+    assert.equal(z(0), 0);
+    assert.equal(z(1027), 0);                      // bis 1.027 € 0 %
+    assert.equal(z(1027.01), 0);                   // 0,01 € × 30 % = 0,003 → auf Cent 0,00
+    assert.equal(z(1027.04), 0.01);                // 0,04 × 30 % = 0,012
+    assert.equal(z(1233), 61.8);                   // 30 % × 206
+    assert.equal(z(1438), 143.8);                  // + 40 % × 205
+    assert.equal(z(1643), 246.3);                  // + 50 % × 205
+    assert.equal(z(1849), 369.9);                  // + 60 % × 206
+    assert.equal(z(2000), 475.6);                  // + 70 % × 151
+    assert.equal(z(1500), 174.8);                  // 61,8 + 82 + 50 % × 62 … 143,8 + 31
+    // je minderjährigem Kind verschieben sich alle Grenzbeträge um 200 €: 1 Kind → 1.500 € wie 1.300 € ohne Kind
+    assert.equal(z(1500, 1), z(1300, 0));
+    assert.equal(z(1500, 2), z(1100, 0));
+    assert.equal(z(1227, 1), 0);
+    assert.equal(z(1233 + 200, 1), 61.8);
+    assert.equal(z(1000, 5), 0);
+    // nie negativ, Anteil am Einkommen nie über 70 %
+    for (const k of [0, 1, 3]) for (const i of [0, 500, 1027, 1300, 2500, 10000]) {
+        const v = z(i, k);
+        assert.ok(v >= 0 && v <= i * 0.7 + 0.005, `${i} € / ${k} Kinder: ${v}`);
+    }
+    // gleiche Werte über die Rechnerfunktion (Haushalt, nicht je Person: 2 Erwachsene ändern die Grenzen nicht)
+    assert.equal(kt({ annualNetMonthly: 1500 }).reasonableHousingCost, 174.8);
+    assert.equal(kt({ householdSize: 2, numAdults: 2, familyStatus: 'married', annualNetMonthly: 1500 }).reasonableHousingCost, 174.8);
+});
+
+test('Kärnten Wohnbeihilfe: Rechenbeispiele von Hand (förderrelevant − zumutbar, höchstens tatsächliche Kosten und 500 €)', () => {
+    // 1 Person, 50 m², 600 €, 1.500 €: 325 − 174,80 = 150,20
+    const a = kt({});
+    assert.equal(a.eligible, true);
+    assert.equal(a.amount, 150.2);
+    assert.equal(a.assessableHousingCost, 325);
+    assert.equal(a.eligibleArea, 50);
+    assert.equal(a.hauptmietzins, 369.24);                // 61,54 % × 600
+    assert.equal(a.hauptmietzinsPerSqm, 7.38);
+    // 2 Personen (Alleinerziehende, Kind 5), 60 m², 1.500 €: 390 − 88,60 (Grenzen +200) = 301,40
+    const b = kt({ householdSize: 2, numChildren: 1, childrenAges: [5], apartmentSize: 60, monthlyRent: 700 });
+    assert.equal(b.amount, 301.4);
+    assert.equal(b.reasonableHousingCost, 88.6);
+    assert.equal(b.eligibleArea, 60);
+    // Einkommen bis 1.027 €: volle förderrelevante Kosten (325 €), aber höchstens die tatsächliche Miete
+    assert.equal(kt({ annualNetMonthly: 1027, monthlyRent: 800 }).amount, 325);
+    assert.equal(kt({ annualNetMonthly: 0, monthlyRent: 300 }).amount, 300);
+    // Höchstbetrag 500 €: 5 Personen, 90 m², 700 € Miete, kein Einkommen: min(585, 700, 500)
+    assert.equal(kt({ householdSize: 5, numChildren: 3, numAdults: 2, familyStatus: 'married', childrenAges: [3, 5, 8], apartmentSize: 90, monthlyRent: 700, annualNetMonthly: 0 }).amount, 500);
+    // hohes Einkommen: kein Anspruch, kein negativer Betrag
+    const rich = kt({ annualNetMonthly: 2500 });
+    assert.equal(rich.eligible, false);
+    assert.equal(rich.amount, 0);
+    assert.match(rich.reason, /nicht niedriger/);
+});
+
+test('Kärnten Wohnbeihilfe: förderrelevante Fläche 50 m² + 10 je weitere Person (Alleinerziehende ohne Sonderregel), mindestens fiktiv 50 m², größere Wohnung nicht anteilig gekürzt', () => {
+    const area = (n, size) => kt({ householdSize: n, numChildren: n - 1, childrenAges: Array(n - 1).fill(20), apartmentSize: size, monthlyRent: 2000, annualNetMonthly: 0 }).eligibleArea;
+    assert.deepEqual([1, 2, 3, 4, 5].map(n => area(n, 300)), [50, 60, 70, 80, 90]);
+    assert.equal(area(1, 30), 50);        // kleiner als 50 m²: fiktiv 50 (§ 6 Abs. 3)
+    assert.equal(area(2, 40), 50);
+    assert.equal(area(2, 55), 55);        // tatsächliche Fläche zwischen 50 und der Obergrenze
+    assert.equal(area(2, 60), 60);
+    assert.equal(area(2, 61), 60);
+    // Alleinerziehende (1 Erwachsener + 1 Kind) und Paar (2 Erwachsene) haben dieselbe Fläche
+    const sp = kt({ householdSize: 2, numChildren: 1, childrenAges: [4], apartmentSize: 100, monthlyRent: 900, annualNetMonthly: 1100 });
+    const paar = kt({ householdSize: 2, numAdults: 2, familyStatus: 'married', apartmentSize: 100, monthlyRent: 900, annualNetMonthly: 1100 });
+    assert.equal(sp.eligibleArea, 60);
+    assert.equal(paar.eligibleArea, 60);
+    // größere Wohnung: förderrelevant nur 60 m² × 6,50 = 390, die Miete wird nicht anteilig gekürzt:
+    // Paar 1.100 €: zumutbar 0,3 × 73 = 21,90 → 368,10 (Miete 900 € > 390 €); mit 1 Kind verschieben sich die Grenzen → 390 − 0 = 390
+    assert.equal(paar.amount, 368.1);
+    assert.equal(sp.amount, 390);
+    assert.equal(sp.assessableHousingCost, 390);
+    // bei 100 m² gilt für die 11,66-€-Prüfung die tatsächliche Fläche: 900 × 61,54 % = 553,86 € → 5,54 €/m²
+    assert.equal(paar.hauptmietzinsPerSqm, 5.54);
+});
+
+test('Kärnten Wohnbeihilfe: Hauptmietzins über 11,66 €/m² (61,54 % der Pauschalmiete) schließt aus – Grenze 947/948 € bei 50 m²', () => {
+    const r947 = kt({ annualNetMonthly: 0, monthlyRent: 947 });
+    const r948 = kt({ annualNetMonthly: 0, monthlyRent: 948 });
+    assert.equal(r947.hauptmietzins, 582.78);              // 947 × 0,6154 = 582,7838
+    assert.equal(r947.eligible, true);
+    assert.equal(r947.amount, 325);
+    assert.equal(r948.hauptmietzins, 583.4);               // 948 × 0,6154 = 583,3992
+    assert.equal(r948.eligible, false);
+    assert.equal(r948.amount, 0);
+    assert.match(r948.reason, /11,66/);
+    assert.match(r948.reason, /§ 6 Abs\. 4/);
+    // gleiche Miete, größere Wohnung (100 m²): 5,83 €/m² → kein Ausschluss; Betrag durch 325 € (1 Person) begrenzt
+    assert.equal(kt({ annualNetMonthly: 0, monthlyRent: 948, apartmentSize: 100 }).amount, 325);
+    // 100 m²: 1.894 € → 1.165,56/100 = 11,66 (nicht darüber) ok, 1.896 € → 11,67 ausgeschlossen
+    assert.equal(kt({ annualNetMonthly: 0, monthlyRent: 1894, apartmentSize: 100 }).eligible, true);
+    assert.equal(kt({ annualNetMonthly: 0, monthlyRent: 1896, apartmentSize: 100 }).eligible, false);
+});
+
+test('Kärnten Wohnbeihilfe: Beträge unter 5 € werden nicht geleistet (§ 9 Abs. 7), genau 5,00 € schon', () => {
+    // 1 Person: 325 − zumutbar; im 60-%-Bereich: zumutbar = 246,30 + 0,6 × (I − 1.643)
+    const at5 = kt({ annualNetMonthly: 1765.83, monthlyRent: 600 });
+    assert.equal(at5.reasonableHousingCost, 320);
+    assert.equal(at5.amount, 5);
+    assert.equal(at5.eligible, true);
+    const at499 = kt({ annualNetMonthly: 1765.85, monthlyRent: 600 });
+    assert.equal(at499.reasonableHousingCost, 320.01);
+    assert.equal(at499.eligible, false);
+    assert.equal(at499.amount, 0);
+    assert.match(at499.reason, /unter 5 €/);
+});
+
+test('Kärnten Wohnbeihilfe: „minderjährig“ = unter 18 (Grenzbeträge +200 €), alle Kinder zählen für die Fläche', () => {
+    const base = { householdSize: 2, numChildren: 1, apartmentSize: 60, monthlyRent: 700, annualNetMonthly: 1500 };
+    const k17 = kt({ ...base, childrenAges: [17] });
+    const k18 = kt({ ...base, childrenAges: [18] });
+    assert.equal(k17.minorChildren, 1);
+    assert.equal(k18.minorChildren, 0);
+    assert.equal(k17.reasonableHousingCost, 88.6);
+    assert.equal(k18.reasonableHousingCost, 174.8);
+    assert.equal(k17.eligibleArea, 60);
+    assert.equal(k18.eligibleArea, 60);        // das 18-jährige Kind zählt für die Fläche (Person im Haushalt)
+    assert.ok(k17.amount > k18.amount);
+});
+
+test('Kärnten Betriebskostenunterstützung (§ 7): Eigentum ohne Kredit; mit Kredit nicht erfasst', () => {
+    // 1 Person, 50 m², Betriebskosten 150 €, 1.500 €: förderrelevant 125 − 38,46 % × 174,80 (= 67,23) = 57,77
+    const own = kt({ housingType: 'owned', monthlyRent: 150 });
+    assert.equal(own.kind, 'betriebskostenunterstuetzung');
+    assert.equal(own.assessableHousingCost, 125);
+    assert.equal(own.reasonableHousingCost, 67.23);
+    assert.equal(own.amount, 57.77);
+    assert.equal(own.eligible, true);
+    // höchstens die tatsächlichen Betriebskosten
+    assert.equal(kt({ housingType: 'owned', monthlyRent: 40, annualNetMonthly: 0 }).amount, 40);
+    // Höchstbetrag 192,30 € (5 Personen, 225 € förderrelevant, kein Einkommen)
+    const big = kt({ housingType: 'owned', householdSize: 5, numAdults: 2, numChildren: 3, familyStatus: 'married', childrenAges: [3, 5, 8], apartmentSize: 90, monthlyRent: 300, annualNetMonthly: 0 });
+    assert.equal(big.assessableHousingCost, 225);
+    assert.equal(big.amount, 192.3);
+    // Eigentum: keine Prüfung des Hauptmietzinses (11,66 €/m² gilt nur für die Wohnbeihilfe)
+    assert.equal(kt({ housingType: 'owned', monthlyRent: 900, annualNetMonthly: 0 }).amount, 125);
+    // nichts: Einkommen 1.800 € → zumutbar 340,50 (246,30 + 60 % × 157) × 0,3846 = 130,96 > 125 → 0
+    const none = kt({ housingType: 'owned', monthlyRent: 150, annualNetMonthly: 1800 });
+    assert.equal(none.eligible, false);
+    assert.equal(none.amount, 0);
+    // Eigentum mit Kredit: Kreditrate und Betriebskosten stehen in einem Feld
+    const loan = kt({ housingType: 'loan', monthlyRent: 900 });
+    assert.equal(loan.eligible, false);
+    assert.equal(loan.amount, 0);
+    assert.match(loan.reason, /Kreditrate/);
+});
+
+test('Kärnten Wohnbeihilfe: Einkommen = Jahresnetto/12 inkl. Sonderzahlungen, Familienbonus Plus nicht eingerechnet, AVAB/AEAB schon (Auslegung § 5 Abs. 3 Z 1 lit. e)', () => {
+    const sc = runScenario({ monthlyGross: 2200, familyStatus: 'single', childrenAges: [5], monthlyRent: 700, apartmentSize: 60, housingType: 'rent', federalState: 'carinthia' });
+    const w = sc.benefits.wohnbeihilfe;
+    assert.equal(w.federalState, 'carinthia');
+    assert.ok(sc.benefits.familienbonus.usedBonus > 0, 'Familienbonus Plus wird genutzt');
+    const expected = sc.tax.annualNet / 12 + sc.benefits.avab.annualCredit / 12;
+    assert.equal(round2(w.income), round2(expected));
+    assert.ok(w.income < sc.tax.annualNet / 12 + sc.benefits.totalTaxCredits / 12, 'Familienbonus ist nicht im Einkommen');
+    // Familienbeihilfe zählt nicht zum Einkommen (Abs. 4 Z 1)
+    assert.ok(w.income < 2200);
+    assert.match(w.warning, /Familienbonus Plus wird nicht zum Einkommen gezählt/);
+    // ohne Kinder keine Familienbonus-Warnung
+    const s0 = runScenario({ monthlyGross: 1500, familyStatus: 'single', monthlyRent: 600, apartmentSize: 50, housingType: 'rent', federalState: 'carinthia' });
+    assert.doesNotMatch(s0.benefits.wohnbeihilfe.warning, /Familienbonus/);
+    assert.match(s0.benefits.wohnbeihilfe.warning, /61,54 %/);
+    assert.match(s0.benefits.wohnbeihilfe.warning, /Heizkosten/);
+});
+
+test('Kärnten: kein Beschäftigungserfordernis, kein Vermögenstest – auch ohne Erwerbseinkommen Wohnbeihilfe; K-WBHG ersetzt den Wohnanteil der Sozialhilfe (Modus „housing“)', () => {
+    const sc = runScenario({ monthlyGross: 0, familyStatus: 'single', monthlyRent: 500, apartmentSize: 50, housingType: 'rent', federalState: 'carinthia' });
+    assert.equal(sc.benefits.wohnbeihilfe.eligible, true);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 325);
+    // Sozialhilfe: Satz 1.229,89 €, der Wohnanteil (25 % = 307,47 €) wird durch die Wohnbeihilfe gedeckt (Differenz wird nicht noch einmal ausgezahlt)
+    const sh = sc.benefits.sozialhilfe;
+    assert.equal(round2(sh.amount), round2(1229.89 - 0.25 * 1229.89));
+    // ohne Wohnbeihilfe (hoher Hauptmietzins): voller Satz
+    const high = runScenario({ monthlyGross: 0, familyStatus: 'single', monthlyRent: 1000, apartmentSize: 50, housingType: 'rent', federalState: 'carinthia' });
+    assert.equal(high.benefits.wohnbeihilfe.amount, 0);
+    assert.equal(round2(high.benefits.sozialhilfe.amount), 1229.89);
+});
+
+test('berechnungen.html: Kärnten-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, Stand, Tabellen aus dem Code und Auslegungen', () => {
+    const html = readPage('berechnungen.html');
+    const sec = sectionById(html, 'wohnbeihilfe');
+    const i = sec.indexOf('<!-- Kärnten -->');
+    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(i > 0 && block.length > 500, 'Kärnten-Abschnitt fehlt');
+    const text = textOf(block);
+    assert.ok(!/Näherung, ungeprüft/.test(text), 'Kärnten-Abschnitt trägt noch das Näherungs-Label');
+    const c = kc();
+    for (const k of ['_source', '_sourceGesetz', '_sourceVerordnung', '_sourceVerordnung2027']) assert.ok(block.includes(c[k].replace(/&/g, '&amp;')), `Quelle ${k}`);
+    assert.ok(text.includes('Stand 07.12.2026'));
+    for (const re of [/Kärntner Wohnbeihilfegesetz/, /Wohnbeihilfeverordnung 2026/, /Wohnbeihilfeverordnung 2027/, /keinen<\/strong> Wohnbeihilfe-Rechner|keinen Wohnbeihilfe-Rechner/, /Haushaltsgrenzen, nicht je Person/,
+        /für Alleinerziehende gibt es keine Sonderregel/, /Größere Wohnungen werden nicht anteilig gekürzt/, /keine negativen Sätze/, /Beträge unter €5 im Monat werden nicht geleistet/,
+        /Hauptmietzins über €11,66 je m²/, /61,54 %/, /ab einer Bruttomiete von €948/, /Sprung auf null/, /Familienbonus Plus/, /Heizkosten/, /Betriebskostenunterstützung/, /€192,30/,
+        /kein Beschäftigungserfordernis und keinen Vermögenstest/, /Behinderung/, /Staatsbürgerschaft/, /Arbeitslosengeld, Notstandshilfe, Pension oder Sozialhilfe/, /Vorjahreseinkommen/]) assert.match(text, re);
+    // Tabellenzellen = Code (Einkommensteile mit 0/1/2 Kindern, Prozentsätze, Flächen)
+    const eu = (x) => euro(x);
+    const bands = c.zumutbar.bands;
+    bands.forEach((b, idx) => {
+        const lo = idx === 0 ? null : bands[idx - 1].upTo;
+        const cell = (k) => { const s = c.zumutbar.childShift * k; return idx === 0 ? `bis ${eu(b.upTo + s)}` : b.upTo == null ? `über ${eu(lo + s)}` : `${eu(lo + s + 0.01)} bis ${eu(b.upTo + s)}`; };
+        assert.ok(text.includes(`${cell(0)} ${cell(1)} ${cell(2)} ${b.pct} %`), `Tabellenzeile ${idx}: ${cell(0)}`);
+    });
+    for (const n of [1, 2, 3, 4, 5]) {
+        const area = 50 + (n - 1) * 10;
+        assert.ok(text.includes(`${n} ${n === 1 ? 'Person' : 'Personen'} ${area} m² ${eu(area * 6.5)} ${eu(area * 2.5)}`), `Flächenzeile ${n}`);
+    }
+    assert.ok(!/-\d+ %/.test(text.replace(/\d{4}-\d{2}-\d{2}/g, '')), 'negativer Prozentsatz auf der Seite');
+    // 947/948-Grenze auf der Seite = Code
+    assert.equal(kt({ annualNetMonthly: 0, monthlyRent: 947 }).eligible, true);
+    assert.equal(kt({ annualNetMonthly: 0, monthlyRent: 948 }).eligible, false);
+    // Beispiel = Code
+    const r = kt({});
+    const ex = textOf(sectionById(html, 'beispiel-wohnbeihilfe-kaernten'));
+    for (const v of [r.amount, r.reasonableHousingCost, r.assessableHousingCost, r.hauptmietzins, r.hauptmietzinsPerSqm, 600, 1500, 500, 11.66]) assert.ok(ex.includes(euro(v)), `Beispiel enthält ${euro(v)}`);
+    // Kärnten steht nicht mehr in der Näherungstabelle, nicht in deren Quellenliste und nicht mehr mit dem alten Link
+    const generic = sec.slice(sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(!/<td><strong>Kärnten<\/strong><\/td>/.test(generic), 'Kärnten noch in der Näherungstabelle');
+    assert.ok(!/>Kärnten<\/a>/.test(generic), 'Kärnten noch in der Quellenliste der Näherung');
+    assert.ok(!html.includes('SG-A14-WBH'), 'toter Link SG-A14-WBH noch auf der Seite');
+    const lt = textOf(sectionById(html, 'laender'));
+    assert.ok(lt.includes(data.laenderStatus.carinthia.wohnbeihilfe.label));
+    assert.ok(!/Niederösterreich, Kärnten und im Burgenland/.test(lt));
+    assert.match(textOf(sec.slice(0, sec.indexOf('<h3'))), /Vorarlberg und Kärnten bildet der Rechner/);
+});
+
+test('Vorarlberg H8: Teilzeit-Satz erscheint immer, wenn die Wochenstunden unbekannt sind (Gehaltsmodus); nur bekannte Stunden ab 30 oder lit.-h-Ausnahme lassen ihn weg', () => {
+    const unknown = vb({ annualNetMonthly: 900, weeklyHours: undefined });
+    assert.match(unknown.warning, /Bei Teilzeit gewährt das Land Wohnbeihilfe nur in Ausnahmefällen/);
+    assert.match(vb({ annualNetMonthly: 900, weeklyHours: null }).warning, /Bei Teilzeit/);
+    assert.match(vb({ annualNetMonthly: 900 }).warning, /Bei Teilzeit/);
+    assert.match(vb({ annualNetMonthly: 900, weeklyHours: 20 }).warning, /Bei Teilzeit/);
+    assert.doesNotMatch(vb({ annualNetMonthly: 900, weeklyHours: 30 }).warning, /Bei Teilzeit/);
+    assert.doesNotMatch(vb({ annualNetMonthly: 900, weeklyHours: 40 }).warning, /Bei Teilzeit/);
+    // Alleinerziehende mit Kind unter 6 (lit. h): nie
+    assert.doesNotMatch(vb({ householdSize: 2, numChildren: 1, childrenAges: [4], annualNetMonthly: 900, weeklyHours: undefined, monthlyRent: 700, apartmentSize: 60 }).warning || '', /Bei Teilzeit/);
+    // durchgereicht aus dem Rechner: ohne weeklyHours im Szenario (Gehaltsmodus) erscheint der Satz
+    const sc = runScenario({ monthlyGross: 1500, familyStatus: 'single', monthlyRent: 700, apartmentSize: 60, housingType: 'rent', federalState: 'vorarlberg' });
+    assert.match(sc.benefits.wohnbeihilfe.warning, /Bei Teilzeit/);
+    const full = runScenario({ monthlyGross: 1500, weeklyHours: 40, familyStatus: 'single', monthlyRent: 700, apartmentSize: 60, housingType: 'rent', federalState: 'vorarlberg' });
+    assert.doesNotMatch(full.benefits.wohnbeihilfe.warning, /Bei Teilzeit/);
+});
+
+test('form.js getFormData (H8): weeklyHours nur im Stundenmodus, im Gehaltsmodus undefined (das versteckte Stundenfeld ist nur ein Standardwert)', async () => {
+    const { createRequire } = await import('node:module');
+    const FormManager = createRequire(import.meta.url)('../js/form.js');
+    const mk = (mode) => {
+        const els = {
+            grossIncome: { value: '2000' }, partnerIncome: { value: '0' }, hourlyWage: { value: '15' }, monthlyHours: { value: '87' },
+            familyStatus: { value: 'single' }, housingType: { value: 'rent' }, housingCost: { value: '700' }, apartmentSize: { value: '60' },
+            federalState: { value: 'vorarlberg' }, wiedereinsteiger: { checked: false }
+        };
+        globalThis.document = {
+            querySelector: (sel) => sel.includes('incomeMode') ? { value: mode } : sel.includes('incomePeriod') ? { value: 'monthly' } : null,
+            getElementById: (id) => els[id] || null
+        };
+        globalThis.ChildrenManager = { getChildrenAges: () => [], getChildren: () => [] };
+        return FormManager.getFormData();
+    };
+    try {
+        const salary = mk('salary');
+        assert.equal(salary.weeklyHours, undefined);
+        assert.equal(salary.monthlyGross, 2000);
+        const hours = mk('hours');
+        assert.equal(round2(hours.weeklyHours), round2(87 * 12 / 52));    // ≈ 20,08 Wochenstunden
+        assert.equal(hours.monthlyHours, 87);
+    } finally {
+        delete globalThis.document;
+        delete globalThis.ChildrenManager;
+    }
 });

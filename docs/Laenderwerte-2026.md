@@ -1,6 +1,6 @@
 # Länderwerte 2026: Belegstand je Bundesland
 
-**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg, Tirol und Vorarlberg 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg und Kärnten 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
 `wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
 
 Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
@@ -8,7 +8,7 @@ verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel bele
 ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
 Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
 Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
-Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg) 2026-12-07 HTTP 200.
+Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten) 2026-12-07 HTTP 200.
 
 ## Übersicht
 
@@ -21,7 +21,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 | Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
 | Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | teilweise: Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) belegt; Satz je Gemeinde, Bruttomiete und Behinderung ungeprüft; Wohnbeihilfe für geförderte Wohnungen nicht erfasst | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
 | Vorarlberg | belegt: belegt | teilweise: Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
-| Kärnten | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
+| Kärnten | belegt: belegt | teilweise: K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
 | Burgenland | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft |
 
 ## Details und Quellen je Land
@@ -166,14 +166,17 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 - **Sozialhilfe** (belegt): belegt
   - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000380>
-- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
-  - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH>
+- **Wohnbeihilfe** (teilweise): K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft
+  - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000951>
+  - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html>
+  - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html>
 - **Kinderbetreuung** (teilweise): Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft
   - <https://www.ktn.gv.at/kinderstipendium>
 
-  Sozialhilfe: K-SHG 2021 § 12 Abs. 2: 100/70 % des Netto-AZ-Richtsatzes (1.229,89 € laut Land Kärnten), Kinder 21 % = 258,28 €, Alleinerziehende 12/9/6/3 % (Euro-Beträge abgeleitet). Wohnbedarf = 25 % der Summe (§ 12 Abs. 5); Wohnbeihilfe nach K-WBG ersetzt diesen Anteil (Differenz wird ausbezahlt). Keine Kürzung bei geringeren Wohnkosten im Gesetz. Freibetrag 35 %, höchstens 20 % des Satzes = 245,98 € (§ 8 Abs. 5).
+  Sozialhilfe: K-SHG 2021 § 12 Abs. 2: 100/70 % des Netto-AZ-Richtsatzes (1.229,89 € laut Land Kärnten), Kinder 21 % = 258,28 €, Alleinerziehende 12/9/6/3 % (Euro-Beträge abgeleitet). Wohnbedarf = 25 % der Summe (§ 12 Abs. 5); eine Leistung nach dem Kärntner Wohnbeihilfegesetz (K-WBHG) ersetzt diesen Anteil (Differenz wird ausbezahlt). Keine Kürzung bei geringeren Wohnkosten im Gesetz. Freibetrag 35 %, höchstens 20 % des Satzes = 245,98 € (§ 8 Abs. 5).
 
-  Wohnbeihilfe: Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+  Wohnbeihilfe: Kärntner Wohnbeihilfegesetz (K-WBHG, LGBl. Nr. 82/2024 i.d.F. LGBl. Nr. 86/2025) § 6, § 7 und Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025, gültig 1.1.–31.12.2026; ab 1.1.2027 gilt die Verordnung 2027, LGBl. Nr. 79/2026). Beihilfe = förderrelevante Wohn- und Betriebskosten (Fläche × (4,00 € + 2,50 €); Fläche = tatsächliche, höchstens 50 m² + 10 m² je weitere Person, mindestens fiktiv 50 m²) − zumutbare Kosten (Einkommensteile 0 / 30 / 40 / 50 / 60 / 70 % nach Verordnung; Grenzbeträge +200 € je minderjährigem Kind), höchstens die tatsächlichen Kosten und 500 €; unter 5 € keine Leistung. Hauptmietzins über 11,66 € je m² (bei Pauschalmiete 61,54 % der Miete) schließt aus. Eigentum ohne Kredit: Betriebskostenunterstützung nach § 7 (38,46 % der zumutbaren Kosten, höchstens 192,30 €). Einkommen: Jahresnetto inkl. Sonderzahlungen ÷ 12, Familienbonus Plus nicht eingerechnet (Auslegung). Das Land bietet keinen Rechner. Nicht modelliert: Behinderung (+200 € Grenzbetrag), Heizkosten, Staatsbürgerschaft/Personenkreis, Einkommen aus AMS, Pension und Sozialhilfe, Alimente, andere Zuschüsse, Eigentum mit Kredit.
 
   Kinderbetreuung: K-KBBG (LGBl. Nr. 13/2023): beitragsfrei ab dem 1. Lebensjahr bis zum Schuleintritt (Kindergarten, Kita ab 20 h/Woche, halb- und ganztags). Nicht umgestellte Einrichtungen dürfen bis 31.12.2026 noch Beiträge verlangen (dann Kinderstipendium). Verpflegung ausgenommen, Höhe legt die Einrichtung fest – Essensbetrag ist ein Schätzwert, ungeprüft.
 
@@ -234,12 +237,24 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   Teilzeit-Ausnahmen (Gesundheit, Wiedereinstieg, Alter), Freibetrag 850 € für Einkommen von Kindern bis 25, erhaltener Unterhalt und gezahlte Alimente, Studierende, Personenkreis (§ 5 Abs. 2, Hauptwohnsitz, keine weitere Wohnung), Untermiete, Angemessenheit der Miete,
   Minderung um andere Zuschüsse, Eigentum (Kreditrückzahlungen). Mit neuen Eingaben „davon Betriebskosten“, „Behinderung“ und „Vermögen“ wäre „belegt“ möglich.
   Zusammenspiel: Wohnbeihilfe zählt bei der Sozialhilfe als Einkommen (Modus `income`), Sozialhilfe zählt nicht zum Einkommen der Wohnbeihilfe (§ 4 Abs. 1 lit. i).
+- **Kärnten – nachgebaut, Status „teilweise“ (K-WBHG §§ 5–9, LGBl. Nr. 82/2024 idF 86/2025; Kärntner Wohnbeihilfeverordnung 2026, LGBl. Nr. 72/2025; Stand 2026-12-07):**
+  Wohnbeihilfe = förderrelevante − zumutbare Wohn- und Betriebskosten (§ 6 Abs. 1), höchstens die tatsächlichen Kosten und 500 € (Abs. 8). Förderrelevant = Fläche × (Wohnkostenfaktor 4,00 € + Betriebskostenfaktor 2,50 €);
+  Fläche = tatsächliche, höchstens 50 m² + 10 m² je weitere Person im Haushalt (Alleinerziehende ohne Sonderregel), kleinere Wohnungen zählen fiktiv mit 50 m² (Abs. 2, 3); größere Wohnungen werden
+  nicht anteilig gekürzt, nur der förderrelevante Aufwand ist gedeckelt. Zumutbar = Einkommensteile 0 % bis 1.027 €, 30 % bis 1.233 €, 40 % bis 1.438 €, 50 % bis 1.643 €, 60 % bis 1.849 €, 70 % darüber
+  (Verordnung 2026; Gesetzesbeträge 1.000/1.200/…/1.800 € sind valorisiert, § 8 Abs. 4); die Grenzbeträge steigen um 200 € je haushaltsangehörigem minderjährigen Kind oder Menschen mit Behinderung (Abs. 7; Haushaltsgrenzen, nicht je Person). Hauptmietzins
+  über 11,66 €/m² schließt aus (Abs. 4); bei Pauschalmiete inkl. Betriebskosten gilt 61,54 % als Hauptmietzins (Abs. 5). Unter 5 € keine Leistung (§ 9 Abs. 7). Eigentum ohne Kredit: Betriebskostenunterstützung (§ 7:
+  Fläche × 2,50 € − 38,46 % der zumutbaren Kosten, höchstens 192,30 €). Einkommen (§ 5): Jahreseinkommen inkl. Sonderzahlungen ÷ 12 (Bruttobezüge − Werbungskosten − Lohnsteuer); Familienbeihilfe und Wohnbeihilfen zählen nicht. Kein Beschäftigungserfordernis, kein Vermögenstest.
+  Das Land bietet **keinen** Wohnbeihilfe-Rechner (Landesseite BW-L58), daher keine Gegenprobe; alle Grenzfälle sind von Hand nach dem Gesetzestext gerechnet. Ab 1.1.2027 gilt die Wohnbeihilfeverordnung 2027 (LGBl. Nr. 79/2026: 1.056/1.268/1.478/1.689/1.901 €), in den Daten als `bands2027` hinterlegt, nicht angewendet.
+  **Offen (Auslegung/ungeprüft):** Die Bruttomiete gilt als Pauschalmiete (Hauptmietzins 61,54 % = Obergrenze 947 € bei 50 m²); der Familienbonus Plus wird nicht zum Einkommen gezählt (lit. e; wörtlich wäre ein zusätzlicher Abzug denkbar, Beihilfe dann höher);
+  Heizkosten (nachgewiesen, zählen zu den tatsächlichen Kosten) sind nicht erfasst; Behinderung (+200 € Grenzbetrag), Staatsbürgerschaft (Österreicher oder Gleichgestellte, keine Grundversorgung), volljährig, Hauptmieter, nahestehende Vermieter, Zahlungsrückstand,
+  Einkommen aus Arbeitslosengeld/Notstandshilfe/Pension/Sozialhilfe (§ 5 Abs. 3 Z 5) und Unterhalt (Z 6), anderweitige Zuschüsse (§ 8 Abs. 1), Vorjahreseinkommen als Berechnungsbasis (§ 5 Abs. 5), Eigentum mit Kredit nicht modelliert.
+  Zusammenspiel: Eine Leistung nach dem K-WBHG ersetzt den Wohnbedarf-Anteil (25 %) der Sozialhilfe (K-SHG § 12 Abs. 5, Modus `housing`); umgekehrt zählt die Sozialhilfe nach § 5 Abs. 3 Z 5 K-WBHG zum Einkommen der Wohnbeihilfe (Zirkelbezug, nicht modelliert).
 - **Niederösterreich – nicht umgesetzt (bewusst):** Die Regeln sind öffentlich (NÖ Wohnungsförderungsrichtlinien 2019,
   §§ 38–50 und Beilage B), aber die Wohnbeihilfe gibt es nur für **geförderte** Wohnungen, der Aufwand ist die
   **Annuität** (je m² gedeckelt, 4,00/4,50/2,00 €), nicht die Miete, und das Einkommen ist das Vorjahres-Jahreseinkommen.
   Der Rechner kennt weder „geförderte Wohnung“ noch Annuität/Förderart. Ohne diese Eingaben wäre jeder Wert erfunden
   → Label bleibt „Näherung, ungeprüft“. Details und Vorschlag für neue Eingaben:
-  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Ktn, Bgld: noch nicht bearbeitet.
+  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Bgld: noch nicht bearbeitet.
 
 ## Rechenregeln Sozialhilfe der Länder (Modell)
 

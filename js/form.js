@@ -165,7 +165,8 @@ const FormManager = {
             monthlyGross,
             hourlyWage,
             monthlyHours,
-            weeklyHours: monthlyHours * this.MONTHS_PER_YEAR / this.WEEKS_PER_YEAR,
+            // Wochenstunden nur im Stundenmodus bekannt (im Gehaltsmodus ist das versteckte Stundenfeld ein Standardwert)
+            weeklyHours: incomeMode === 'hours' ? monthlyHours * this.MONTHS_PER_YEAR / this.WEEKS_PER_YEAR : undefined,
             derivedMonthlyGross: derivedIncome.monthlyGross14,
             derivedMonthlyAverage: derivedIncome.monthlyAverage12,
             familyStatus: document.getElementById('familyStatus')?.value || 'single',

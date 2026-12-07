@@ -448,30 +448,46 @@
             "_uiLabel": "Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft"
         },
         "carinthia": {
-            "_source": "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH",
-            "_status": "2026 nicht verifiziert",
-            "_note": "Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
+            "_source": "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58",
+            "_sourceGesetz": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000951",
+            "_sourceVerordnung": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html",
+            "_sourceVerordnung2027": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html",
+            "_status": "teilweise verifiziert 2026",
+            "_stand": "2026-12-07",
+            "_note": "Kärntner Wohnbeihilfegesetz (K-WBHG, LGBl. Nr. 82/2024 i.d.F. LGBl. Nr. 86/2025) § 6, § 7 und Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025, gültig 1.1.–31.12.2026; ab 1.1.2027 gilt die Verordnung 2027, LGBl. Nr. 79/2026). Beihilfe = förderrelevante Wohn- und Betriebskosten (Fläche × (4,00 € + 2,50 €); Fläche = tatsächliche, höchstens 50 m² + 10 m² je weitere Person, mindestens fiktiv 50 m²) − zumutbare Kosten (Einkommensteile 0 / 30 / 40 / 50 / 60 / 70 % nach Verordnung; Grenzbeträge +200 € je minderjährigem Kind), höchstens die tatsächlichen Kosten und 500 €; unter 5 € keine Leistung. Hauptmietzins über 11,66 € je m² (bei Pauschalmiete 61,54 % der Miete) schließt aus. Eigentum ohne Kredit: Betriebskostenunterstützung nach § 7 (38,46 % der zumutbaren Kosten, höchstens 192,30 €). Einkommen: Jahresnetto inkl. Sonderzahlungen ÷ 12, Familienbonus Plus nicht eingerechnet (Auslegung). Das Land bietet keinen Rechner. Nicht modelliert: Behinderung (+200 € Grenzbetrag), Heizkosten, Staatsbürgerschaft/Personenkreis, Einkommen aus AMS, Pension und Sozialhilfe, Alimente, andere Zuschüsse, Eigentum mit Kredit.",
             "name": "Kärnten",
-            "incomeLimits": {
-                "1": 1800.0,
-                "2": 2200.0,
-                "3": 2400.0,
-                "4": 2600.0,
-                "5": 2800.0
-            },
-            "childBonus": 200,
-            "maxRatePerSqm": 4.0,
-            "maxBenefit": 500,
-            "betriebskostenPerSqm": 2.5,
+            "wohnkostenfaktor": 4.0,
+            "betriebskostenfaktor": 2.5,
             "appropriateSize": {
-                "1": 50,
+                "first": 50,
                 "perAdditional": 10
             },
-            "maxRentPerSqm": 10.6,
-            "minHousingCostPercent": 0.3,
-            "noContributionBelow": 1000,
-            "_stand": "2026-12-02",
-            "_uiLabel": "Näherung, ungeprüft"
+            "maxRentPerSqm": 11.66,
+            "pauschalHauptmietzinsShare": 0.6154,
+            "bkuShare": 0.3846,
+            "maxBenefit": 500,
+            "maxBetriebskostenunterstuetzung": 192.3,
+            "minBenefit": 5,
+            "zumutbar": {
+                "childShift": 200,
+                "bands": [
+                    {"upTo": 1027, "pct": 0},
+                    {"upTo": 1233, "pct": 30},
+                    {"upTo": 1438, "pct": 40},
+                    {"upTo": 1643, "pct": 50},
+                    {"upTo": 1849, "pct": 60},
+                    {"pct": 70}
+                ],
+                "bands2027": [
+                    {"upTo": 1056, "pct": 0},
+                    {"upTo": 1268, "pct": 30},
+                    {"upTo": 1478, "pct": 40},
+                    {"upTo": 1689, "pct": 50},
+                    {"upTo": 1901, "pct": 60},
+                    {"pct": 70}
+                ]
+            },
+            "_uiLabel": "K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft"
         },
         "burgenland": {
             "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
@@ -833,7 +849,7 @@
             "_sourceLaw": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000380",
             "_status": "verifiziert 2026",
             "_stand": "2026-12-02",
-            "_note": "K-SHG 2021 § 12 Abs. 2: 100/70 % des Netto-AZ-Richtsatzes (1.229,89 € laut Land Kärnten), Kinder 21 % = 258,28 €, Alleinerziehende 12/9/6/3 % (Euro-Beträge abgeleitet). Wohnbedarf = 25 % der Summe (§ 12 Abs. 5); Wohnbeihilfe nach K-WBG ersetzt diesen Anteil (Differenz wird ausbezahlt). Keine Kürzung bei geringeren Wohnkosten im Gesetz. Freibetrag 35 %, höchstens 20 % des Satzes = 245,98 € (§ 8 Abs. 5).",
+            "_note": "K-SHG 2021 § 12 Abs. 2: 100/70 % des Netto-AZ-Richtsatzes (1.229,89 € laut Land Kärnten), Kinder 21 % = 258,28 €, Alleinerziehende 12/9/6/3 % (Euro-Beträge abgeleitet). Wohnbedarf = 25 % der Summe (§ 12 Abs. 5); eine Leistung nach dem Kärntner Wohnbeihilfegesetz (K-WBHG) ersetzt diesen Anteil (Differenz wird ausbezahlt). Keine Kürzung bei geringeren Wohnkosten im Gesetz. Freibetrag 35 %, höchstens 20 % des Satzes = 245,98 € (§ 8 Abs. 5).",
             "name": "Kärnten",
             "single": 1229.89,
             "couplePerPerson": 860.92,
@@ -1207,12 +1223,15 @@
                 "stand": "2026-12-02"
             },
             "wohnbeihilfe": {
-                "status": "ungeprüft",
-                "label": "Näherung, ungeprüft",
+                "status": "teilweise",
+                "label": "K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft",
                 "sources": [
-                    "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/SG-A14-WBH"
+                    "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58",
+                    "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000951",
+                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html",
+                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html"
                 ],
-                "stand": "2026-12-02"
+                "stand": "2026-12-07"
             },
             "kinderbetreuung": {
                 "status": "teilweise",

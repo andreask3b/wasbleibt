@@ -591,6 +591,104 @@ const BenefitsCalculator = {
         return Math.max(z.minPct, rows);
     },
 
+    /**
+     * Kärnten: Wohnbeihilfe und Betriebskostenunterstützung nach dem Kärntner Wohnbeihilfegesetz (K-WBHG, § 6, § 7)
+     * mit der Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025: zumutbare Wohn- und Betriebskosten je Einkommensteil).
+     * Beihilfe = förderrelevante − zumutbare Wohn- und Betriebskosten, höchstens die tatsächlichen Kosten und 500 € (Wohnbeihilfe)
+     * bzw. 192,30 € (Betriebskostenunterstützung); unter 5 € wird nichts geleistet (§ 9 Abs. 7).
+     */
+    kaerntenZumutbar(config, income, minorChildren = 0) {
+        const z = config.zumutbar;
+        const shift = (z.childShift || 0) * Math.max(0, minorChildren);
+        let amount = 0;
+        let lower = 0;
+        for (const band of z.bands) {
+            const upper = band.upTo == null ? Infinity : band.upTo + shift;
+            if (income > lower) amount += (Math.min(income, upper) - lower) * band.pct / 100;
+            lower = upper;
+        }
+        return Math.round(amount * 100) / 100;
+    },
+
+    calculateWohnbeihilfeKaernten(params) {
+        const { householdSize, numChildren = 0, monthlyRent, apartmentSize, housingType } = params;
+        const config = this.getWohnbeihilfeConfig('carinthia');
+        const fed = { federalState: 'carinthia', federalStateName: 'Kärnten' };
+        if (!config || !config.zumutbar) return { eligible: false, amount: 0, reason: 'Keine Daten für Kärnten', ...fed };
+        const isOwner = housingType === 'owned';
+        if (housingType && housingType !== 'rent' && !isOwner) {
+            return { eligible: false, amount: 0, reason: 'Eigentum mit Kredit: Die Betriebskostenunterstützung rechnet nur mit den Betriebskosten; Kreditrate und Betriebskosten stehen im Formular in einem Feld', ...fed };
+        }
+
+        // Familieneinkommen (§ 5 Abs. 2, 3 Z 1): Jahreseinkommen aller Haushaltsmitglieder ÷ 12: Bruttobezüge inkl. Sonderzahlungen
+        // abzüglich Werbungskosten (Sozialversicherung) und Lohnsteuer. Der Familienbonus Plus ist in § 5 Abs. 3 Z 1 lit. e ausdrücklich abzuziehen
+        // (Auslegung: Lohnsteuer ohne Familienbonus, der Betrag zählt nicht zum Einkommen). AVAB/AEAB stehen nicht in der Liste und
+        // mindern die Lohnsteuer, erhöhen daher das Einkommen. Familienbeihilfe und Wohnbeihilfen zählen nicht (Abs. 4 Z 1, 2).
+        const credits = Math.max(0, (params.taxCreditsMonthly || 0) - (params.familienbonusMonthly || 0));
+        const income = (params.annualNetMonthly ?? params.monthlyNetIncome) + credits;
+        const persons = Math.max(1, householdSize);
+        const ages = params.childrenAges || [];
+        // Grenzbeträge +200 € je haushaltsangehörigem minderjährigen Kind (§ 6 Abs. 7; Behinderung wird nicht erfasst)
+        const minors = ages.length > 0 ? ages.filter(age => age < 18).length : numChildren;
+
+        // förderrelevante Fläche (§ 6 Abs. 2, 3): tatsächliche Fläche, höchstens 50 m² + 10 m² je weitere Person, mindestens fiktiv 50 m²
+        const as = config.appropriateSize;
+        const maxArea = as.first + (persons - 1) * as.perAdditional;
+        const eligibleArea = apartmentSize > 0 ? Math.max(as.first, Math.min(apartmentSize, maxArea)) : maxArea;
+
+        const reasonable = this.kaerntenZumutbar(config, income, minors);
+        const warnings = [];
+        const base = {
+            reasonableHousingCost: reasonable, eligibleArea, income, minorChildren: minors,
+            zumutbarPercent: income > 0 ? Math.round(reasonable / income * 1000) / 10 : 0, ...fed
+        };
+
+        if (isOwner) {
+            // Betriebskostenunterstützung (§ 7): förderrelevante Betriebskosten (Fläche × 2,50 €) − 38,46 % der zumutbaren Kosten,
+            // höchstens die tatsächlichen Betriebskosten und 192,30 €
+            const assessableBk = eligibleArea * config.betriebskostenfaktor;
+            const reasonableBk = Math.round(reasonable * config.bkuShare * 100) / 100;
+            const raw = Math.min(assessableBk - reasonableBk, monthlyRent, config.maxBetriebskostenunterstuetzung);
+            const benefit = Math.round(Math.max(0, raw) * 100) / 100;
+            const bku = {
+                ...base, assessableHousingCost: Math.round(assessableBk * 100) / 100, reasonableHousingCost: reasonableBk,
+                kind: 'betriebskostenunterstuetzung',
+                warning: 'Betriebskostenunterstützung nach § 7 K-WBHG (Eigentum ohne Kredit): Die Heizkosten sind nur mit den hier angegebenen Betriebskosten erfasst; Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.'
+            };
+            if (benefit < config.minBenefit) {
+                return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 5 € wird nicht geleistet (§ 9 Abs. 7)' : 'Zumutbare Betriebskosten nicht niedriger als die förderrelevanten', ...bku };
+            }
+            return { eligible: true, amount: benefit, ...bku };
+        }
+
+        // Hauptmietzins: ohne getrennte Aufstellung gilt bei Pauschalmiete 61,54 % der Miete (§ 6 Abs. 5); über 11,66 € je m² keine Beihilfe (Abs. 4)
+        const mainRent = Math.round(monthlyRent * config.pauschalHauptmietzinsShare * 100) / 100;
+        const mainRentPerSqm = apartmentSize > 0 ? mainRent / apartmentSize : 0;
+        const assessable = eligibleArea * (config.wohnkostenfaktor + config.betriebskostenfaktor);
+        const raw = Math.min(assessable - reasonable, monthlyRent, config.maxBenefit);
+        const benefit = Math.round(Math.max(0, raw) * 100) / 100;
+        warnings.push('Nach K-WBHG und Wohnbeihilfeverordnung 2026 gerechnet. Angenommen: die Bruttomiete ist eine Pauschale, der Hauptmietzins ist 61,54 % davon (§ 6 Abs. 5); Heizkosten sind nicht erfasst; Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.');
+        if (minors > 0) {
+            warnings.push('Der Familienbonus Plus wird nicht zum Einkommen gezählt (Auslegung von § 5 Abs. 3 Z 1 lit. e).');
+        }
+        const rentBase = {
+            assessableHousingCost: Math.round(assessable * 100) / 100, hauptmietzins: mainRent,
+            hauptmietzinsPerSqm: Math.round(mainRentPerSqm * 100) / 100, hauptmietzinsPerSqm3: mainRentPerSqm, kind: 'wohnbeihilfe', ...base,
+            warning: warnings.join(' ')
+        };
+        if (apartmentSize > 0 && mainRentPerSqm > config.maxRentPerSqm) {
+            return {
+                eligible: false, amount: 0,
+                reason: `Hauptmietzins (${rentBase.hauptmietzinsPerSqm3.toFixed(3).replace('.', ',')} € je m²) über 11,66 € je m²: keine Wohnbeihilfe (§ 6 Abs. 4 K-WBHG)`,
+                ...rentBase
+            };
+        }
+        if (benefit < config.minBenefit) {
+            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 5 € wird nicht geleistet (§ 9 Abs. 7)' : 'Zumutbare Wohn- und Betriebskosten nicht niedriger als die förderrelevanten', ...rentBase };
+        }
+        return { eligible: true, amount: benefit, ...rentBase };
+    },
+
     calculateWohnbeihilfeVorarlberg(params) {
         const { householdSize, numAdults = 1, numChildren = 0, monthlyRent, apartmentSize, housingType, familyStatus } = params;
         const config = this.getWohnbeihilfeConfig('vorarlberg');
@@ -660,7 +758,8 @@ const BenefitsCalculator = {
             };
         }
         const weeklyHours = params.weeklyHours;
-        if (!employmentException && weeklyHours != null && weeklyHours > 0 && weeklyHours < 30) {
+        // Stunden unbekannt (Gehaltsmodus): der bedingte Satz erscheint immer; bekannte Stunden ab 30 je Woche: keine Warnung
+        if (!employmentException && (weeklyHours == null || weeklyHours < 30)) {
             warnings.push('Bei Teilzeit gewährt das Land Wohnbeihilfe nur in Ausnahmefällen (Gesundheit, Wiedereinstieg, Alter; branchenüblich ab 30 Wochenstunden).');
         }
         if (pct > 35) {
@@ -1046,6 +1145,7 @@ const BenefitsCalculator = {
                 annualNetOwnMonthly: situation.annualNetOwn != null ? situation.annualNetOwn / 12 : undefined,
                 annualNetPartnerMonthly: situation.annualNetPartner != null ? situation.annualNetPartner / 12 : undefined,
                 taxCreditsMonthly: situation.annualNetHousehold != null ? totalTaxCredits / 12 : 0,
+                familienbonusMonthly: situation.annualNetHousehold != null ? familienbonus.usedBonus / 12 : 0,
                 housingType: situation.housingType,
                 familyStatus,
                 weeklyHours: situation.weeklyHours,
@@ -1061,6 +1161,7 @@ const BenefitsCalculator = {
                 case 'salzburg': wohnbeihilfe = this.calculateWohnbeihilfeSalzburg(wohnParams); break;
                 case 'tyrol': wohnbeihilfe = this.calculateWohnbeihilfeTirol(wohnParams); break;
                 case 'vorarlberg': wohnbeihilfe = this.calculateWohnbeihilfeVorarlberg(wohnParams); break;
+                case 'carinthia': wohnbeihilfe = this.calculateWohnbeihilfeKaernten(wohnParams); break;
                 default: wohnbeihilfe = this.calculateWohnbeihilfeGeneric(wohnParams, federalState); break;
             }
         }
