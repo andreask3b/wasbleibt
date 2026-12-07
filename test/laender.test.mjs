@@ -1074,6 +1074,7 @@ test('Vorarlberg Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus de
     assert.deepEqual(c.zumutbar, { baseIncome: 1243, stepEuro: 22, perPerson: 260, minPct: 1, tableMaxPct: 40, tableMaxPersons: 10 });
     assert.deepEqual(c.reduction, { threeChildren: 10, singleParent: 5, disability: 10, cap: 15 }); // § 9 Abs. 2
     assert.equal(c.minBenefit, 7);                       // § 12 Abs. 2
+    assert.equal(c.geringfuegigkeitsgrenze, 551.1);      // § 4 Abs. 2 lit. g, Wert wie OÖ / § 5 Abs. 2 ASVG
     assert.equal(c.incomeLimits, undefined);             // alte Näherungswerte entfernt
     assert.equal(c.maxBenefit, undefined);
     assert.match(c._note, /Betriebskosten/);
@@ -1081,6 +1082,12 @@ test('Vorarlberg Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus de
     assert.match(c._note, /35 %/);
     assert.match(c._note, /Behinderung/);
     assert.match(c._note, /Vermögen/);
+    assert.match(c._note, /ab 3 Personen/);
+    assert.match(c._note, /1 % des Einkommens/);
+    assert.match(c._note, /18,73/);
+    assert.match(c._note, /Kindesunterhalt/);
+    assert.match(c._note, /Geringfügigkeitsgrenze/);
+    assert.match(c._note, /§ 5 Abs\. 2/);
     assert.equal(data.sozialhilfeLaender.vorarlberg.wohnbeihilfe, 'income');
 });
 
@@ -1278,6 +1285,52 @@ test('Vorarlberg Wohnbeihilfe: 35-%-Grenze des Landesrechners gilt nicht (Ausleg
     assert.equal(r.tablePercent, 36);
     assert.equal(r.zumutbarPercent, 36);
     assert.equal(r.amount, 15.12);
+    assert.match(r.warning, /Der Rechner des Landes weist hier keinen Anspruch aus/);
+    assert.match(r.warning, /markierte Richtwerte 36–39 %/);
+    // H1: die 35-%-Grenze des Landesrechners greift schon ab 3 Personen (nicht erst ab 6)
+    // Reviewer: 3 Personen, 80 m², 2.533,01 €, Aufwand am Höchstsatz 11,50 €/m² → 8,12 € (Landesrechner: 0)
+    const d3 = vb({ householdSize: 3, numAdults: 3, familyStatus: 'married', monthlyRent: 11.5 * 80, apartmentSize: 80, annualNetMonthly: 2533.01 });
+    assert.equal(d3.zumutbarPercent, 36);
+    assert.equal(d3.amount, 8.12);
+    assert.match(d3.warning, /keinen Anspruch aus/);
+    const under = vb({ householdSize: 3, numAdults: 3, familyStatus: 'married', monthlyRent: 11.5 * 80, apartmentSize: 80, annualNetMonthly: 2000 });
+    assert.ok(under.zumutbarPercent <= 35);
+    assert.doesNotMatch(under.warning || '', /keinen Anspruch aus/);
+});
+
+
+test('Vorarlberg Wohnbeihilfe: Beschäftigungserfordernis (§ 4 Abs. 2 lit. g, h) – ohne Erwerbseinkommen über der Geringfügigkeitsgrenze keine Beihilfe', () => {
+    const ganz = { monthlyRent: 600, apartmentSize: 50, housingType: 'rent', federalState: 'vorarlberg' };
+    // Single, 0 € brutto → 0 (lit. g)
+    const zero = runScenario({ monthlyGross: 0, familyStatus: 'single', ...ganz });
+    assert.equal(zero.benefits.wohnbeihilfe.eligible, false);
+    assert.equal(zero.benefits.wohnbeihilfe.amount, 0);
+    assert.match(zero.benefits.wohnbeihilfe.reason, /§ 4 Abs\. 2 lit\. g/);
+    assert.match(zero.benefits.wohnbeihilfe.reason, /kein Einkommen aus vollberuflicher Tätigkeit oder Folgeeinkommen/);
+    // Single, 500 € brutto ≤ 551,10 € → 0 (Teilzeit muss die Geringfügigkeitsgrenze überschreiten)
+    const low = runScenario({ monthlyGross: 500, familyStatus: 'single', ...ganz });
+    assert.ok(500 <= data.wohnbeihilfe.vorarlberg.geringfuegigkeitsgrenze);
+    assert.equal(low.benefits.wohnbeihilfe.eligible, false);
+    assert.equal(low.benefits.wohnbeihilfe.amount, 0);
+    assert.match(low.benefits.wohnbeihilfe.reason, /§ 4 Abs\. 2 lit\. g/);
+    // Alleinerziehend, Kind 4 Jahre, 0 € → Ausnahme lit. h, Beihilfe > 0
+    const ae = runScenario({ monthlyGross: 0, familyStatus: 'single', childrenAges: [4], monthlyRent: 600, apartmentSize: 50, housingType: 'rent', federalState: 'vorarlberg' });
+    assert.equal(ae.benefits.wohnbeihilfe.eligible, true);
+    assert.ok(ae.benefits.wohnbeihilfe.amount > 0);
+    // Paar 1.600 € + 0 €: eine Person liegt über der Grenze → Beihilfe > 0
+    const paar = runScenario({ monthlyGross: 1600, partnerIncome: 0, familyStatus: 'married', monthlyRent: 900, apartmentSize: 70, housingType: 'rent', federalState: 'vorarlberg' });
+    assert.ok(paar.benefits.wohnbeihilfe.amount > 0);
+    assert.equal(paar.benefits.wohnbeihilfe.eligible, true);
+    // Teilzeit über der Grenze: nicht ausgeschlossen, aber Warnung (nicht bei lit. h)
+    const teil = vb({ annualNetMonthly: 900, weeklyHours: 20 });
+    assert.equal(teil.eligible, true);
+    assert.ok(teil.amount > 0);
+    assert.match(teil.warning, /Bei Teilzeit gewährt das Land Wohnbeihilfe nur in Ausnahmefällen/);
+    assert.match(teil.warning, /30 Wochenstunden/);
+    const aeTeil = vb({ householdSize: 2, numChildren: 1, childrenAges: [4], annualNetMonthly: 900, weeklyHours: 20, monthlyRent: 700, apartmentSize: 60 });
+    assert.doesNotMatch(aeTeil.warning || '', /Bei Teilzeit/);
+    // 30 Wochenstunden: keine Teilzeit-Warnung
+    assert.doesNotMatch(vb({ annualNetMonthly: 900, weeklyHours: 30 }).warning || '', /Bei Teilzeit/);
 });
 
 test('Vorarlberg: Zusammenspiel im Rechner (Basis Jahresnetto/12) – Wohnbeihilfe zählt als Einkommen der Sozialhilfe', () => {
@@ -1289,6 +1342,7 @@ test('Vorarlberg: Zusammenspiel im Rechner (Basis Jahresnetto/12) – Wohnbeihil
     assert.equal(sc.benefits.wohnbeihilfe.amount, 175.55);
     assert.ok(sc.benefits.wohnbeihilfe.warning.includes('2,80'));
     // Sozialhilfe: Wohnbeihilfe ist Einkommen (Modus „income“) → um genau den Betrag niedriger als ohne
+    // 900 € brutto: Jahresnetto/12 = 892,74 € liegt über der Geringfügigkeitsgrenze 551,10 € → Beihilfe bleibt (Stunden unbekannt, daher keine Teilzeit-Warnung)
     const lo = runScenario({ monthlyGross: 900, familyStatus: 'single', monthlyRent: 600, apartmentSize: 50, housingType: 'rent', federalState: 'vorarlberg' });
     assert.equal(round2(lo.tax.annualNet / 12), 892.74);
     assert.equal(lo.benefits.wohnbeihilfe.zumutbarPercent, 1);              // 1 % bis 1.265 €
@@ -1316,11 +1370,21 @@ test('berechnungen.html: Vorarlberg-Wohnbeihilfe ohne Näherungs-Label, mit Quel
     assert.match(text, /Auslegungen/);
     assert.match(text, /Miete <em>ohne<\/em> Betriebskosten|Miete ohne Betriebskosten/);
     assert.match(text, /35 %/);
+    assert.match(text, /ab 3 Personen/);
+    assert.ok(!/ab 6 Personen mit hoher Miete/.test(text), '35-%-Hinweis nennt noch fälschlich erst ab 6 Personen');
     assert.match(text, /Beihilfe zu hoch, darunter zu niedrig/);
     assert.match(text, /Vermögen/);
     assert.match(text, /Behinderung/);
     assert.match(text, /unter €7,00 im Monat wird sie nicht ausgezahlt/);
     assert.match(text, /als Einkommen/);
+    assert.match(text, /laut Richtlinie § 2/);
+    assert.match(text, /Geringfügigkeitsgrenze/);
+    assert.match(text, /Kind unter 6/);
+    assert.match(text, /Kindesunterhalt|Unterhaltsvorschuss/);
+    assert.match(text, /Drittstaatsangehörige erst nach mehr als 10 Jahren/);
+    assert.match(text, /Hauptwohnsitz in der Wohnung/);
+    assert.match(text, /keine weitere Wohnung/);
+    assert.match(text, /bis 12 Personen/);
     // Tabellenzellen = Code; Prozentsätze nach Abzug mindestens 1 % (kein negativer Wert)
     const area = (n) => n <= 3 ? c.appropriateSize.byPersons[n] : c.appropriateSize.byPersons[3] + (n - 3) * c.appropriateSize.perAdditional;
     for (const n of [1, 2, 3, 4, 5, 6]) {

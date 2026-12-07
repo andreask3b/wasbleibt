@@ -577,8 +577,10 @@ const BenefitsCalculator = {
      *   (die Tabelle ist in beide Richtungen linear); bis zur Zeile 1 % gilt immer 1 % (auch nach Abzug einer Begünstigung, wie im Rechner des Landes).
      * - Begünstigungsklauseln (§ 9 Abs. 2): drei und mehr unterhaltspflichtige Kinder −10 Prozentpunkte, alleinerziehend −5, insgesamt höchstens −15.
      * - Wohnung unter 25 m² (§ 4 Abs. 1 lit. a): keine Wohnbeihilfe; Beträge unter 7 € monatlich werden nicht ausgezahlt (§ 12 Abs. 2).
+     * - Beschäftigungserfordernis (§ 4 Abs. 2 lit. g): kein Anspruch, wenn kein Erwachsener eigenes Einkommen über der Geringfügigkeitsgrenze hat;
+     *   Ausnahme lit. h: Alleinerziehende mit Kind unter 6 oder mit 3+ Kindern. Teilzeit über der Grenze nur mit Warnung (Ausnahmen nicht geprüft).
      * AUSLEGUNGEN (siehe wohnbeihilfe.vorarlberg._note): Bruttomiete inkl. Betriebskosten = „Miete ohne Betriebskosten + Pauschale 2,80 €/m²“,
-     * Behinderungsklausel, Vermögen, Vollzeit-/Teilzeiterfordernis u. a. nicht erfasst.
+     * Behinderungsklausel, Vermögen, Folgeeinkommen (AMS, Pension) und Teilzeit-Ausnahmen u. a. nicht erfasst.
      */
     vorarlbergPercent(config, persons, income) {
         const z = config.zumutbar;
@@ -624,15 +626,51 @@ const BenefitsCalculator = {
         const reasonable = income * pct / 100;
 
         const benefit = Math.round((assessable - reasonable) * 100) / 100;
+        const warnings = [
+            'Nach der Wohnbeihilferichtlinie 2026 gerechnet: Der Betriebskostenanteil im m²-Preis beträgt pauschal 2,80 €/m²; hier wird angenommen, dass die Betriebskosten in der Bruttomiete diesem Anteil entsprechen. Vermögen und Behinderung werden nicht geprüft; die Förderstelle prüft die Angemessenheit der Miete, ein Rechtsanspruch besteht nicht (Richtlinie § 2).'
+        ];
         const base = {
             assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
-            zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: sqmPrice, ...fed,
-            warning: 'Nach der Wohnbeihilferichtlinie 2026 gerechnet: Der Betriebskostenanteil im m²-Preis beträgt pauschal 2,80 €/m²; hier wird angenommen, dass die Betriebskosten in der Bruttomiete diesem Anteil entsprechen. Vermögen, Vollzeit-/Teilzeiterfordernis und Behinderung werden nicht geprüft; die Förderstelle prüft die Angemessenheit der Miete, ein Rechtsanspruch besteht nicht.'
+            zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: sqmPrice, ...fed
         };
-        if (benefit < config.minBenefit) {
-            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € wird nicht ausgezahlt (Richtlinie § 12 Abs. 2)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', ...base };
+
+        // § 4 Abs. 2 lit. g: ohne Einkommen aus vollberuflicher Tätigkeit oder Folgeeinkommen keine Wohnbeihilfe.
+        // Die Geringfügigkeitsgrenze (§ 5 Abs. 2 ASVG, 551,10 €) ist eine Brutto-Grenze; geprüft wird das eigene
+        // Brutto je Erwachsenem (Antragsteller:in / Partner:in). Fehlt das Brutto, gilt das erfasste Monatseinkommen.
+        // AMS, Pension und Krankengeld kennt der Rechner nicht (Auslegung: jedes erfasste Einkommen zählt).
+        // lit. h: Alleinerziehende mit Kind unter 6 oder mit 3+ Kindern müssen keine Beschäftigung nachweisen.
+        const ownGross = params.monthlyGross;
+        const partnerGross = params.partnerIncome;
+        const ownMonthly = params.annualNetOwnMonthly;
+        const partnerMonthly = params.annualNetPartnerMonthly;
+        const qualifyingIncome = (ownGross != null || partnerGross != null)
+            ? Math.max(ownGross ?? 0, partnerGross ?? 0)
+            : (ownMonthly != null || partnerMonthly != null)
+                ? Math.max(ownMonthly ?? 0, partnerMonthly ?? 0)
+                : income;
+        const ages = params.childrenAges || [];
+        const hasChildUnder6 = ages.some(age => age < 6);
+        const employmentException = singleParent && (hasChildUnder6 || numChildren >= 3);
+        const belowThreshold = qualifyingIncome <= (config.geringfuegigkeitsgrenze ?? 0);
+        if (belowThreshold && !employmentException) {
+            return {
+                eligible: false, amount: 0,
+                reason: 'Richtlinie § 4 Abs. 2 lit. g: kein Einkommen aus vollberuflicher Tätigkeit oder Folgeeinkommen (AMS, Pension, Krankengeld kennt der Rechner nicht)',
+                qualifyingIncome, ...base, warning: warnings.join(' ')
+            };
         }
-        return { eligible: true, amount: benefit, ...base };
+        const weeklyHours = params.weeklyHours;
+        if (!employmentException && weeklyHours != null && weeklyHours > 0 && weeklyHours < 30) {
+            warnings.push('Bei Teilzeit gewährt das Land Wohnbeihilfe nur in Ausnahmefällen (Gesundheit, Wiedereinstieg, Alter; branchenüblich ab 30 Wochenstunden).');
+        }
+        if (pct > 35) {
+            warnings.push('Der Rechner des Landes weist hier keinen Anspruch aus; die Richtlinie kennt diese Grenze nicht (markierte Richtwerte 36–39 %).');
+        }
+        base.warning = warnings.join(' ');
+        if (benefit < config.minBenefit) {
+            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € wird nicht ausgezahlt (Richtlinie § 12 Abs. 2)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', qualifyingIncome, ...base };
+        }
+        return { eligible: true, amount: benefit, qualifyingIncome, ...base };
     },
 
     /**
@@ -1010,6 +1048,9 @@ const BenefitsCalculator = {
                 taxCreditsMonthly: situation.annualNetHousehold != null ? totalTaxCredits / 12 : 0,
                 housingType: situation.housingType,
                 familyStatus,
+                weeklyHours: situation.weeklyHours,
+                monthlyGross: situation.monthlyGross,
+                partnerIncome: situation.partnerIncome,
                 familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
             };
 
