@@ -593,21 +593,36 @@ const BenefitsCalculator = {
 
     /**
      * Kärnten: Wohnbeihilfe und Betriebskostenunterstützung nach dem Kärntner Wohnbeihilfegesetz (K-WBHG, § 6, § 7)
-     * mit der Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025: zumutbare Wohn- und Betriebskosten je Einkommensteil).
-     * Beihilfe = förderrelevante − zumutbare Wohn- und Betriebskosten, höchstens die tatsächlichen Kosten und 500 € (Wohnbeihilfe)
-     * bzw. 192,30 € (Betriebskostenunterstützung); unter 5 € wird nichts geleistet (§ 9 Abs. 7).
+     * mit der Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025).
+     * Förderrelevant je Bestandteil: min(tatsächlicher Hauptmietzins, 4,00 × Fläche) + min(tatsächliche Betriebs-/Heizkosten, 2,50 × Fläche)
+     * (Informationsbroschüre BW18, Flyer BW491). Beihilfe = förderrelevant − zumutbar, höchstens 500 €; unter 5 € nichts (§ 9 Abs. 7).
+     * BKU: min(BK, 2,50 × Fläche) − 38,46 % der zumutbaren Kosten, höchstens 192,30 €.
      */
+    kaerntenCents(euros) {
+        if (!(euros > 0)) return euros < 0 ? -this.kaerntenCents(-euros) : 0;
+        return Math.floor(euros * 100 + 0.5 + 1e-9);
+    },
+
+    // Anteil (z. B. 0,6154 / 0,3846) von einem Euro-Betrag, kaufmännisch auf Cent (halbe auf).
+    kaerntenShare(euros, share) {
+        const cents = this.kaerntenCents(euros);
+        const tenThousandths = this.kaerntenCents(share * 100);
+        return Math.floor((cents * tenThousandths + 5000) / 10000) / 100;
+    },
+
     kaerntenZumutbar(config, income, minorChildren = 0) {
         const z = config.zumutbar;
         const shift = (z.childShift || 0) * Math.max(0, minorChildren);
-        let amount = 0;
+        const inc = this.kaerntenCents(income);
+        // Summe in Hundertstel-Cent (Einkommensteil in Cent × Prozentsatz), am Ende kaufmännisch auf Cent
+        let milli = 0;
         let lower = 0;
         for (const band of z.bands) {
-            const upper = band.upTo == null ? Infinity : band.upTo + shift;
-            if (income > lower) amount += (Math.min(income, upper) - lower) * band.pct / 100;
+            const upper = band.upTo == null ? Infinity : this.kaerntenCents(band.upTo + shift);
+            if (inc > lower) milli += (Math.min(inc, upper) - lower) * band.pct;
             lower = upper;
         }
-        return Math.round(amount * 100) / 100;
+        return Math.floor((milli + 50) / 100) / 100;
     },
 
     calculateWohnbeihilfeKaernten(params) {
@@ -621,9 +636,11 @@ const BenefitsCalculator = {
         }
 
         // Familieneinkommen (§ 5 Abs. 2, 3 Z 1): Jahreseinkommen aller Haushaltsmitglieder ÷ 12: Bruttobezüge inkl. Sonderzahlungen
-        // abzüglich Werbungskosten (Sozialversicherung) und Lohnsteuer. Der Familienbonus Plus ist in § 5 Abs. 3 Z 1 lit. e ausdrücklich abzuziehen
-        // (Auslegung: Lohnsteuer ohne Familienbonus, der Betrag zählt nicht zum Einkommen). AVAB/AEAB stehen nicht in der Liste und
-        // mindern die Lohnsteuer, erhöhen daher das Einkommen. Familienbeihilfe und Wohnbeihilfen zählen nicht (Abs. 4 Z 1, 2).
+        // abzüglich Werbungskosten (Sozialversicherung) und Lohnsteuer. Der Familienbonus Plus steht in § 5 Abs. 3 Z 1 lit. e
+        // unter den Abzügen und zählt nicht zum Einkommen (wörtlich: Brutto − SV − FBP − Lohnsteuer nach FBP).
+        // Der Kinderabsetzbetrag (§ 33 Abs. 3 EStG), ebenfalls in lit. e genannt, wird nicht abgezogen (Auslegung; wörtlich denkbar, Beihilfe dann höher).
+        // AVAB/AEAB stehen nicht in der Liste und mindern die Lohnsteuer, erhöhen daher das Einkommen.
+        // Familienbeihilfe und Wohnbeihilfen zählen nicht (Abs. 4 Z 1, 2).
         const credits = Math.max(0, (params.taxCreditsMonthly || 0) - (params.familienbonusMonthly || 0));
         const income = (params.annualNetMonthly ?? params.monthlyNetIncome) + credits;
         const persons = Math.max(1, householdSize);
@@ -637,23 +654,23 @@ const BenefitsCalculator = {
         const eligibleArea = apartmentSize > 0 ? Math.max(as.first, Math.min(apartmentSize, maxArea)) : maxArea;
 
         const reasonable = this.kaerntenZumutbar(config, income, minors);
-        const warnings = [];
-        const base = {
-            reasonableHousingCost: reasonable, eligibleArea, income, minorChildren: minors,
-            zumutbarPercent: income > 0 ? Math.round(reasonable / income * 1000) / 10 : 0, ...fed
-        };
+        const euro = cents => cents / 100;
+        const capHmz = this.kaerntenCents(config.wohnkostenfaktor * eligibleArea);
+        const capBk = this.kaerntenCents(config.betriebskostenfaktor * eligibleArea);
 
         if (isOwner) {
-            // Betriebskostenunterstützung (§ 7): förderrelevante Betriebskosten (Fläche × 2,50 €) − 38,46 % der zumutbaren Kosten,
-            // höchstens die tatsächlichen Betriebskosten und 192,30 €
-            const assessableBk = eligibleArea * config.betriebskostenfaktor;
-            const reasonableBk = Math.round(reasonable * config.bkuShare * 100) / 100;
-            const raw = Math.min(assessableBk - reasonableBk, monthlyRent, config.maxBetriebskostenunterstuetzung);
-            const benefit = Math.round(Math.max(0, raw) * 100) / 100;
+            // Betriebskostenunterstützung (§ 7, BW18): min(tatsächliche BK, 2,50 × Fläche) − 38,46 % der zumutbaren Kosten, höchstens 192,30 €
+            const bkCents = this.kaerntenCents(monthlyRent);
+            const assessableBkCents = Math.min(bkCents, capBk);
+            const reasonableBkCents = this.kaerntenCents(this.kaerntenShare(reasonable, config.bkuShare));
+            const rawCents = Math.min(assessableBkCents - reasonableBkCents, this.kaerntenCents(config.maxBetriebskostenunterstuetzung));
+            const benefit = euro(Math.max(0, rawCents));
             const bku = {
-                ...base, assessableHousingCost: Math.round(assessableBk * 100) / 100, reasonableHousingCost: reasonableBk,
+                ...fed, reasonableHousingCost: euro(reasonableBkCents), eligibleArea, income, minorChildren: minors,
+                zumutbarPercent: income > 0 ? Math.round(reasonable / income * 1000) / 10 : 0,
+                assessableHousingCost: euro(assessableBkCents), betriebskosten: euro(bkCents),
                 kind: 'betriebskostenunterstuetzung',
-                warning: 'Betriebskostenunterstützung nach § 7 K-WBHG (Eigentum ohne Kredit): Die Heizkosten sind nur mit den hier angegebenen Betriebskosten erfasst; Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.'
+                warning: 'Betriebskostenunterstützung nach § 7 K-WBHG (Eigentum ohne Kredit): Förderrelevant sind die tatsächlichen Betriebs- und Heizkosten, höchstens 2,50 € je förderbarem m². Das Formular fragt die Heizkosten nicht (Feld „ohne Strom/Heizung“); fehlende Heizkosten senken den förderrelevanten Betriebskostenanteil, die Beihilfe ist eher zu niedrig. Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.'
             };
             if (benefit < config.minBenefit) {
                 return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 5 € wird nicht geleistet (§ 9 Abs. 7)' : 'Zumutbare Betriebskosten nicht niedriger als die förderrelevanten', ...bku };
@@ -661,20 +678,43 @@ const BenefitsCalculator = {
             return { eligible: true, amount: benefit, ...bku };
         }
 
-        // Hauptmietzins: ohne getrennte Aufstellung gilt bei Pauschalmiete 61,54 % der Miete (§ 6 Abs. 5); über 11,66 € je m² keine Beihilfe (Abs. 4)
-        const mainRent = Math.round(monthlyRent * config.pauschalHauptmietzinsShare * 100) / 100;
+        // Hauptmietzins und Betriebskosten: getrennte Angaben (Tests / amtliche Beispiele) oder Pauschalmiete 61,54 % (§ 6 Abs. 5)
+        let hmzCents, bkCents, pauschale;
+        if (params.hauptmietzins != null && params.betriebskosten != null) {
+            hmzCents = this.kaerntenCents(params.hauptmietzins);
+            bkCents = this.kaerntenCents(params.betriebskosten);
+            pauschale = false;
+        } else {
+            const rentCents = this.kaerntenCents(monthlyRent);
+            hmzCents = this.kaerntenCents(this.kaerntenShare(monthlyRent, config.pauschalHauptmietzinsShare));
+            bkCents = rentCents - hmzCents;
+            pauschale = true;
+        }
+        const mainRent = euro(hmzCents);
         const mainRentPerSqm = apartmentSize > 0 ? mainRent / apartmentSize : 0;
-        const assessable = eligibleArea * (config.wohnkostenfaktor + config.betriebskostenfaktor);
-        const raw = Math.min(assessable - reasonable, monthlyRent, config.maxBenefit);
-        const benefit = Math.round(Math.max(0, raw) * 100) / 100;
-        warnings.push('Nach K-WBHG und Wohnbeihilfeverordnung 2026 gerechnet. Angenommen: die Bruttomiete ist eine Pauschale, der Hauptmietzins ist 61,54 % davon (§ 6 Abs. 5); Heizkosten sind nicht erfasst; Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.');
+        // je Bestandteil der kleinere Wert aus tatsächlich und Höchstbetrag (BW18, BW491)
+        const assessableHmzCents = Math.min(hmzCents, capHmz);
+        const assessableBkCents = Math.min(bkCents, capBk);
+        const assessableCents = assessableHmzCents + assessableBkCents;
+        const rawCents = Math.min(assessableCents - this.kaerntenCents(reasonable), this.kaerntenCents(config.maxBenefit));
+        const benefit = euro(Math.max(0, rawCents));
+        const warnings = [
+            'Nach K-WBHG, Wohnbeihilfeverordnung 2026 und den Rechenbeispielen der Informationsbroschüre BW18 gerechnet: Förderrelevant ist je Bestandteil der kleinere Wert aus tatsächlichem Hauptmietzins bzw. Betriebs-/Heizkosten und 4,00 € bzw. 2,50 € je förderbarem m².'
+        ];
+        if (pauschale) {
+            warnings.push('Angenommen: die Bruttomiete ist eine Pauschale, der Hauptmietzins ist 61,54 % davon (§ 6 Abs. 5); weicht die tatsächliche Aufteilung ab, kann das Ergebnis abweichen.');
+        }
+        warnings.push('Das Formular fragt die Heizkosten nicht (Feld „ohne Strom/Heizung“); fehlende Heizkosten senken den förderrelevanten Betriebskostenanteil, die Beihilfe ist eher zu niedrig. Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.');
         if (minors > 0) {
-            warnings.push('Der Familienbonus Plus wird nicht zum Einkommen gezählt (Auslegung von § 5 Abs. 3 Z 1 lit. e).');
+            warnings.push('Der Familienbonus Plus zählt nicht zum Einkommen (§ 5 Abs. 3 Z 1 lit. e). Der Kinderabsetzbetrag (§ 33 Abs. 3 EStG, ebenfalls in lit. e genannt) wird nicht abgezogen (Auslegung; wörtlich denkbar, Beihilfe dann höher).');
         }
         const rentBase = {
-            assessableHousingCost: Math.round(assessable * 100) / 100, hauptmietzins: mainRent,
-            hauptmietzinsPerSqm: Math.round(mainRentPerSqm * 100) / 100, hauptmietzinsPerSqm3: mainRentPerSqm, kind: 'wohnbeihilfe', ...base,
-            warning: warnings.join(' ')
+            ...fed, reasonableHousingCost: reasonable, eligibleArea, income, minorChildren: minors,
+            zumutbarPercent: income > 0 ? Math.round(reasonable / income * 1000) / 10 : 0,
+            assessableHousingCost: euro(assessableCents), assessableHauptmietzins: euro(assessableHmzCents),
+            assessableBetriebskosten: euro(assessableBkCents), hauptmietzins: mainRent, betriebskosten: euro(bkCents),
+            hauptmietzinsPerSqm: Math.round(mainRentPerSqm * 100) / 100, hauptmietzinsPerSqm3: mainRentPerSqm,
+            kind: 'wohnbeihilfe', pauschalmiete: pauschale, warning: warnings.join(' ')
         };
         if (apartmentSize > 0 && mainRentPerSqm > config.maxRentPerSqm) {
             return {

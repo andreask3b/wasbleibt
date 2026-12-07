@@ -452,9 +452,11 @@
             "_sourceGesetz": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000951",
             "_sourceVerordnung": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html",
             "_sourceVerordnung2027": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html",
+            "_sourceBroschuere": "https://portal.ktn.gv.at/Forms/Download/BW18",
+            "_sourceFlyer": "https://portal.ktn.gv.at/Forms/Download/BW491",
             "_status": "teilweise verifiziert 2026",
             "_stand": "2026-12-07",
-            "_note": "Kärntner Wohnbeihilfegesetz (K-WBHG, LGBl. Nr. 82/2024 i.d.F. LGBl. Nr. 86/2025) § 6, § 7 und Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025, gültig 1.1.–31.12.2026; ab 1.1.2027 gilt die Verordnung 2027, LGBl. Nr. 79/2026). Beihilfe = förderrelevante Wohn- und Betriebskosten (Fläche × (4,00 € + 2,50 €); Fläche = tatsächliche, höchstens 50 m² + 10 m² je weitere Person, mindestens fiktiv 50 m²) − zumutbare Kosten (Einkommensteile 0 / 30 / 40 / 50 / 60 / 70 % nach Verordnung; Grenzbeträge +200 € je minderjährigem Kind), höchstens die tatsächlichen Kosten und 500 €; unter 5 € keine Leistung. Hauptmietzins über 11,66 € je m² (bei Pauschalmiete 61,54 % der Miete) schließt aus. Eigentum ohne Kredit: Betriebskostenunterstützung nach § 7 (38,46 % der zumutbaren Kosten, höchstens 192,30 €). Einkommen: Jahresnetto inkl. Sonderzahlungen ÷ 12, Familienbonus Plus nicht eingerechnet (Auslegung). Das Land bietet keinen Rechner. Nicht modelliert: Behinderung (+200 € Grenzbetrag), Heizkosten, Staatsbürgerschaft/Personenkreis, Einkommen aus AMS, Pension und Sozialhilfe, Alimente, andere Zuschüsse, Eigentum mit Kredit.",
+            "_note": "Kärntner Wohnbeihilfegesetz (K-WBHG, LGBl. Nr. 82/2024 i.d.F. LGBl. Nr. 86/2025) § 6, § 7 und Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025, gültig 1.1.–31.12.2026; die Umstellung auf die Verordnung 2027, LGBl. Nr. 79/2026, folgt im Jänner 2027). Förderrelevant je Bestandteil: min(tatsächlicher Hauptmietzins, 4,00 € × Fläche) + min(tatsächliche Betriebs-/Heizkosten, 2,50 € × Fläche); Fläche = tatsächliche, höchstens 50 m² + 10 m² je weitere Person, mindestens fiktiv 50 m². Beihilfe = förderrelevant − zumutbar (Einkommensteile 0 / 30 / 40 / 50 / 60 / 70 % nach Verordnung 2026, kaufmännisch auf Cent; Grenzbeträge +200 € je minderjährigem Kind), höchstens 500 €; unter 5 € keine Leistung. Hauptmietzins über 11,66 € je m² (bei Pauschalmiete 61,54 % der Miete) schließt aus. Eigentum ohne Kredit: Betriebskostenunterstützung nach § 7 (min(BK, 2,50 € × Fläche) − 38,46 % der zumutbaren Kosten, höchstens 192,30 €). Einkommen: Jahresnetto inkl. Sonderzahlungen ÷ 12, Familienbonus Plus nicht eingerechnet; Kinderabsetzbetrag (§ 33 Abs. 3, in lit. e genannt) nicht abgezogen (Auslegung; wörtlich denkbar, Beihilfe dann höher). Gegenprobe: fünf Rechenbeispiele der Informationsbroschüre BW18 und des Flyers BW491 (Stand Juli 2026; Beispiel 2 des Landes 254,10 €, Rechner 254,09 € wegen kaufmännischer Rundung von 9,108 €). Nicht modelliert: getrennte Angabe von Hauptmietzins und Betriebs-/Heizkosten (Formular: Pauschalmiete), Heizkosten (fehlen senkt den förderrelevanten Betriebskostenanteil, Beihilfe eher zu niedrig), Behinderung (+200 € Grenzbetrag), Staatsbürgerschaft/Personenkreis, Einkommen aus AMS, Pension und Sozialhilfe, Alimente, andere Zuschüsse, Eigentum mit Kredit (Produktidee: Feld „davon Betriebs-/Heizkosten“).",
             "name": "Kärnten",
             "wohnkostenfaktor": 4.0,
             "betriebskostenfaktor": 2.5,
@@ -487,7 +489,7 @@
                     {"pct": 70}
                 ]
             },
-            "_uiLabel": "K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft"
+            "_uiLabel": "K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Hauptmietzins-Anteil (61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft"
         },
         "burgenland": {
             "_source": "https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/",
@@ -1224,12 +1226,14 @@
             },
             "wohnbeihilfe": {
                 "status": "teilweise",
-                "label": "K-WBHG und Wohnbeihilfeverordnung 2026 belegt (kein Rechner des Landes); Hauptmietzins-Anteil (61,54 %), Familienbonus-Auslegung, Heizkosten, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft",
+                "label": "K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Hauptmietzins-Anteil (61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft",
                 "sources": [
                     "https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58",
                     "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000951",
                     "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html",
-                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html"
+                    "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html",
+                    "https://portal.ktn.gv.at/Forms/Download/BW18",
+                    "https://portal.ktn.gv.at/Forms/Download/BW491"
                 ],
                 "stand": "2026-12-07"
             },
