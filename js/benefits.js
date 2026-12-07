@@ -486,14 +486,15 @@ const BenefitsCalculator = {
      * (Förderungskredit / Annuität) und wird NICHT nachgebaut; die Mietzinsbeihilfe für nicht geförderte Mietwohnungen
      * ist eine Förderung von Land (80 %) und Gemeinde (20 %).
      * Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (Punkt 1), kaufmännisch auf volle € gerundet, unter 7 € keine Beihilfe (Punkt 6).
-     * anrechenbar = min(Wohnungsaufwand, Satz je m² × förderbare Nutzfläche) (Punkt 2); Satz höchstens 4 €/m², je Gemeinde bis 6 €/m².
+     * anrechenbar = min(Wohnungsaufwand × min(1, förderbare / tatsächliche Fläche), Satz je m² × förderbare Nutzfläche) (Punkt 2;
+     * bei größerer Wohnung anteilig, kleinere Wohnungen werden nicht hochgerechnet); Satz höchstens 4 €/m², je Gemeinde bis 6 €/m².
      * förderbare Nutzfläche: 1 Person 50 m² (unabhängig von der tatsächlichen Fläche), je weitere Person +20 m², höchstens 110 m²;
      * Wohnung über 110 m²: tatsächliche Fläche, bei 5 Personen höchstens 130 m², ab 6 Personen höchstens 150 m² (Punkt 2;
      * bis 4 Personen bleibt es bei 50/70/90/110 m², so rechnet auch der Beihilfenrechner des Landes).
      * zumutbar = Prozentsatz (Anlage, nach Personen im Haushalt und Familieneinkommen) × Familieneinkommen;
      * Prozentsatz: ab (1.200 + 100 × Personen) € je 5 € 0,1 % mehr, höchstens (24 − Personen) %; bei „Familie“ − 6 Prozentpunkte
      * bis 2.799,99 €, ab 2.800 € je angefangene 10 € Überschreitung 0,1 weniger (Punkt 1; 2.800 € = 1. Stufe nach dem Beihilfenrechner).
-     * AUSLEGUNGEN (siehe wohnbeihilfe.tyrol._note): Satz je Gemeinde nicht erfasst (Regelsatz 4 €/m²), Bruttomiete als Wohnungsaufwand,
+     * AUSLEGUNGEN (siehe wohnbeihilfe.tyrol._note): Satz je Gemeinde nicht erfasst (Höchstsatz der Richtlinie 4 €/m²), Bruttomiete als Wohnungsaufwand,
      * „Paar“ = verheiratet, Behinderungs-Minderung und Einkommen weiterer Personen ohne Familienbeihilfe nicht erfasst.
      */
     tirolPercent(config, persons, income) {
@@ -519,7 +520,8 @@ const BenefitsCalculator = {
 
         // Familieneinkommen: gesamtes Netto-Jahreseinkommen inkl. Sonderzahlungen ÷ 12 (Land Tirol, Wohnbeihilfe – Information):
         // Jahresbrutto ohne Familienbeihilfe − Werbungskosten (Sozialversicherung, ohne Pauschale) − Lohnsteuer (Punkt 4).
-        // Familienbonus Plus und AVAB/AEAB mindern die Lohnsteuer und erhöhen daher das Einkommen (Auslegung: wie vom Arbeitgeber berücksichtigt).
+        // Familienbonus Plus und AVAB/AEAB mindern die Lohnsteuer und erhöhen daher das Einkommen (Auslegung: wie vom Arbeitgeber berücksichtigt;
+        // ein erst über die Veranlagung erstatteter AVAB/AEAB steht nicht als einbehaltene Lohnsteuer am Lohnzettel, wird hier aber mitgezählt).
         const income = (params.annualNetMonthly ?? params.monthlyNetIncome) + (params.taxCreditsMonthly || 0);
         const persons = Math.max(1, householdSize);
 
@@ -546,15 +548,17 @@ const BenefitsCalculator = {
             eligibleArea = Math.min(apartmentSize, persons >= 6 ? as.largeFlat.from6Persons : as.largeFlat.from5Persons);
         }
 
-        // anrechenbarer Wohnungsaufwand: höchstens Satz je m² × förderbare Fläche, sonst der tatsächliche Aufwand
+        // anrechenbarer Wohnungsaufwand: Aufwand nur für die förderbare Fläche (bei größerer Wohnung anteilig),
+        // höchstens Satz je m² × förderbare Fläche; kleinere Wohnungen werden nicht hochgerechnet (Beihilfenrechner des Landes)
         const rate = params.tirolRatePerSqm ?? config.ratePerSqm;
-        const assessable = Math.min(monthlyRent, rate * eligibleArea);
+        const share = apartmentSize > 0 ? Math.min(1, eligibleArea / apartmentSize) : 1;
+        const assessable = Math.min(monthlyRent * share, rate * eligibleArea);
 
         const benefit = Math.round(Math.round((assessable - reasonable) * 100) / 100);
         const base = {
             assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
             zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: rate, ...fed,
-            warning: 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Regelsatz der Richtlinie); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.'
+            warning: 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Höchstsatz der Richtlinie, in 207 von 280 Gemeinden; in 55 Gemeinden niedriger, in 18 höher); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.'
         };
         if (benefit < config.minBenefit) {
             return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € (Richtlinie Mietzins- und Annuitätenbeihilfe, Punkt 6)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', ...base };
