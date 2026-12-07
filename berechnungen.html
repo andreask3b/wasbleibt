@@ -999,12 +999,15 @@
                     (rückwirkend ab 1.1.2026 in Kraft, sie löst die bisherige Richtlinie ab) ist ein Rechenverfahren: Beihilfe = <strong>anrechenbarer</strong> − <strong>zumutbarer</strong> Wohnungsaufwand (§ 10 Abs. 2),
                     höchstens €5 je anrechenbarem m² und €250 im Monat (§ 10 Abs. 4). Beträge bis €10 im Monat werden nicht gewährt (§ 10 Abs. 3), €10,01 schon.
                     Als <strong>anrechenbarer Wohnungsaufwand</strong> zählt bei Mietwohnungen nach dem Mietrechtsgesetz nur der Hauptmietzins ohne Umsatzsteuer und <strong>ohne Betriebskosten</strong> (§ 9 Abs. 2),
-                    höchstens der Burgenländische <strong>Richtwert</strong> von €6,15 je m² (seit 1.4.2026, Statistik Austria) mal Nutzfläche; der Teil darüber bleibt unberücksichtigt (§ 10 Abs. 1).
+                    höchstens der Burgenländische <strong>Richtwert</strong> von €6,15 je m² (seit 1.4.2026, Statistik Austria; vom 1.1. bis 31.3.2026 noch €6,09) mal Nutzfläche; der Teil darüber bleibt unberücksichtigt (§ 10 Abs. 1).
                     Die <strong>anrechenbare Fläche</strong> (§ 10 Abs. 5) beträgt 50 m² für einen Erwachsenen und 70 m² für mehr als einen Erwachsenen, dazu 10 m² je Kind, höchstens die tatsächliche Wohnungsgröße und 100 m².
-                    Alleinerziehende haben keine Sonderfläche. Eine größere Wohnung wird nicht anteilig gekürzt; es gilt der Deckel von €5 je anrechenbarem m².
+                    Alleinerziehende haben keine Sonderfläche. Ist die Wohnung größer als diese Fläche, wird der anrechenbare Aufwand auf die anrechenbare Fläche begrenzt: <strong>anrechenbar = min(Hauptmietzins je m², Richtwert) × anrechenbare Fläche</strong>
+                    (Landesseite unter „Förderbetrachtungsbestandteile“; die Landesseite vom 24.10.2021 zur Vorgängerregelung mit derselben Flächenregel: „Im Falle der Überschreitung der angemessenen Nutzfläche wird die Wohnbeihilfe auf Basis der gesetzmäßigen Nutzfläche berechnet.“).
+                    Der Deckel von €5 je anrechenbarem m² und €250 bleibt.
                     Der <strong>zumutbare Wohnungsaufwand</strong> steht in Anlage 1 der Richtlinie: Er hängt von der Zahl der Personen im Haushalt und von der Bemessungsgrundlage des Haushalts geteilt durch 12 ab (Haushaltsgrenzen, nicht je Person).
                     Die Tabelle gilt in Stufen von €36; unter €1.230 ist kein Aufwand zumutbar, ab dem mit 20 % markierten Feld gelten 20 % der Bemessungsgrundlage.
-                    Der Betrag sinkt um 30 % bei mindestens 3 Kindern mit Familienbeihilfe, einem behinderten Kind oder einer Erwerbsminderung ab 55 % (§ 10 Abs. 7; Behinderung wird hier nicht erfasst). Für mehr als 6 Personen gilt die Spalte für 6 Personen mit einer um €73 je weiterer Person gekürzten Bemessungsgrundlage.
+                    Das ergibt einen Sprung: 1 Person bis €1.805,99 zumutbar €218, ab €1.806 dann 20 % = €361,20 (wirkt praktisch wie eine Einkommensgrenze, weil der anrechenbare Aufwand höchstens €307,50 beträgt).
+                    Der Betrag sinkt um 30 % bei mindestens 3 Kindern, für die Familienbeihilfe bezogen wird, einem behinderten Kind oder einer Erwerbsminderung ab 55 % (§ 10 Abs. 7; Behinderung wird hier nicht erfasst, der Rechner zählt alle eingegebenen Kinder). Für mehr als 6 Personen gilt die Spalte für 6 Personen mit einer um €73 je weiterer Person gekürzten Bemessungsgrundlage.
                     Keine Wohnbeihilfe gibt es bei Anspruch auf Sozialunterstützung (§ 4 Abs. 3, § 5 Abs. 1 lit. c; siehe <a href="#sozialhilfe">Sozialhilfe</a>), für Eigentum und ohne Einkünfte in Österreich.</p>
                 <div class="table-wrapper">
                     <table class="calc-table">
@@ -1291,6 +1294,7 @@
                             <tr>
                                 <th>Haushalt</th>
                                 <th>Größte anrechenbare Fläche</th>
+                                <th>Höchstens anrechenbarer Aufwand (Richtwert × Fläche)</th>
                                 <th>Höchste Beihilfe (5 € je m², höchstens 250 €)</th>
                             </tr>
                         </thead>
@@ -1298,31 +1302,37 @@
                             <tr>
                                 <td>1 Erwachsener</td>
                                 <td>50 m²</td>
+                                <td>€307,50</td>
                                 <td>€250</td>
                             </tr>
                             <tr>
                                 <td>1 Erwachsener und 1 Kind</td>
                                 <td>60 m²</td>
+                                <td>€369,00</td>
                                 <td>€250</td>
                             </tr>
                             <tr>
                                 <td>1 Erwachsener und 2 Kinder</td>
                                 <td>70 m²</td>
+                                <td>€430,50</td>
                                 <td>€250</td>
                             </tr>
                             <tr>
                                 <td>2 Erwachsene</td>
                                 <td>70 m²</td>
+                                <td>€430,50</td>
                                 <td>€250</td>
                             </tr>
                             <tr>
                                 <td>2 Erwachsene und 1 Kind</td>
                                 <td>80 m²</td>
+                                <td>€492,00</td>
                                 <td>€250</td>
                             </tr>
                             <tr>
                                 <td>2 Erwachsene und 3 Kinder</td>
                                 <td>100 m²</td>
+                                <td>€615,00</td>
                                 <td>€250</td>
                             </tr>
                         </tbody>
@@ -1332,13 +1342,13 @@
                     <strong>Auslegungen und Grenzen des Rechners:</strong> (1) Das Land veröffentlicht <strong>weder einen Wohnbeihilfe-Rechner noch amtliche Rechenbeispiele</strong>; es gibt daher keine Gegenprobe mit Landeswerten. Die Berechnung folgt dem Text der Richtlinie (Anlage 1 aus dem PDF übernommen)
                     und wurde unabhängig nachgerechnet. Die alte Einkommenstabelle 2431_Tab_Wohnbeihilfe (25 %, Stufen ab 773 €) ist überholt und wird nicht verwendet.
                     (2) Hauptmietzins: Unser Formular fragt die Bruttomiete inklusive Betriebskosten; die Richtlinie rechnet nur mit dem Hauptmietzins ohne Umsatzsteuer. Ohne getrennte Aufstellung zieht der Rechner Betriebskosten von €1,908 je m² Wohnfläche ab
-                    (Durchschnitt der Hauptmietwohnungen im Burgenland, Statistik Austria, Mikrozensus 2025, inkl. Umsatzsteuer) und teilt den Rest durch 1,10 (10 % Umsatzsteuer). Das wird hier angenommen. Bei 50 m² steigt die Beihilfe daher ab einer Bruttomiete von €434 nicht mehr
-                    (Richtwertgrenze €307,50); die genauen Beträge stehen auf der Mietvorschreibung (Beilage B zum Antrag).
-                    (3) Richtwertgrenze: Richtwert mal tatsächlicher Nutzfläche, ohne Zu- und Abschläge (Auslegung von § 10 Abs. 1). Ohne Wohnungsgröße gilt die anrechenbare Fläche.
+                    (Durchschnitt der Hauptmietwohnungen im Burgenland, Statistik Austria, Mikrozensus 2025, inkl. Umsatzsteuer) und teilt den Rest durch 1,10 (10 % Umsatzsteuer). Das wird hier angenommen. Private Vermieter als Kleinunternehmer verrechnen oft keine Umsatzsteuer; dann ist die Division durch 1,10 rund 9 % zu niedrig und die Beihilfe eher zu niedrig.
+                    Bei 50 m² steigt die Beihilfe daher ab einer Bruttomiete von €434 nicht mehr (Richtwertgrenze €307,50); die genauen Beträge stehen auf der Mietvorschreibung (Beilage B zum Antrag).
+                    (3) Richtwert ohne Zu- und Abschläge. Ist die Wohnungsgröße nicht angegeben, gilt min(Hauptmietzins, Richtwert × anrechenbare Fläche).
                     (4) Einkommen: Nettoeinkommen im Sinn des Transparenzdatenbankgesetzes (Einkommen nach EStG abzüglich der geschuldeten Einkommensteuer), hier Jahresnetto inklusive Sonderzahlungen geteilt durch 12 nach Absetzbeträgen; die Werbungskostenpauschale wird nicht gesondert abgezogen
                     (Abweichung höchstens wenige Euro). Familienbeihilfe zählt nicht. Das Land liest die Daten aus der Transparenzdatenbank (letztes verfügbares Jahr, höchstens zwei Jahre alt), der Rechner nimmt das eingegebene Einkommen. Arbeitslosengeld, Pension und Unterhalt zählen laut Richtlinie, werden aber nicht gesondert abgefragt.
-                    (5) Genossenschaftswohnungen (WGG): Hier zählt nur der Finanzierungsanteil des Entgelts (Darlehen, Eigenmittel, Erhaltungskosten, § 9 Abs. 1). Der Rechner behandelt sie wie Mietwohnungen; die Beihilfe ist dort eher zu hoch.
-                    (6) Das Feld „Kinder“ zählt für Fläche und Haushaltsgröße; „minderjährig“ = unter 18, volljährige Kinder zählen als Erwachsene.
+                    (5) Genossenschaftswohnungen (WGG): Hier zählt nur der Finanzierungsanteil (Beilage A: Tilgung und Verzinsung der Darlehen und Eigenmittel sowie Erhaltungskosten, § 9 Abs. 1). Bei ausfinanzierten Wohnungen bleibt oft nur der Erhaltungs- und Verbesserungsbeitrag, die Beihilfe kann dann deutlich niedriger oder 0 sein. Der Rechner behandelt sie wie Mietwohnungen.
+                    (6) Das Feld „Kinder“ zählt für Fläche und Haushaltsgröße; „minderjährig“ = unter 18, volljährige Kinder zählen als Erwachsene. Die −30 % nach § 10 Abs. 7 lit. a gelten nur für Kinder, für die Familienbeihilfe bezogen wird; der Rechner zählt alle eingegebenen Kinder (bei einem Kind ab 25 ohne Familienbeihilfe kann die Kürzung daher zu Unrecht greifen).
                     Nicht geprüft: Staatsbürgerschaft (oder Gleichstellung), zwei Jahre Hauptwohnsitz in Österreich, Mietvertragsdauer (mindestens 3 Jahre), Einliegerwohnung und Mietvertrag mit nahestehenden Personen, anderes Wohnobjekt im Eigentum, Behinderung (−30 % beim zumutbaren Aufwand),
                     Studierende, Mietrückstand, zwei Jahre alte Transparenzdaten. Die Zuerkennung gilt grundsätzlich ein Jahr; ein Rechtsanspruch besteht nicht (§ 4 Abs. 4), die Mittel sind begrenzt (§ 4 Abs. 5).
                 </p>
@@ -1847,7 +1857,7 @@
                             <tr id="land-burgenland">
                                 <td>Burgenland</td>
                                 <td>belegt <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001445" target="_blank" rel="noopener">[2]</a> <a href="https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/" target="_blank" rel="noopener">[3]</a></td>
-                                <td><strong>Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, Deckel) belegt, keine Rechenbeispiele des Landes; Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale 1,908 €/m², 10 % USt), Genossenschaftswohnungen, Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft</strong> <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">[1]</a> <a href="https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001187" target="_blank" rel="noopener">[3]</a> <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">[4]</a> <a href="https://www.statistik.at/fileadmin/pages/351/ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods" target="_blank" rel="noopener">[5]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">[6]</a></td>
+                                <td><strong>Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, anrechenbare Fläche, Deckel) belegt, keine Rechenbeispiele des Landes; Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale 1,908 €/m², 10 % USt), Genossenschaftswohnungen (oft nur EVB), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft</strong> <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">[1]</a> <a href="https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001187" target="_blank" rel="noopener">[3]</a> <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">[4]</a> <a href="https://www.statistik.at/fileadmin/pages/351/ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods" target="_blank" rel="noopener">[5]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">[6]</a></td>
                                 <td><strong>Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20000713" target="_blank" rel="noopener">[2]</a></td>
                                 <td>07.12.2026</td>
                             </tr>
@@ -1856,7 +1866,7 @@
                                 <td>belegt <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000380" target="_blank" rel="noopener">[2]</a></td>
                                 <td><strong>K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Hauptmietzins-Anteil (61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft</strong> <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000951" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html" target="_blank" rel="noopener">[3]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html" target="_blank" rel="noopener">[4]</a> <a href="https://portal.ktn.gv.at/Forms/Download/BW18" target="_blank" rel="noopener">[5]</a> <a href="https://portal.ktn.gv.at/Forms/Download/BW491" target="_blank" rel="noopener">[6]</a></td>
                                 <td><strong>Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ktn.gv.at/kinderstipendium" target="_blank" rel="noopener">[1]</a></td>
-                                <td>02.12.2026</td>
+                                <td>07.12.2026</td>
                             </tr>
                             <tr id="land-lowerAustria">
                                 <td>Niederösterreich</td>

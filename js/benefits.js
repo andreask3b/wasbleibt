@@ -732,10 +732,11 @@ const BenefitsCalculator = {
     /**
      * Burgenland: Wohnbeihilfe nach Bgld. WFG 2018 § 18 und der Richtlinie für die Gewährung von Wohnbeihilfen (rückwirkend ab 1.1.2026).
      * Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 10 Abs. 2), höchstens 5 € je anrechenbarem m² und 250 € (Abs. 4); bis 10 € nichts (Abs. 3).
-     * Anrechenbar (§ 9 Abs. 2, Mietwohnung ohne WGG): Hauptmietzins ohne USt, ohne Betriebskosten, höchstens Richtwert (6,15 €/m²) × Nutzfläche (§ 10 Abs. 1).
-     * Fläche (§ 10 Abs. 5): 50 m² (1 Erwachsener) / 70 m² (mehr), +10 m² je Kind, höchstens tatsächliche Größe und 100 m².
-     * Zumutbar: Anlage 1 (Personen × Bemessungsgrundlage ÷ 12, Stufen 36 €; „*“ = 20 % der Bemessungsgrundlage), −30 % (§ 10 Abs. 7).
-     * AUSLEGUNGEN (siehe wohnbeihilfe.burgenland._note): Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale, 10 % USt), Richtwert × tatsächliche Fläche,
+     * Anrechenbar (§ 9 Abs. 2, Mietwohnung ohne WGG): Hauptmietzins ohne USt, ohne Betriebskosten, höchstens Richtwert (6,15 €/m²).
+     * Ist die Wohnung größer als die anrechenbare Fläche (§ 10 Abs. 5: 50/70 m² + 10 m² je Kind, höchstens tatsächlich und 100 m²),
+     * gilt anrechenbar = min(Hauptmietzins / Nutzfläche, Richtwert) × anrechenbare Fläche (Landesseite; Vorgängerregelung 2021: „gesetzmäßige Nutzfläche“).
+     * Zumutbar: Anlage 1 (Personen × Bemessungsgrundlage ÷ 12, Stufen 36 €; „*“ = 20 % der Bemessungsgrundlage), −30 % (§ 10 Abs. 7, Kinder mit Familienbeihilfe).
+     * AUSLEGUNGEN (siehe wohnbeihilfe.burgenland._note): Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale, 10 % USt; Kleinunternehmer oft ohne USt),
      * Genossenschaftswohnungen (WGG) wie Mietwohnungen, Einkommen = Jahresnetto ÷ 12 nach Absetzbeträgen.
      */
     burgenlandZumutbarCents(config, income, persons, reduced) {
@@ -798,20 +799,27 @@ const BenefitsCalculator = {
             hmzCents = Math.floor((grossHmz * 100 / (100 + config.ust * 100)) + 0.5 + 1e-9);
             pauschale = true;
         }
-        const richtwertCents = this.kaerntenCents(config.richtwertPerSqm * sizeForRent);
-        const assessableCents = Math.min(hmzCents, richtwertCents);
+        // F1: anrechenbar = min(HMZ / Nutzfläche, Richtwert) × anrechenbare Fläche; ohne bekannte Größe wie bisher min(HMZ, Richtwert × Fläche)
+        const richtwertCents = this.kaerntenCents(config.richtwertPerSqm * area);
+        let assessableCents;
+        if (apartmentSize > 0) {
+            const cappedCents = Math.min(hmzCents, this.kaerntenCents(config.richtwertPerSqm * apartmentSize));
+            assessableCents = this.kaerntenCents((cappedCents / 100) * area / apartmentSize);
+        } else {
+            assessableCents = Math.min(hmzCents, richtwertCents);
+        }
         const reduced = (ages.length > 0 ? ages.length : numChildren) >= 3;
         const reasonableCents = this.burgenlandZumutbarCents(config, income, persons, reduced);
         const capCents = Math.min(this.kaerntenCents(config.maxBenefitPerSqm * area), this.kaerntenCents(config.maxBenefit));
         const rawCents = assessableCents - reasonableCents;
         const benefitCents = Math.max(0, Math.min(rawCents, capCents));
         const warnings = [
-            'Nach Bgld. WFG 2018 § 18 und der Wohnbeihilferichtlinie 2026 gerechnet (Anlage 1, Richtwert, Deckel); das Land veröffentlicht keinen Rechner und keine Rechenbeispiele. Anrechenbar ist nur der Hauptmietzins ohne Umsatzsteuer und ohne Betriebskosten, höchstens der Richtwert (6,15 €/m²) mal Nutzfläche.'
+            'Nach Bgld. WFG 2018 § 18 und der Wohnbeihilferichtlinie 2026 gerechnet (Anlage 1, Richtwert, anrechenbare Fläche, Deckel); das Land veröffentlicht keinen Rechner und keine Rechenbeispiele. Anrechenbar ist nur der Hauptmietzins ohne Umsatzsteuer und ohne Betriebskosten, höchstens der Richtwert (6,15 €/m²); ist die Wohnung größer als die anrechenbare Fläche, zählt min(Hauptmietzins je m², Richtwert) mal anrechenbare Fläche.'
         ];
         if (pauschale) {
-            warnings.push('Angenommen: Das Formular fragt die Bruttomiete inklusive Betriebskosten; die Betriebskosten werden mit 1,908 € je m² (Statistik Austria, Burgenland) abgezogen und der Rest durch 1,10 (10 % Umsatzsteuer) geteilt. Die Mietvorschreibung (Beilage B) kann abweichen.');
+            warnings.push('Angenommen: Das Formular fragt die Bruttomiete inklusive Betriebskosten; die Betriebskosten werden mit 1,908 € je m² (Statistik Austria, Burgenland) abgezogen und der Rest durch 1,10 (10 % Umsatzsteuer) geteilt. Private Vermieter als Kleinunternehmer verrechnen oft keine Umsatzsteuer; die Beihilfe ist dann eher zu niedrig. Die Mietvorschreibung (Beilage B) kann abweichen.');
         }
-        warnings.push('Für Genossenschaftswohnungen (WGG) zählt nur der Finanzierungsanteil des Wohnungsaufwands (§ 9 Abs. 1); der Rechner behandelt sie wie Mietwohnungen, die Beihilfe ist dort eher zu hoch. Das Land liest das Einkommen aus der Transparenzdatenbank (letztes verfügbares Jahr). Staatsbürgerschaft, zwei Jahre Hauptwohnsitz, Mietvertragsdauer, Behinderung (−30 % bei zumutbarem Aufwand), Unterhalt und Mietrückstand prüft der Rechner nicht.');
+        warnings.push('Bei Genossenschaftswohnungen zählt nur der Finanzierungsanteil (Beilage A); bei ausfinanzierten Wohnungen oft nur der Erhaltungsbeitrag, die Beihilfe kann dann deutlich niedriger oder 0 sein. Der Rechner behandelt sie wie Mietwohnungen. Das Land liest das Einkommen aus der Transparenzdatenbank (letztes verfügbares Jahr). Staatsbürgerschaft, zwei Jahre Hauptwohnsitz, Mietvertragsdauer, Behinderung und die −30 % nur für Kinder mit Familienbeihilfe, Unterhalt und Mietrückstand prüft der Rechner nicht.');
         const base = {
             ...fed, reasonableHousingCost: euro(reasonableCents), eligibleArea: area, income, persons, minorChildren: minors,
             zumutbarPercent: income > 0 ? Math.round(reasonableCents / 100 / income * 1000) / 10 : 0,

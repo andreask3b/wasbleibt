@@ -1909,23 +1909,56 @@ test('Burgenland Wohnbeihilfe: Rechenbeispiele von Hand (anrechenbar − zumutba
     assert.equal(d.amount, 166);
     // E: 2 Erwachsene, Einkommen 1.900 (Stufe 1878, 2 Pers.: *): 20 % = 380; 400 − 380 = 20
     assert.equal(bg({ householdSize: 2, numAdults: 2, familyStatus: 'married', apartmentSize: 70, hauptmietzins: 400, annualNetMonthly: 1900 }).amount, 20);
-    // F: Richtwertgrenze: 60 m², HMZ 500 → min(500, 6,15 × 60 = 369,00); Fläche 50 (1 Erwachsener); Einkommen 1.700 (Stufe 1698: 153): 369 − 153 = 216
+    // F: 60 m², HMZ 500, Fläche 50 (1 Erwachsener): min(500/60, 6,15) × 50 = 307,50; Einkommen 1.700 (Stufe 1698: 153): 307,50 − 153 = 154,50
     const f = bg({ apartmentSize: 60, hauptmietzins: 500, annualNetMonthly: 1700 });
-    assert.equal(f.richtwertCap, 369);
-    assert.equal(f.assessableHousingCost, 369);
+    assert.equal(f.richtwertCap, 307.5);
+    assert.equal(f.assessableHousingCost, 307.5);
     assert.equal(f.eligibleArea, 50);
-    assert.equal(f.amount, 216);
+    assert.equal(f.amount, 154.5);
     // G: kleine Wohnung 40 m²: Fläche 40, Richtwertgrenze 246,00, Deckel 5 × 40 = 200; HMZ 250, Einkommen 1.400 (Stufe 1374: 14): 246 − 14 = 232 → 200
     const g = bg({ apartmentSize: 40, hauptmietzins: 250, annualNetMonthly: 1400 });
     assert.equal(g.eligibleArea, 40);
     assert.equal(g.richtwertCap, 246);
     assert.equal(g.benefitCap, 200);
     assert.equal(g.amount, 200);
-    // H: große Wohnung (90 m², 1 Erwachsener) wird nicht anteilig gekürzt: Fläche 50 (Deckel 250), Richtwertgrenze 6,15 × 90 = 553,50
+    // H: große Wohnung 90 m², 1 Erwachsener: min(700/90, 6,15) × 50 = 307,50 − 153 = 154,50
     const h = bg({ apartmentSize: 90, hauptmietzins: 700, annualNetMonthly: 1700 });
     assert.equal(h.eligibleArea, 50);
-    assert.equal(h.assessableHousingCost, 553.5);
-    assert.equal(h.amount, 250);
+    assert.equal(h.assessableHousingCost, 307.5);
+    assert.equal(h.amount, 154.5);
+});
+
+test('Burgenland Wohnbeihilfe: große Wohnungen auf die anrechenbare Fläche begrenzt (F1, Reviewer-Belege)', () => {
+    // 1 Erw., 78 m² (Ø Bgld), Bruttomiete 597 (Ø 7,654 €/m²), 1.700 € → 108,18
+    const a = bg({ apartmentSize: 78, hauptmietzins: undefined, betriebskosten: undefined, monthlyRent: 597, annualNetMonthly: 1700 });
+    assert.equal(a.eligibleArea, 50);
+    assert.equal(a.amount, 108.18);
+    // 2 Erw., 90 m², HMZ 540, 1.900 € → 40,00
+    const b = bg({ householdSize: 2, numAdults: 2, familyStatus: 'married', apartmentSize: 90, hauptmietzins: 540, annualNetMonthly: 1900 });
+    assert.equal(b.eligibleArea, 70);
+    assert.equal(b.assessableHousingCost, 420);
+    assert.equal(b.reasonableHousingCost, 380);
+    assert.equal(b.amount, 40);
+    // 60 m² / HMZ 500 / 1.700 → 154,50 (gleich Test F)
+    assert.equal(bg({ apartmentSize: 60, hauptmietzins: 500, annualNetMonthly: 1700 }).amount, 154.5);
+    // weitere Belege des Reviewers
+    const c = bg({ apartmentSize: 80, hauptmietzins: 480, annualNetMonthly: 1770 });
+    assert.equal(c.assessableHousingCost, 300);
+    assert.equal(c.reasonableHousingCost, 218);
+    assert.equal(c.amount, 82);
+    const d = bg({ householdSize: 2, numAdults: 1, numChildren: 1, childrenAges: [6], apartmentSize: 75, hauptmietzins: undefined, betriebskosten: undefined, monthlyRent: 650, annualNetMonthly: 1750 });
+    assert.equal(d.eligibleArea, 60);
+    assert.equal(d.amount, 231.66);
+    const e = bg({ apartmentSize: 100, hauptmietzins: 650, annualNetMonthly: 1806 });
+    assert.equal(e.amount, 0);
+    assert.equal(e.eligible, false);
+    // Wohnung nicht größer als die anrechenbare Fläche: keine Kürzung (50 m², HMZ 300 bleibt 300)
+    assert.equal(bg({ apartmentSize: 50, hauptmietzins: 300, annualNetMonthly: 1500 }).assessableHousingCost, 300);
+    // ohne Wohnungsgröße: min(HMZ, Richtwert × anrechenbare Fläche)
+    const none = bg({ apartmentSize: 0, hauptmietzins: 500, annualNetMonthly: 1700 });
+    assert.equal(none.eligibleArea, 50);
+    assert.equal(none.assessableHousingCost, 307.5);
+    assert.equal(none.amount, 154.5);
 });
 
 test('Burgenland Wohnbeihilfe: Fläche 50 / 70 m² + 10 je Kind, höchstens tatsächlich und 100 m²; Alleinerziehende ohne Sonderfläche; volljährige Kinder zählen als Erwachsene', () => {
@@ -2049,9 +2082,12 @@ test('berechnungen.html: Burgenland-Wohnbeihilfe mit Quellen, Stand, Tabelle aus
     for (const k of ['_source', '_sourceRichtlinie', '_sourceGesetz', '_sourceRichtwert', '_sourceBetriebskosten']) assert.ok(block.includes(c[k].replace(/&/g, '&amp;')), `Quelle ${k}`);
     assert.ok(text.includes('Stand 07.12.2026'));
     for (const re of [/Wohnbauförderungsgesetz 2018/, /Wohnbeihilferichtlinie 2026/, /rückwirkend ab 1\.1\.2026/, /löst die bisherige Richtlinie ab/, /ohne Betriebskosten/, /Richtwert von €6,15 je m²/,
-        /Haushaltsgrenzen, nicht je Person/, /Alleinerziehende haben keine Sonderfläche/, /nicht anteilig gekürzt/, /Beträge bis €10 im Monat werden nicht gewährt/, /€10,01 schon/,
-        /weder einen Wohnbeihilfe-Rechner noch amtliche Rechenbeispiele/, /€1,908 je m²/, /10 % Umsatzsteuer/, /ab einer Bruttomiete von €434/, /Genossenschaftswohnungen/, /Transparenzdatenbank/,
-        /Staatsbürgerschaft/, /Behinderung/, /Mietvertragsdauer/, /Sozialunterstützung/, /73 je weiterer Person/, /Sozialhilfe/, /überholt/]) assert.match(text, re);
+        /Haushaltsgrenzen, nicht je Person/, /Alleinerziehende haben keine Sonderfläche/, /min\(Hauptmietzins je m², Richtwert\) × anrechenbare Fläche/, /gesetzmäßigen Nutzfläche/, /Förderbetrachtungsbestandteile/,
+        /Beträge bis €10 im Monat werden nicht gewährt/, /€10,01 schon/,
+        /weder einen Wohnbeihilfe-Rechner noch amtliche Rechenbeispiele/, /€1,908 je m²/, /10 % Umsatzsteuer/, /Kleinunternehmer/, /ab einer Bruttomiete von €434/, /ausfinanzierten Wohnungen/, /Genossenschaftswohnungen/, /Transparenzdatenbank/,
+        /Staatsbürgerschaft/, /Behinderung/, /Mietvertragsdauer/, /Sozialunterstützung/, /73 je weiterer Person/, /Sozialhilfe/, /überholt/,
+        /€1\.805,99/, /€361,20/, /Familienbeihilfe bezogen wird/, /31\.3\.2026 noch €6,09/, /Höchstens anrechenbarer Aufwand/]) assert.match(text, re);
+    assert.ok(!/nicht anteilig gekürzt/.test(text), 'alte Aussage „nicht anteilig gekürzt“ steht noch im Burgenland-Abschnitt');
     // Tabelle Anlage 1 = Code: jede Zeile
     const cellTxt = (v) => v === '*' ? '20 %' : v === 0 ? '–' : euro(v).replace(/,00$/, '').replace('€', '€');
     const eu0 = (v) => '€' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
