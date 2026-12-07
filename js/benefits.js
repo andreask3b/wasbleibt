@@ -343,6 +343,59 @@ const BenefitsCalculator = {
     /**
      * Calculate Wohnbeihilfe for other federal states (generic)
      */
+    /**
+     * Oberösterreich: Wohnbeihilfe nach Oö. WFG 1993 §§ 23–25 und Oö. Wohnbeihilfen-Verordnung 2012
+     * (idF LGBl. Nr. 79/2025, gültig für Bewilligungen mit Laufzeitbeginn 2026).
+     * Wohnbeihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 2 Abs. 1 VO).
+     * zumutbar = Haushaltseinkommen/Monat − (Summe Gewichtungsfaktoren × 580 € + Teuerungsfreibetrag 100 €) (§ 4 VO).
+     * anrechenbar = Wohnungsaufwand, höchstens 3,70 €/m² für die angemessene Nutzfläche (45 m² + 15 m² je weitere Person;
+     * ist die tatsächliche Fläche kleiner, diese) (§ 3 Abs. 3 VO). Höchstens 300 €, unter 7 € keine Auszahlung (§ 2 VO).
+     * Nicht modelliert: Pensionsbonus (+1 €/m²), Behinderten-Zuschläge (+0,5), Studierende/Lehrlinge,
+     * Unterhaltsanrechnung, 7/8-€-Grenze für nicht geförderte Neuvermietungen (braucht Hauptmietzins ohne BK).
+     */
+    calculateWohnbeihilfeOOE(params) {
+        const { householdSize, monthlyRent, apartmentSize, housingType } = params;
+        const config = this.getWohnbeihilfeConfig('upperAustria');
+        const fed = { federalState: 'upperAustria', federalStateName: 'Oberösterreich' };
+        if (!config || !config.weightingFactors) return { eligible: false, amount: 0, reason: 'Keine Daten für Oberösterreich', ...fed };
+        if (housingType && housingType !== 'rent') {
+            return { eligible: false, amount: 0, reason: 'Keine Wohnbeihilfe für Eigentumswohnungen oder Eigenheime', ...fed };
+        }
+
+        // Haushaltseinkommen = Jahresnetto inkl. Sonderzahlungen / 12 (§ 2 Z 11, 12 Oö. WFG 1993; Land OÖ: "Sonderzahlungen sind einzurechnen")
+        const income = params.annualNetMonthly ?? params.monthlyNetIncome;
+
+        // § 23 Abs. 4 Oö. WFG 1993: Einkommen über der Geringfügigkeitsgrenze im Haushalt erforderlich
+        if (income <= config.geringfuegigkeitsgrenze) {
+            return { eligible: false, amount: 0, reason: 'Kein Einkommen über der Geringfügigkeitsgrenze (§ 23 Abs. 4 Oö. WFG 1993)', income, ...fed };
+        }
+
+        const members = Math.max(1, householdSize);
+        const wf = config.weightingFactors;
+        const weight = (members === 1 ? wf.one : wf.two) + Math.max(0, members - 2) * wf.further;
+        const weightedIncome = weight * config.sockelbetrag + config.teuerungsfreibetrag;
+        const reasonable = Math.max(0, income - weightedIncome);
+
+        const appropriateSize = config.appropriateSize.first + (members - 1) * config.appropriateSize.further;
+        const size = apartmentSize > 0 ? Math.min(apartmentSize, appropriateSize) : appropriateSize;
+        const maxAssessable = size * config.maxRatePerSqm;
+        const assessable = Math.min(monthlyRent, maxAssessable);
+
+        let benefit = Math.round((assessable - reasonable) * 100) / 100;
+        benefit = Math.min(benefit, config.maxBenefit);
+        // Höchsteinkommen (Obergrenze) ergibt sich, wenn die Differenz unter dem Mindestbetrag liegt
+        const incomeLimit = weightedIncome + maxAssessable - config.minBenefit;
+        if (benefit < config.minBenefit) {
+            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € (§ 2 Abs. 2 Oö. WBH-VO)' : 'Zumutbarer Wohnungsaufwand höher als anrechenbarer',
+                assessableHousingCost: assessable, reasonableHousingCost: reasonable, weightedIncome, appropriateSize, incomeLimit, ...fed };
+        }
+        return {
+            eligible: true, amount: benefit,
+            assessableHousingCost: assessable, reasonableHousingCost: reasonable, weightedIncome, appropriateSize, incomeLimit,
+            maxBenefit: config.maxBenefit, ...fed
+        };
+    },
+
     calculateWohnbeihilfeGeneric(params, state) {
         const { householdSize, numChildren, monthlyNetIncome, monthlyRent, apartmentSize } = params;
 
@@ -704,12 +757,15 @@ const BenefitsCalculator = {
                 householdSize, numAdults, numChildren, childrenAges: childrenAges || [],
                 monthlyNetIncome: householdNetIncome, monthlyRent, apartmentSize,
                 annualIncomeMonthly,
+                annualNetMonthly: situation.annualNetHousehold != null ? situation.annualNetHousehold / 12 : undefined,
+                housingType: situation.housingType,
                 familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
             };
 
             switch (federalState) {
                 case 'vienna': wohnbeihilfe = this.calculateWohnbeihilfeVienna(wohnParams); break;
                 case 'steiermark': wohnbeihilfe = this.calculateWohnbeihilfeSteiermark(wohnParams); break;
+                case 'upperAustria': wohnbeihilfe = this.calculateWohnbeihilfeOOE(wohnParams); break;
                 default: wohnbeihilfe = this.calculateWohnbeihilfeGeneric(wohnParams, federalState); break;
             }
         }

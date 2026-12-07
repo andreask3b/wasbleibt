@@ -71,9 +71,12 @@ test('Ergebnis-Hinweis (Länderhinweis) zeigt ungeprüfte Kategorien', () => {
     assert.match(html, /id="landNote"/);
     const stmk = B.getLandNote('steiermark');
     assert.match(stmk.text, /Kinderbetreuung Sozialstaffel 2026\/27 belegt, Essen: Schätzwert, ungeprüft/);
+    const noe = B.getLandNote('lowerAustria');
+    assert.ok(noe.ungeprueft);
+    assert.match(noe.text, /Wohnbeihilfe Näherung, ungeprüft/);
     const ooe = B.getLandNote('upperAustria');
-    assert.ok(ooe.ungeprueft);
-    assert.match(ooe.text, /Wohnbeihilfe Näherung, ungeprüft/);
+    assert.ok(!/Wohnbeihilfe Näherung/.test(ooe.text), 'OÖ: Wohnbeihilfe ist belegt');
+    assert.match(ooe.text, /Wohnbeihilfe belegt/);
     const wien = B.getLandNote('vienna');
     assert.ok(!wien.ungeprueft);
 });
@@ -233,4 +236,142 @@ test('Tirol und Vorarlberg: Kinder- und AE-Sätze = Prozentsätze × 1.229,89 �
         numChildren: 4, monthlyNetIncome: 0, monthlyRent: 0, familyStatus: 'single'
     }, 'vorarlberg');
     assert.equal(vbg.maxEntitlement, 2828.75);
+});
+
+// ---- Oberösterreich: Wohnbeihilfe nach Oö. WBH-VO 2012 (idF LGBl. 79/2025) und Oö. WFG 1993 §§ 23–25 ----
+// Handrechnung: gewichtetes Einkommen = Faktor × 580 + 100; zumutbar = Einkommen − gewichtetes Einkommen;
+// anrechenbar = min(Wohnungsaufwand, min(Fläche, 45 + 15 × (n−1)) × 3,70); WBH = anrechenbar − zumutbar, max. 300, ab 7 €.
+const ooe = (o) => B.calculateWohnbeihilfeOOE({ householdSize: 1, monthlyNetIncome: 1450, monthlyRent: 520, apartmentSize: 65, housingType: 'rent', ...o });
+
+test('OÖ Wohnbeihilfe: Status belegt, Werte = Verordnung 2026 (keine 2027-Werte)', () => {
+    const st = data.laenderStatus.upperAustria.wohnbeihilfe;
+    assert.equal(st.status, 'belegt');
+    assert.ok(!/ungeprüft/.test(st.label));
+    assert.match(st.stand, /^2026-12-07$/);
+    assert.ok(st.sources.some(u => /ris\.bka\.gv\.at.*20000661/.test(u)), 'Wohnbeihilfen-VO');
+    assert.ok(st.sources.some(u => /ris\.bka\.gv\.at.*10000366/.test(u)), 'Oö. WFG 1993');
+    const c = data.wohnbeihilfe.upperAustria;
+    assert.deepEqual(c.weightingFactors, { one: 2.44, two: 3.84, further: 0.8 }); // 2027: 2,48 / 3,91
+    assert.deepEqual(c.appropriateSize, { first: 45, further: 15 });            // 2027: 50/70/85/95
+    assert.equal(c.sockelbetrag, 580);
+    assert.equal(c.teuerungsfreibetrag, 100);
+    assert.equal(c.maxRatePerSqm, 3.7);
+    assert.equal(c.maxBenefit, 300);
+    assert.equal(c.minBenefit, 7);
+    assert.equal(c.geringfuegigkeitsgrenze, 551.1);
+    assert.equal(c._status, 'verifiziert 2026');
+});
+
+test('OÖ Wohnbeihilfe: Normalfall (Beispiel Land OÖ: 1 Person, 1.450 €, 520 €, 65 m²)', () => {
+    // gewichtet 2,44 × 580 + 100 = 1.515,20 > 1.450 → zumutbar 0; anrechenbar min(520; 45 m² × 3,70 = 166,50) = 166,50
+    const r = ooe({});
+    assert.equal(r.weightedIncome, 1515.2);
+    assert.equal(r.reasonableHousingCost, 0);
+    assert.equal(r.assessableHousingCost, 166.5);
+    assert.equal(r.amount, 166.5);
+    // Einkommen 1.600: zumutbar 84,80 → 166,50 − 84,80 = 81,70
+    assert.equal(ooe({ monthlyNetIncome: 1600 }).amount, 81.7);
+});
+
+test('OÖ Wohnbeihilfe: Flächen- und Kostendeckel (Beispiel Land OÖ: 4 Personen, 89 m², 705,10 €)', () => {
+    // Faktor 3,84 + 0,8 + 0,8 = 5,44 → 3.155,20 + 100 = 3.255,20; zumutbar 3.355 − 3.255,20 = 99,80
+    // angemessen 45 + 3 × 15 = 90 m², tatsächlich 89 m² → 89 × 3,70 = 329,30 (< 705,10); WBH 329,30 − 99,80 = 229,50
+    const r = ooe({ householdSize: 4, monthlyNetIncome: 3355, monthlyRent: 705.10, apartmentSize: 89 });
+    assert.equal(r.weightedIncome, 3255.2);
+    assert.equal(r.assessableHousingCost, 329.3);
+    assert.equal(round2(r.reasonableHousingCost), 99.8);
+    assert.equal(r.amount, 229.5);
+    // Wohnung größer als angemessen (120 m²): Deckel bei 90 m² → 333,00; zumutbar 99,80 → 233,20
+    assert.equal(ooe({ householdSize: 4, monthlyNetIncome: 3355, monthlyRent: 1200, apartmentSize: 120 }).amount, 233.2);
+    // Miete unter dem Deckel: 100 € Aufwand, Einkommen unter der Grenze → 100,00
+    assert.equal(ooe({ monthlyRent: 100, apartmentSize: 45, monthlyNetIncome: 1000 }).amount, 100);
+    // kleine Wohnung (30 m²): Deckel 30 × 3,70 = 111,00
+    assert.equal(ooe({ monthlyRent: 400, apartmentSize: 30, monthlyNetIncome: 1000 }).amount, 111);
+});
+
+test('OÖ Wohnbeihilfe: Höchstbetrag 300 € gilt für die Differenz, nicht für den Aufwand', () => {
+    // 4 Personen, 3.000 € < 3.255,20 → zumutbar 0; anrechenbar 90 m² × 3,70 = 333,00 → WBH 333 → gedeckelt 300
+    const r = ooe({ householdSize: 4, monthlyNetIncome: 3000, monthlyRent: 900, apartmentSize: 90 });
+    assert.equal(r.assessableHousingCost, 333);
+    assert.equal(r.amount, 300);
+    // 5 Personen: Deckel 105 m² × 3,70 = 388,50 → ebenfalls 300 bei niedrigem Einkommen
+    assert.equal(ooe({ householdSize: 5, monthlyNetIncome: 2000, monthlyRent: 1100, apartmentSize: 105 }).amount, 300);
+    // knapp darunter: 3.255,20 + 33 = 3.288,20 → zumutbar 33,00 → 333 − 33 = 300 exakt; 3.298,20 → 323 → 290
+    assert.equal(ooe({ householdSize: 4, monthlyNetIncome: 3298.2, monthlyRent: 900, apartmentSize: 90 }).amount, 290);
+});
+
+test('OÖ Wohnbeihilfe: Einkommensgrenzen (Obergrenzen laut Land OÖ, mit Teuerungsfreibetrag)', () => {
+    // Obergrenze = Faktor × 580 + 100 + Deckel(angemessene Fläche × 3,70) − 7; dort genau 7,00 €, 1 Cent darüber nichts
+    const cases = [
+        [1, 1674.70, 45, 166.5],  // 1.515,20 + 166,50 − 7
+        [2, 2542.20, 60, 222],    // 2.327,20 + 222 − 7
+        [3, 3061.70, 75, 277.5],  // 2.791,20 + 277,50 − 7
+        [4, 3581.20, 90, 333],    // 3.255,20 + 333 − 7
+        [5, 4100.70, 105, 388.5]  // 3.719,20 + 388,50 − 7
+    ];
+    for (const [n, limit, area, cap] of cases) {
+        const at = ooe({ householdSize: n, monthlyNetIncome: limit, monthlyRent: 2000, apartmentSize: area });
+        assert.equal(at.amount, 7, `${n} Personen bei ${limit}`);
+        assert.equal(round2(at.incomeLimit), limit, `${n} Personen: Obergrenze`);
+        assert.equal(at.assessableHousingCost, cap);
+        const over = ooe({ householdSize: n, monthlyNetIncome: round2(limit + 0.01), monthlyRent: 2000, apartmentSize: area });
+        assert.equal(over.amount, 0, `${n} Personen über ${limit}`);
+        assert.equal(over.eligible, false);
+    }
+});
+
+test('OÖ Wohnbeihilfe: Geringfügigkeitsgrenze (§ 23 Abs. 4 WFG) und Eigentum', () => {
+    assert.equal(ooe({ monthlyNetIncome: 551.10 }).amount, 0);
+    assert.match(ooe({ monthlyNetIncome: 551.10 }).reason, /Geringfügigkeitsgrenze/);
+    assert.equal(ooe({ monthlyNetIncome: 551.11 }).amount, 166.5);
+    for (const t of ['owned', 'loan']) {
+        const r = ooe({ housingType: t });
+        assert.equal(r.amount, 0);
+        assert.match(r.reason, /Eigentum/);
+    }
+});
+
+test('OÖ Wohnbeihilfe im Rechner: Basis Jahresnetto/12, Wiring über calculateAllBenefits', () => {
+    const sc = runScenario({ monthlyGross: 1600, familyStatus: 'single', monthlyRent: 520, apartmentSize: 65, housingType: 'rent', federalState: 'upperAustria' });
+    const inc = sc.tax.annualNet / 12;
+    const hand = Math.max(0, round2(166.5 - Math.max(0, inc - 1515.2)));
+    assert.ok(inc > 1515.2 && inc < 1674.7, `Einkommen ${inc}`); // über dem gewichteten Einkommen → Differenzrechnung
+    assert.ok(hand >= 7);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, hand); // 166,50 − (1.574,02 − 1.515,20) = 107,68
+    // Familienbeihilfe zählt nicht zum Einkommen: ein Kind ändert die Basis nicht, nur Faktor/Fläche
+    const kid = runScenario({ monthlyGross: 1900, familyStatus: 'single', monthlyRent: 700, apartmentSize: 60, children: [{ age: 5 }], childrenAges: [5], housingType: 'rent', federalState: 'upperAustria' });
+    const inc2 = kid.tax.annualNet / 12;
+    // 2 Personen: 3,84 × 580 + 100 = 2.327,20 ≥ Einkommen → zumutbar 0; 60 m² × 3,70 = 222
+    assert.ok(inc2 < 2327.2);
+    assert.equal(kid.benefits.wohnbeihilfe.amount, 222);
+});
+
+test('OÖ: Wohnbeihilfe zählt als Einkommen der Sozialhilfe (Oö. SOHAG § 9 Abs. 2) – Zusammenspiel im Rechner', () => {
+    const sc = runScenario({ monthlyGross: 900, familyStatus: 'single', monthlyRent: 520, apartmentSize: 65, housingType: 'rent', federalState: 'upperAustria' });
+    // Einkommen unter 1.515,20 → Wohnbeihilfe 166,50; Sozialhilfe um genau diesen Betrag niedriger als ohne Wohnbeihilfe
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 166.5);
+    const ohne = B.calculateSozialhilfeLand({ numChildren: 0, familyStatus: 'single', housingType: 'rent', monthlyGross: 900, monthlyNetIncome: sc.tax.netLaufend, monthlyRent: 520, wohnbeihilfe: 0 }, 'upperAustria');
+    assert.ok(ohne.amount > 166.5);
+    assert.equal(sc.benefits.sozialhilfe.amount, round2(ohne.amount - 166.5));
+    // Wohnbeihilfe wird NICHT ausgeschlossen (anders als Stmk/Bgld)
+    assert.ok(sc.benefits.wohnbeihilfe.eligible);
+    // Gegenprobe NÖ (Wohnbeihilfe mindert Wohnanteil) bleibt wie belegt
+    assert.equal(B.calculateSozialhilfeLand({ numChildren: 0, monthlyNetIncome: 0, monthlyRent: 600, familyStatus: 'single', wohnbeihilfe: 200 }, 'lowerAustria').amount, 1029.89);
+});
+
+test('berechnungen.html: OÖ-Wohnbeihilfe ohne Näherungs-Label, mit Quellen und Stand', () => {
+    const html = readPage('berechnungen.html');
+    const sec = sectionById(html, 'wohnbeihilfe');
+    const i = sec.indexOf('<!-- Oberösterreich -->');
+    const ooeBlock = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(i > 0 && ooeBlock.length > 500, 'OÖ-Abschnitt fehlt');
+    assert.ok(!/Näherung|ungeprüft/.test(textOf(ooeBlock)), 'OÖ-Abschnitt trägt noch ein Näherungs-Label');
+    for (const u of data.laenderStatus.upperAustria.wohnbeihilfe.sources) assert.ok(ooeBlock.includes(u.replace(/&/g, '&amp;')), `Quelle ${u}`);
+    assert.ok(textOf(ooeBlock).includes('Stand 07.12.2026'));
+    assert.ok(textOf(ooeBlock).includes('€1.674,70'), 'Einkommensobergrenze 1 Person');
+    // Laender-Abschnitt
+    const lt = textOf(sectionById(html, 'laender'));
+    assert.ok(lt.includes('belegt (Oö. Wohnbeihilfen-VO 2012)'));
+    // Das Näherungsmodell wird nicht mehr für OÖ ausgewiesen
+    assert.ok(!/<td><strong>Oberösterreich<\/strong><\/td>\s*<td>€1\.451/.test(html));
 });

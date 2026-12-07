@@ -324,7 +324,7 @@
                 <h2>Wohnbeihilfe</h2>
                 <p class="section-intro">
                     Die Wohnbeihilfe ist Ländersache, die Verfahren unterscheiden sich grundlegend. Für
-                    <strong>Wien</strong> und die <strong>Steiermark</strong> bildet der Rechner das gesetzliche
+                    <strong>Wien</strong>, die <strong>Steiermark</strong> und <strong>Oberösterreich</strong> bildet der Rechner das gesetzliche
                     Verfahren nach. Für die übrigen Länder verwendet er ein Näherungsmodell (<strong>Näherung,
                     ungeprüft</strong>). Als Wohnkosten zählt die Bruttomiete (Hauptmietzins inkl. Betriebskosten,
                     ohne Strom und Heizung).
@@ -472,6 +472,95 @@
                 <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326" target="_blank" rel="noopener">StWUG-DVO (RIS)</a> | <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001325" target="_blank" rel="noopener">StWUG (RIS)</a> · Stand 02.12.2026</p>
 
 
+                <!-- Oberösterreich -->
+                <h3>Oberösterreich (Oö. Wohnbeihilfen-Verordnung)</h3>
+                <p><strong>Modell (belegt):</strong> Wohnbeihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 2 Abs. 1 Oö. WBH-VO 2012).
+                    Zumutbar ist das Haushaltseinkommen (Jahresnetto inkl. Sonderzahlungen ÷ 12) abzüglich des gewichteten
+                    Haushaltseinkommens: Summe der Gewichtungsfaktoren × €580,00 + €100,00 Teuerungsfreibetrag
+                    (für Bewilligungen ab 2026). Anrechenbar sind die Wohnkosten, höchstens €3,70 je m² für die angemessene
+                    Nutzfläche (45 m² für die erste, 15 m² für jede weitere Person; ist die Wohnung kleiner, deren Fläche).
+                    Höchstens €300,00 im Monat, unter €7,00 wird nichts ausbezahlt. Anspruch haben Hauptmieter:innen
+                    (nicht Eigentum), im Haushalt muss Einkommen über der Geringfügigkeitsgrenze (€551,10) bestehen
+                    (§ 23 Abs. 4 Oö. WFG 1993). Familienbeihilfe und Familienbonus zählen nicht zum Einkommen.</p>
+                <div class="table-wrapper">
+                    <table class="calc-table">
+                        <thead>
+                            <tr>
+                                <th>Haushaltsgröße</th>
+                                <th>Gewichtungsfaktor</th>
+                                <th>Gewichtetes Haushaltseinkommen (ab hier fällt die Beihilfe)</th>
+                                <th>Angemessene Nutzfläche</th>
+                                <th>Höchster anrechenbarer Aufwand</th>
+                                <th>Einkommensobergrenze</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1 Person</td>
+                                <td>2,44</td>
+                                <td>€1.515,20</td>
+                                <td>45 m²</td>
+                                <td>€166,50</td>
+                                <td>€1.674,70</td>
+                            </tr>
+                            <tr>
+                                <td>2 Personen</td>
+                                <td>3,84</td>
+                                <td>€2.327,20</td>
+                                <td>60 m²</td>
+                                <td>€222,00</td>
+                                <td>€2.542,20</td>
+                            </tr>
+                            <tr>
+                                <td>3 Personen</td>
+                                <td>4,64</td>
+                                <td>€2.791,20</td>
+                                <td>75 m²</td>
+                                <td>€277,50</td>
+                                <td>€3.061,70</td>
+                            </tr>
+                            <tr>
+                                <td>4 Personen</td>
+                                <td>5,44</td>
+                                <td>€3.255,20</td>
+                                <td>90 m²</td>
+                                <td>€333,00</td>
+                                <td>€3.581,20</td>
+                            </tr>
+                            <tr>
+                                <td>5 Personen</td>
+                                <td>6,24</td>
+                                <td>€3.719,20</td>
+                                <td>105 m²</td>
+                                <td>€388,50</td>
+                                <td>€4.100,70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="info-note">
+                    Gewichtungsfaktor: 2,44 (1 Person), 3,84 (2 Personen), +0,8 je weitere Person. Einkommensobergrenze = gewichtetes
+                    Haushaltseinkommen + höchster anrechenbarer Aufwand − €7,00 (darüber liegt die Beihilfe unter dem Mindestbetrag).
+                    Die ab 1.1.2027 geltende Verordnung (LGBl. Nr. 88/2026: Flächen 50/70/85/95 m², Faktoren 2,48/3,91) ist hier bewusst
+                    <strong>nicht</strong> berücksichtigt. Nicht modelliert: Pensionsbonus (+€1,00/m² bei Einpersonenhaushalt mit Eigenpension),
+                    Zuschlag +0,5 bei erheblicher Behinderung, Studierende und Schüler:innen, Unterhaltsanrechnung sowie die Grenze von
+                    €7 bzw. €8 je m² Hauptmietzins bei nicht geförderten Neuvermietungen. Der Rechner setzt die eingegebene Bruttomiete als
+                    Wohnungsaufwand an (das Land rechnet den Hauptmietzins ohne Betriebskosten).
+                </p>
+                <div class="formula-box" id="beispiel-wohnbeihilfe-ooe">
+                    <h4>Beispielrechnung (Oberösterreich, Beispiel des Landes OÖ)</h4>
+                    <code>
+                        <strong>Annahme:</strong> 4 Personen, Haushaltseinkommen €3.355,00, Wohnungsaufwand €705,10, 89 m²<br><br>
+                        <strong>1. Gewichtetes Haushaltseinkommen:</strong> (3,84 + 0,8 + 0,8 = 5,44) × €580,00 + €100,00 = €3.255,20<br>
+                        <strong>2. Zumutbarer Aufwand:</strong> €3.355,00 − €3.255,20 = €99,80<br>
+                        <strong>3. Anrechenbarer Aufwand:</strong> 89 m² × €3,70 = €329,30 (kleiner als der Aufwand von €705,10)<br>
+                        <strong>4. Wohnbeihilfe:</strong> €329,30 − €99,80 = <strong>€229,50/Monat</strong>
+                    </code>
+                </div>
+                <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000661" target="_blank" rel="noopener">Oö. Wohnbeihilfen-Verordnung 2012 (RIS)</a> | <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=10000366" target="_blank" rel="noopener">Oö. Wohnbauförderungsgesetz 1993 (RIS)</a> |
+                    <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">Land OÖ – Wohnbeihilfe</a> · Stand 07.12.2026</p>
+
+
                 <!-- Andere Bundesländer -->
                 <h3>Weitere Bundesländer</h3>
                 <p><strong>Näherung, ungeprüft:</strong> Für die übrigen Bundesländer sind die Landesverfahren (noch) nicht
@@ -493,12 +582,6 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><strong>Oberösterreich</strong></td>
-                                <td>€1.451,40</td>
-                                <td>€300</td>
-                                <td>20%</td>
-                            </tr>
                             <tr>
                                 <td><strong>Niederösterreich</strong></td>
                                 <td>€1.500,00*</td>
@@ -545,16 +628,16 @@
                 </p>
 
                 <div class="formula-box" id="beispiel-wohnbeihilfe">
-                    <h4>Beispielrechnung (Oberösterreich)</h4>
+                    <h4>Beispielrechnung Näherungsmodell (Niederösterreich)</h4>
                     <code>
                         <strong>Annahme:</strong> 1 Person, €1.000 Netto, €500 Miete (45m²)<br><br>
                         <strong>1. Förderbare Miete:</strong><br>
-                        45 m² × €3,70 (Max. Satz) = €166,50<br><br>
+                        45 m² × €4,00 (Max. Satz) = €180,00<br><br>
                         <strong>2. Zumutbare Belastung:</strong><br>
-                        €1.000 × 20% = €200,00<br><br>
+                        €1.000 × 25% = €250,00<br><br>
                         <strong>3. Berechnung:</strong><br>
-                        €166,50 (Miete) - €200,00 (Zumutbarkeit) = -€33,50<br>
-                        <em>Ergebnis: Kein Anspruch, da zumutbare Belastung höher als förderbare Miete.</em>
+                        €180,00 (Miete) - €250,00 (Zumutbarkeit) = -€70,00<br>
+                        <em>Ergebnis: Kein Anspruch, da zumutbare Belastung höher als förderbare Miete (Näherung, ungeprüft).</em>
                     </code>
                     <br><br>
                     <strong>Hinweis zur Berechnung:</strong> Viele Bundesländer nutzen eine "Einschleifregelung".
@@ -564,8 +647,6 @@
 
                 <div class="formula-box">
                     <strong>Quellen:</strong><br>
-                    <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">Oberösterreich</a>
-                    |
                     <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">Niederösterreich</a> |
                     <a href="https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe"
                         target="_blank" rel="noopener">Salzburg</a> |
@@ -1031,7 +1112,7 @@
                             <tr id="land-upperAustria">
                                 <td>Oberösterreich</td>
                                 <td>belegt <a href="https://www.land-oberoesterreich.gv.at/23004.htm" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001049" target="_blank" rel="noopener">[2]</a></td>
-                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">[1]</a></td>
+                                <td>belegt (Oö. Wohnbeihilfen-VO 2012) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000661" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=10000366" target="_blank" rel="noopener">[2]</a> <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">[3]</a></td>
                                 <td><strong>bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000460" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001301" target="_blank" rel="noopener">[2]</a></td>
                                 <td>02.12.2026</td>
                             </tr>

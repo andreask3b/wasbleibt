@@ -1,6 +1,6 @@
 # Länderwerte 2026: Belegstand je Bundesland
 
-**Stand:** 2026-12-02 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+**Stand:** 2026-12-02; Oberösterreich Wohnbeihilfe 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
 `wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
 
 Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
@@ -8,7 +8,7 @@ verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel bele
 ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
 Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
 Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
-Alle unten genannten URLs lieferten am 2026-12-02 HTTP 200.
+Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Oö. Wohnbeihilfe) 2026-12-07 HTTP 200.
 
 ## Übersicht
 
@@ -17,7 +17,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 HTTP 200.
 | Wien | belegt: belegt (WMG-VO 2026) | belegt: belegt (WrWbG) | belegt: belegt (städtische Kindergärten) |
 | Steiermark | belegt: Sozialunterstützung belegt (StSUG-DVO 2026) | belegt: Wohnunterstützung belegt (StWUG-DVO) | teilweise: Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft |
 | Niederösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
-| Oberösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
+| Oberösterreich | belegt: belegt | belegt: belegt (Oö. Wohnbeihilfen-VO 2012) | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
 | Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
 | Vorarlberg | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
@@ -85,7 +85,9 @@ Alle unten genannten URLs lieferten am 2026-12-02 HTTP 200.
 - **Sozialhilfe** (belegt): belegt
   - <https://www.land-oberoesterreich.gv.at/23004.htm>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001049>
-- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+- **Wohnbeihilfe** (belegt): belegt (Oö. Wohnbeihilfen-VO 2012)
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000661>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=10000366>
   - <https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm>
 - **Kinderbetreuung** (teilweise): bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000460>
@@ -93,7 +95,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 HTTP 200.
 
   Sozialhilfe: Richtsätze 2026 laut Land OÖ (Oö. SOHAG § 7). Ohne oder mit geringeren Wohnkosten Kürzung um bis zu 25 % (§ 7 Abs. 9). Wohnbeihilfe zählt als Leistung Dritter (§ 9 Abs. 2). Freibetrag 35 %, höchstens 20 % des Netto-AZ-Richtsatzes = 245,98 € (§ 9 Abs. 4).
 
-  Wohnbeihilfe: Richtwerte für das generische Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+  Wohnbeihilfe: Oö. Wohnbeihilfen-Verordnung 2012 idF LGBl. Nr. 79/2025 (gilt für Bewilligungen mit Laufzeitbeginn 2026; RIS-Fassung 7.12.2026) und Oö. WFG 1993 §§ 2 Z 11/12, 23–25: zumutbarer Wohnungsaufwand = Haushaltseinkommen/12 − (Gewichtungsfaktoren × 580 € + 100 € Teuerungsfreibetrag) (§ 4), anrechenbar höchstens 3,70 €/m² für 45 m² + 15 m² je weitere Person bzw. die kleinere tatsächliche Fläche (§ 3 Abs. 3), Wohnbeihilfe = Differenz, höchstens 300 €, ab 7 € (§ 2). Einkommen: Jahresnetto inkl. Sonderzahlungen / 12, Familienbeihilfe und Familienbonus zählen nicht; Anspruch nur bei Einkommen über der Geringfügigkeitsgrenze (§ 23 Abs. 4 WFG) und für Hauptmieter (nicht Eigentum). Die Verordnung LGBl. Nr. 88/2026 gilt erst ab 1.1.2027 (andere Flächen 50/70/85/95 m², Faktoren 2,48/3,91) und ist bewusst NICHT übernommen. Nicht modelliert: Pensionsbonus +1 €/m² (Einpersonenhaushalt mit Eigenpension), Zuschlag +0,5 bei erheblicher Behinderung, Studierende/Schüler, Unterhaltsanrechnung, 7-/8-€/m²-Grenze für nicht geförderte Neuvermietungen (braucht Hauptmietzins ohne Betriebskosten), Wartezeit/Staatsbürgerschaft. Vereinfachung: Der Rechner setzt die eingegebene Bruttomiete als Wohnungsaufwand an (das Land rechnet Hauptmietzins ohne Betriebskosten); wegen der m²-Obergrenze wirkt sich das nur bei sehr niedriger Miete aus.
 
   Kinderbetreuung: Oö. KBBG § 3 Abs. 3a: Krabbelstube und Kindergarten bis 13 Uhr beitragsfrei. Nachmittag: Oö. Elternbeitragsverordnung 2024 § 5: 3 % der Berechnungsgrundlage (Familien-Bruttoeinkommen/14, minus 200 € je weiterem Kind), Basis mindestens 50 €/höchstens 128 € pro Monat, ab 2025/26 nach VPI valorisiert – die valorisierten Beträge sind nicht amtlich veröffentlicht gefunden, daher bleibt der Ganztagsbetrag ein Schätzwert, ungeprüft. Verpflegung ist nicht im Elternbeitrag enthalten (Träger) – Schätzwert, ungeprüft.
 
@@ -180,6 +182,18 @@ Alle unten genannten URLs lieferten am 2026-12-02 HTTP 200.
   Wohnbeihilfe: maxRatePerSqm (max. 5 €/m²) und minBenefit (Beträge bis 10 € werden nicht gewährt) auf burgenland.at verifiziert. Einkommensgrenzen und Deckel 250 €: 2026 nicht verifiziert (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft). Laut Land keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (nicht modelliert).
 
   Kinderbetreuung: Gratiskindergarten seit 1.11.2019: Kindergarten- und Krippengruppen bis zum Schuleintritt beitragsfrei (Bgld. KBBG § 3 Abs. 7; öffentliche und beauftragte private Einrichtungen). Mittagessen: höchstens kostendeckender Beitrag des Erhalters (§ 4 Abs. 3), kein Landesbetrag – Essensbetrag ist ein Schätzwert, ungeprüft.
+
+## Wohnbeihilfe: Stand je Land (Verfahren nachgebaut?)
+
+- **Nachgebaut und belegt:** Wien (WrWbG), Steiermark (StWUG), Oberösterreich (Oö. Wohnbeihilfen-VO 2012 idF
+  LGBl. 79/2025, Oö. WFG 1993 §§ 23–25; Stand 2026-12-07). Oberösterreich: Das ab 1.1.2027 geltende LGBl. 88/2026
+  (Flächen 50/70/85/95 m², Faktoren 2,48/3,91, kein 300-€-Deckel mehr) ist bewusst nicht übernommen.
+- **Niederösterreich – nicht umgesetzt (bewusst):** Die Regeln sind öffentlich (NÖ Wohnungsförderungsrichtlinien 2019,
+  §§ 38–50 und Beilage B), aber die Wohnbeihilfe gibt es nur für **geförderte** Wohnungen, der Aufwand ist die
+  **Annuität** (je m² gedeckelt, 4,00/4,50/2,00 €), nicht die Miete, und das Einkommen ist das Vorjahres-Jahreseinkommen.
+  Der Rechner kennt weder „geförderte Wohnung“ noch Annuität/Förderart. Ohne diese Eingaben wäre jeder Wert erfunden
+  → Label bleibt „Näherung, ungeprüft“. Details und Vorschlag für neue Eingaben:
+  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Sbg, Tirol, Vbg, Ktn, Bgld: noch nicht bearbeitet.
 
 ## Rechenregeln Sozialhilfe der Länder (Modell)
 

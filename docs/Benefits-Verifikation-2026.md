@@ -146,10 +146,16 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
   6,74 € (Richtwert, [Statistik Austria](https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf))
   + 2,02 € = **8,76 €/m²** (abgeleitet; wien.gv.at nennt noch 8,67 € für Jänner–März). Die bisherigen
   Höchsteinkommen 1.693,60 … 2.750 € (nicht belegt) sind entfernt; das Höchsteinkommen ergibt sich aus § 4 Abs. 4.
-- **E – Steiermark erledigt, übrige Länder eingeordnet.** Steiermark: StWUG § 4 + StWUG-DVO §§ 1–6 vollständig
+- **E – Steiermark und Oberösterreich erledigt, übrige Länder eingeordnet.** Steiermark: StWUG § 4 + StWUG-DVO §§ 1–6 vollständig
   nachgebaut (Jahresnetto/12, FB zählt, Kinderfreibeträge, Gewichtung, lineare Einschleifung zwischen
   1.308,39 € und 1.680,00 €, Höchstbeträge 1–8 Personen, keine Wohnunterstützung neben Sozialunterstützung).
-  OÖ, NÖ, Sbg, Tirol, Vbg, Ktn, Bgld: Die Landesverfahren sind **nicht** nachgebaut; das Näherungsmodell bleibt
+  Oberösterreich (seit 2026-12-07): Oö. WBH-VO 2012 idF LGBl. 79/2025 + Oö. WFG 1993 §§ 23–25 nachgebaut
+  (`calculateWohnbeihilfeOOE`): Einkommen = Jahresnetto/12, Gewichtungsfaktoren 2,44/3,84/+0,8 × 580 € + 100 €
+  Teuerungsfreibetrag, 45 m² + 15 m² je weitere Person, 3,70 €/m², Höchstbetrag 300 €, ab 7 €; Einkommensobergrenzen
+  1.674,70 / 2.542,20 / 3.061,70 / 3.581,20 / 4.100,70 € stimmen mit der Tabelle des Landes überein. Vereinfachungen
+  siehe `wohnbeihilfe.upperAustria._note` (Bruttomiete statt Hauptmietzins, kein Pensionsbonus/Behinderten-Zuschlag).
+  NÖ: Verfahren öffentlich, aber nur mit Eingaben „geförderte Wohnung/Annuität/Förderart“ abbildbar – nicht umgesetzt
+  (siehe Laenderwerte-2026.md). Sbg, Tirol, Vbg, Ktn, Bgld: Die Landesverfahren sind **nicht** nachgebaut; das Näherungsmodell bleibt
   und ist in Rechner und `berechnungen.html` als **„Näherung, ungeprüft“** gekennzeichnet. Bewusst nicht
   „Wiener Werte“, weil diese Länder keine Wiener Werte verwenden. Belegt und umgesetzt ist dagegen das
   Zusammenspiel Wohnbeihilfe ↔ Sozialhilfe je Land (siehe Laenderwerte-2026.md).
