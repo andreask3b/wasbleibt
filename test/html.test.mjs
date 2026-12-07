@@ -85,7 +85,8 @@ const ALLOWED_2025 = [
     /2025, 2026 und 2027/,                    // Familienbeihilfe eingefroren
     /Rechenstand 2025, für 2026 nicht verifiziert/,
     /Nr\. 72\/2025/,                          // LGBl.-Zitat
-    /S\.WF[GV] 2025/                          // Kurztitel Salzburger Wohnbauförderungsgesetz/-verordnung 2025
+    /S\.WF[GV] 2025/,                         // Kurztitel Salzburger Wohnbauförderungsgesetz/-verordnung 2025
+    /Ausgabe 1\.1\.2025/                       // Tiroler Richtlinie Mietzins- und Annuitätenbeihilfe
 ];
 
 test('Kein veraltetes "2025"-Label in nutzersichtbarem HTML', () => {

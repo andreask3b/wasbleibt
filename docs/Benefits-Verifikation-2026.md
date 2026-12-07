@@ -155,7 +155,11 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
   1.674,70 / 2.542,20 / 3.061,70 / 3.581,20 / 4.100,70 € stimmen mit der Tabelle des Landes überein. Vereinfachungen
   siehe `wohnbeihilfe.upperAustria._note` (Bruttomiete statt Hauptmietzins, kein Pensionsbonus/Behinderten-Zuschlag).
   NÖ: Verfahren öffentlich, aber nur mit Eingaben „geförderte Wohnung/Annuität/Förderart“ abbildbar – nicht umgesetzt
-  (siehe Laenderwerte-2026.md). Sbg, Tirol, Vbg, Ktn, Bgld: Die Landesverfahren sind **nicht** nachgebaut; das Näherungsmodell bleibt
+  (siehe Laenderwerte-2026.md). Salzburg (seit 2026-12-07, Status „teilweise“): S.WFG 2025 / S.WFV 2025 mit Anlage A nachgebaut
+  (`calculateWohnbeihilfeSalzburg`). Tirol (seit 2026-12-07, Status „teilweise“): Mietzinsbeihilfe nach der Richtlinie
+  Mietzins- und Annuitätenbeihilfe (Ausgabe 1.1.2025) nachgebaut (`calculateWohnbeihilfeTirol`, mit dem Beihilfenrechner des Landes
+  auf den Euro abgeglichen); Satz je Gemeinde (2–6 €/m²), Bruttomiete und Behinderung ungeprüft, die Wohnbeihilfe für geförderte Wohnungen
+  nicht nachgebaut, Details in `wohnbeihilfe.tyrol._note`. Vbg, Ktn, Bgld: Die Landesverfahren sind **nicht** nachgebaut; das Näherungsmodell bleibt
   und ist in Rechner und `berechnungen.html` als **„Näherung, ungeprüft“** gekennzeichnet. Bewusst nicht
   „Wiener Werte“, weil diese Länder keine Wiener Werte verwenden. Belegt und umgesetzt ist dagegen das
   Zusammenspiel Wohnbeihilfe ↔ Sozialhilfe je Land (siehe Laenderwerte-2026.md).

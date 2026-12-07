@@ -654,7 +654,7 @@ test('berechnungen.html: Salzburg-Wohnbeihilfe ohne Näherungs-Label, mit Quelle
     const html = readPage('berechnungen.html');
     const sec = sectionById(html, 'wohnbeihilfe');
     const i = sec.indexOf('<!-- Salzburg -->');
-    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    const block = sec.slice(i, sec.indexOf('<!-- Tirol -->'));
     assert.ok(i > 0 && block.length > 500, 'Salzburg-Abschnitt fehlt');
     const text = textOf(block);
     assert.ok(!/Näherung, ungeprüft/.test(text), 'Salzburg-Abschnitt trägt noch das Näherungs-Label');
@@ -678,4 +678,299 @@ test('berechnungen.html: Salzburg-Wohnbeihilfe ohne Näherungs-Label, mit Quelle
     assert.ok(!/<td><strong>Salzburg<\/strong><\/td>/.test(generic), 'Salzburg noch in der Näherungstabelle');
     const lt = textOf(sectionById(html, 'laender'));
     assert.ok(lt.includes(data.laenderStatus.salzburg.wohnbeihilfe.label));
+});
+
+// ---- Tirol: Mietzinsbeihilfe nach der Richtlinie „Mietzins- und Annuitätenbeihilfe“ (Ausgabe 1.1.2025) mit Zumutbarkeitstabelle ----
+// Alle Erwartungswerte von Hand gerechnet (Satz 4 €/m², Regelsatz der Richtlinie); die mit „Land:“ markierten Werte wurden am 7.12.2026
+// zusätzlich mit dem Beihilfenrechner des Landes (portal.tirol.gv.at/FitWeb/beihilfenrechner.show, Mietzinsbeihilfe) abgeglichen.
+// AUSLEGUNGEN (siehe wohnbeihilfe.tyrol._note) sind unten jeweils mit „Auslegung“ markiert.
+const ti = (o) => B.calculateWohnbeihilfeTirol({ householdSize: 1, numChildren: 0, familyStatus: 'single', monthlyRent: 2000, apartmentSize: 50, housingType: 'rent', annualNetMonthly: 1500, ...o });
+const tiPct = (n, income) => B.tirolPercent(data.wohnbeihilfe.tyrol, n, income);
+
+test('Tirol Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus der Richtlinie', () => {
+    const st = data.laenderStatus.tyrol.wohnbeihilfe;
+    assert.equal(st.status, 'teilweise');
+    assert.notEqual(st.label, 'Näherung, ungeprüft');
+    assert.match(st.label, /ungeprüft/);
+    assert.match(st.label, /Gemeinde/);
+    assert.equal(st.stand, '2026-12-07');
+    assert.ok(st.sources.length >= 4 && st.sources.every(u => OFFICIAL.test(u)), 'amtliche Quellen');
+    assert.ok(st.sources.some(u => /rl-muab_01-01-2025\.pdf$/.test(u)), 'Richtlinie Mietzins- und Annuitätenbeihilfe');
+    assert.ok(st.sources.some(u => /wbf-richtlinie_01-01-2026\.pdf$/.test(u)), 'Wohnbauförderungsrichtlinie 2026 (Wohnbeihilfe, nicht nachgebaut)');
+    assert.ok(st.sources.some(u => /beihilfenrechner/.test(u)), 'Beihilfenrechner des Landes');
+    const c = data.wohnbeihilfe.tyrol;
+    assert.equal(c._status, 'teilweise verifiziert 2026');
+    assert.equal(c._stand, '2026-12-07');
+    for (const k of ['_source', '_sourceRichtlinie', '_sourceWbfRichtlinie', '_sourceInfo', '_sourceCalculator']) assert.match(c[k], OFFICIAL, k);
+    assert.ok(!/Näherung/.test(c._uiLabel) || /ungeprüft/.test(c._uiLabel));
+    assert.equal(c.ratePerSqm, 4);
+    assert.equal(c.ratePerSqmGemeindeMax, 6);
+    assert.deepEqual(c.appropriateSize, { first: 50, perAdditional: 20, max: 110, largeFlat: { from5Persons: 130, from6Persons: 150 } });
+    assert.equal(c.minBenefit, 7);
+    assert.equal(c.reduction.pct, 6);
+    assert.equal(c.reduction.fromIncome, 2800);
+    assert.match(c._note, /Gemeinde/);
+    assert.match(c._note, /Auslegung/);
+    assert.match(c._note, /geförderte/);
+});
+
+test('Tirol Wohnbeihilfe: Normalfall (Land: Paar mit 1 Kind, 2.200 €, 600 €, 70 m² → 182 €)', () => {
+    // 3 Personen, Familie. anrechenbar: 90 m² (50 + 20 + 20) × 4 = 360 (Miete 600 höher; Wohnfläche 70 m² ist ohne Belang)
+    // Tabelle 3 Personen: ab 1.500 €; (2.200 − 1.500) / 5 = 140 → 141. Stufe → 14,1 %; Familie −6 → 8,1 %; 2.200 × 8,1 % = 178,20
+    // 360 − 178,20 = 181,80 → 182
+    const r = ti({ householdSize: 3, numChildren: 1, familyStatus: 'married', annualNetMonthly: 2200, monthlyRent: 600, apartmentSize: 70 });
+    assert.equal(r.eligible, true);
+    assert.equal(r.eligibleArea, 90);
+    assert.equal(r.assessableHousingCost, 360);
+    assert.equal(r.tablePercent, 14.1);
+    assert.equal(r.reductionPercent, 6);
+    assert.equal(r.zumutbarPercent, 8.1);
+    assert.equal(r.reasonableHousingCost, 178.2);
+    assert.equal(r.amount, 182);
+    // Land (Beihilfenrechner, Mietzinsbeihilfe): 3 Personen, 2.200 €, 70 m², 600 € → 182; ohne Familienminderung 50 (360 − 14,1 % × 2.200 = 49,80)
+    assert.equal(ti({ householdSize: 3, numChildren: 0, familyStatus: 'single', annualNetMonthly: 2200, monthlyRent: 600, apartmentSize: 70 }).amount, 50);
+    // Beispiel des Landes (Wohnbeihilfe-Seite, Familie mit Kind, 2.750 €): Tabelle 3 Personen = 21 % (Höchstsatz), Familie −6 → 15 %
+    const ex = ti({ householdSize: 3, numChildren: 1, familyStatus: 'married', annualNetMonthly: 2750 });
+    assert.equal(ex.tablePercent, 21);
+    assert.equal(ex.zumutbarPercent, 15);
+    assert.equal(round2(2750 * ex.zumutbarPercent / 100), 412.5);
+});
+
+test('Tirol Wohnbeihilfe: Zumutbarkeitstabelle – Beginn je Haushaltsgröße (jede Person zählt, „≥ … <“), Stufen zu 5 €', () => {
+    // Beginn: (1.200 + 100 × Personen) €; darunter 0 %, ab Beginn 0,1 %, je weitere 5 € um 0,1 Prozentpunkte
+    const starts = [1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200];
+    starts.forEach((s, i) => {
+        const n = i + 1;
+        assert.equal(tiPct(n, s - 0.01), 0, `${n} P. knapp unter ${s}`);
+        assert.equal(tiPct(n, s), 0.1, `${n} P. ab ${s}`);
+        assert.equal(tiPct(n, s + 4.99), 0.1, `${n} P. ${s} + 4,99`);
+        assert.equal(tiPct(n, s + 5), 0.2, `${n} P. ${s} + 5`);
+        assert.equal(tiPct(n, s + 45), 1, `${n} P. ${s} + 45 (Ende der ersten 50-€-Spanne: „0,1–1“)`);
+        assert.equal(tiPct(n, s + 50), 1.1, `${n} P. ${s} + 50 (nächste Spanne: „1,1–2“)`);
+    });
+    // Zellen der Tabelle bei 2.000 € (Spalte „≥ 2.000 < 2.050“): 12,1 / 10,1 / 8,1 / 6,1 / 4,1 / 2,1 / 0,1 / 0 / 0 (2 bis 10 Personen) und 14,1 (1 Person)
+    assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => tiPct(n, 2000)), [14.1, 12.1, 10.1, 8.1, 6.1, 4.1, 2.1, 0.1, 0, 0]);
+    // Spalte „≥ 1.800 < 1.850“ bei 1.800 €: 1 P. 10,1; 2 P. 8,1; 3 P. 6,1; 4 P. 4,1; 5 P. 2,1; 6 P. 0,1; 7 P. 0
+    assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map(n => tiPct(n, 1800)), [10.1, 8.1, 6.1, 4.1, 2.1, 0.1, 0]);
+    // Spalte „≥ 2.200 < 2.250“ endet bei 19 / 17 / 15 / 13 / 11 / 9 / 7 / 5 / 3 / 1 % (Einkommen 2.249,99 €)
+    assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => tiPct(n, 2249.99)), [19, 17, 15, 13, 11, 9, 7, 5, 3, 1]);
+    // ab 2.250 € („jeweils weitere 5 € um 0,1 % mehr, höchstens …“): 1 P. 19,1; höchstens 23 / 22 / … / 14 % (23 − (Personen − 1))
+    assert.equal(tiPct(1, 2250), 19.1);
+    assert.equal(tiPct(1, 2445), 23); // (2.445 − 1.300) / 5 = 229 → 230. Stufe = 23,0
+    assert.equal(tiPct(1, 2449.99), 23);
+    assert.equal(tiPct(1, 2450), 23);
+    assert.equal(tiPct(1, 5000), 23);
+    assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => tiPct(n, 6000)), [23, 22, 21, 20, 19, 18, 17, 16, 15, 14]);
+    assert.equal(tiPct(2, 2490), 21.9); // (2.490 − 1.400) / 5 = 218 → 219. Stufe
+    assert.equal(tiPct(2, 2495), 22);
+    assert.equal(tiPct(10, 2890), 13.9); // (2.890 − 2.200) / 5 = 138 → 139. Stufe
+    assert.equal(tiPct(10, 2895), 14);
+    // Auslegung: ab 11 Personen wird die Tabellenregel fortgesetzt (Beginn 2.300 €, höchstens 13 %), wie im Beihilfenrechner des Landes
+    assert.equal(tiPct(11, 2299.99), 0);
+    assert.equal(tiPct(11, 2300), 0.1);
+    assert.equal(tiPct(11, 9000), 13);
+});
+
+test('Tirol Wohnbeihilfe: Haushaltsgröße zählt alle Personen (Kinder inklusive); Einkommen als Haushaltssumme, keine Einzelgrenze', () => {
+    // Paar + 2 Kinder = 4 Personen: Spalte 4 bei 2.000 € = 8,1 %; Alleinerziehende + 2 Kinder = 3 Personen = 10,1 %
+    const fam4 = ti({ householdSize: 4, numChildren: 2, familyStatus: 'married', annualNetMonthly: 2000 });
+    assert.equal(fam4.tablePercent, 8.1);
+    const ae3 = ti({ householdSize: 3, numChildren: 2, familyStatus: 'single', annualNetMonthly: 2000 });
+    assert.equal(ae3.tablePercent, 10.1);
+    // Familieneinkommen = Summe des Haushalts: die Verteilung auf die Partner ändert nichts
+    const a = ti({ householdSize: 2, familyStatus: 'married', annualNetMonthly: 1984, annualNetOwnMonthly: 1984, annualNetPartnerMonthly: 0, monthlyRent: 700, apartmentSize: 65 });
+    const b = ti({ householdSize: 2, familyStatus: 'married', annualNetMonthly: 1984, annualNetOwnMonthly: 992, annualNetPartnerMonthly: 992, monthlyRent: 700, apartmentSize: 65 });
+    assert.equal(a.amount, b.amount);
+    // Rechner: Paar 1.200 + 800 € brutto → Jahresnetto/12 = 1.983,87 € (2 Personen, Beginn 1.400 €: (1.983,87 − 1.400) / 5 = 116,77 → 117. Stufe = 11,7 %)
+    // Familie −6 → 5,7 % → 113,08 €; anrechenbar 70 m² × 4 = 280 (Miete 700 höher) → 280 − 113,08 = 166,92 → 167
+    const sc = runScenario({ monthlyGross: 1200, partnerIncome: 800, familyStatus: 'married', monthlyRent: 700, apartmentSize: 65, housingType: 'rent', federalState: 'tyrol' });
+    assert.equal(round2((sc.tax.annualNet + sc.partner.annualNet) / 12), 1983.87);
+    assert.equal(sc.benefits.wohnbeihilfe.tablePercent, 11.7);
+    assert.equal(sc.benefits.wohnbeihilfe.zumutbarPercent, 5.7);
+    assert.equal(sc.benefits.wohnbeihilfe.reasonableHousingCost, 113.08);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 167);
+    // Alleinerziehend im Rechner (single + Kind): 2 Personen, Familie; Einkommen 1.190,32 € < 1.400 € → 0 % → Beihilfe = anrechenbar 280 (70 m² × 4)
+    const sp = runScenario({ monthlyGross: 1200, familyStatus: 'single', children: [{ age: 5 }], childrenAges: [5], monthlyRent: 640, apartmentSize: 80, housingType: 'rent', federalState: 'tyrol' });
+    assert.equal(sp.benefits.wohnbeihilfe.zumutbarPercent, 0);
+    assert.equal(sp.benefits.wohnbeihilfe.amount, 280);
+});
+
+test('Tirol Wohnbeihilfe: förderbare Nutzfläche (1 Person 50 m² unabhängig von der Wohnfläche, +20 m², höchstens 110; 5 Personen bis 130, ab 6 bis 150)', () => {
+    // Miete 2.000 € (immer höher als der Höchstbetrag); Einkommen 1.000 € → 0 % → Beihilfe = anrechenbarer Aufwand
+    const o = { annualNetMonthly: 1000, familyStatus: 'single' };
+    const ass = (n, area) => ti({ ...o, householdSize: n, numChildren: n - 1, apartmentSize: area }).assessableHousingCost;
+    // 1 Person: 50 m² × 4 = 200, auch bei 30 m² oder 80 m² Wohnfläche („unabhängig von der tatsächlichen Nutzfläche“)
+    assert.equal(ass(1, 30), 200);
+    assert.equal(ass(1, 50), 200);
+    assert.equal(ass(1, 80), 200);
+    assert.equal(ass(1, 125), 200);
+    // Alleinerziehende (kein eigener Flächenwert im Tiroler Recht): Elternteil + 1 / 2 / 3 Kinder = 2 / 3 / 4 Personen → 70 / 90 / 110 m²
+    assert.equal(ass(2, 40), 280);
+    assert.equal(ass(2, 70), 280);
+    assert.equal(ass(3, 60), 360);
+    assert.equal(ass(4, 100), 440);
+    assert.equal(ass(4, 110), 440);
+    // bis 4 Personen bleibt es auch bei einer Wohnung über 110 m² bei 50/70/90/110 m² (Land: 3 Personen, 125 m², 900 € → 359 = 360 − 0,1 % × 1.500)
+    assert.equal(ass(2, 125), 280);
+    assert.equal(ass(3, 125), 360);
+    assert.equal(ass(4, 125), 440);
+    assert.equal(ass(4, 200), 440);
+    // 5 Personen: 110 m² (50 + 4 × 20 = 130, aber höchstens 110); Wohnung über 110 m²: tatsächliche Fläche, höchstens 130
+    assert.equal(ass(5, 100), 440);
+    assert.equal(ass(5, 110), 440);
+    assert.equal(ass(5, 110.5), 442);
+    assert.equal(ass(5, 120), 480);
+    assert.equal(ass(5, 130), 520);
+    assert.equal(ass(5, 140), 520);
+    // ab 6 Personen: höchstens 150 m²
+    assert.equal(ass(6, 100), 440);
+    assert.equal(ass(6, 120), 480);
+    assert.equal(ass(6, 140), 560);
+    assert.equal(ass(6, 150), 600);
+    assert.equal(ass(6, 160), 600);
+    assert.equal(ass(7, 200), 600);
+    assert.equal(ass(9, 200), 600);
+    // Beihilfe = anrechenbar (0 % zumutbar): Land: 5 Personen, 120 m², Familie, 2.000 € → 480 − 0,1 % × 2.000 = 478; 6 Personen, 160 m² → 600
+    assert.equal(ti({ householdSize: 5, numChildren: 3, familyStatus: 'married', annualNetMonthly: 2000, apartmentSize: 120, monthlyRent: 3000 }).amount, 478);
+    assert.equal(ti({ householdSize: 6, numChildren: 4, familyStatus: 'married', annualNetMonthly: 2000, apartmentSize: 160, monthlyRent: 3000 }).amount, 600);
+    // Aufwand unter dem Höchstbetrag: „sofern der anrechenbare Wohnungsaufwand geringer ist als der zu bezahlende“ – umgekehrt gilt der tatsächliche Aufwand
+    assert.equal(ti({ ...o, monthlyRent: 150 }).assessableHousingCost, 150);
+    assert.equal(ti({ ...o, monthlyRent: 150 }).amount, 150);
+    assert.equal(ti({ ...o, monthlyRent: 199.99 }).assessableHousingCost, 199.99);
+    assert.equal(ti({ ...o, monthlyRent: 200.01 }).assessableHousingCost, 200);
+});
+
+test('Tirol Wohnbeihilfe: Minderung 6 Prozentpunkte für Familien bis 2.799,99 €, danach 0,1 je angefangene 10 € (Land: 2.800 € = 1. Stufe)', () => {
+    const fam = (income) => ti({ householdSize: 4, numChildren: 2, familyStatus: 'married', annualNetMonthly: income, monthlyRent: 2000, apartmentSize: 110 });
+    assert.equal(fam(1700).reductionPercent, 6);
+    assert.equal(fam(2799.99).reductionPercent, 6);
+    assert.equal(fam(2800).reductionPercent, 5.9);
+    assert.equal(fam(2809.99).reductionPercent, 5.9);
+    assert.equal(fam(2810).reductionPercent, 5.8);
+    assert.equal(fam(2850).reductionPercent, 5.4);
+    assert.equal(fam(3389.99).reductionPercent, 0.1); // (3.389,99 − 2.800) / 10 = 58,9 → 59. Stufe: 6 − 5,9
+    assert.equal(fam(3390).reductionPercent, 0);
+    assert.equal(fam(3400).reductionPercent, 0);
+    assert.equal(fam(6000).reductionPercent, 0);
+    // 4 Personen: anrechenbar 110 m² × 4 = 440; Tabelle ab 1.600 € → bei 2.800 € höchstens 20 %
+    // 2.799,99: 20 − 6 = 14,0 % → 391,9986 → 440 − 391,9986 = 48,0014 → 48 (Land: 48)
+    assert.equal(fam(2799.99).zumutbarPercent, 14);
+    assert.equal(fam(2799.99).amount, 48);
+    // 2.800: 20 − 5,9 = 14,1 % → 394,80 → 45,20 → 45 (Land: 45)
+    assert.equal(fam(2800).zumutbarPercent, 14.1);
+    assert.equal(fam(2800).amount, 45);
+    // 2.810: 14,2 % → 399,02 → 40,98 → 41 (Land: 41); 2.850: 14,6 % → 416,10 → 23,90 → 24 (Land: 24)
+    assert.equal(fam(2810).amount, 41);
+    assert.equal(fam(2850).amount, 24);
+    // Wer ist „Familie“: Alleinstehende ohne Kind nicht; Alleinerziehende (Kind mit Familienbeihilfe) ja; verheiratet ja (Auslegung: „Paar“ = verheiratet)
+    assert.equal(ti({ householdSize: 1, numChildren: 0, familyStatus: 'single', annualNetMonthly: 2000 }).reductionPercent, 0);
+    assert.equal(ti({ householdSize: 2, numChildren: 1, familyStatus: 'single', annualNetMonthly: 2000 }).reductionPercent, 6);
+    assert.equal(ti({ householdSize: 2, numChildren: 0, familyStatus: 'married', annualNetMonthly: 2000 }).reductionPercent, 6);
+    // Alleinstehende: Tabelle 1 Person bei 2.000 € = 14,1 % ohne Minderung → 282 (anrechenbar 200 → 0)
+    const single = ti({ householdSize: 1, annualNetMonthly: 2000 });
+    assert.equal(single.zumutbarPercent, 14.1);
+    assert.equal(single.amount, 0);
+    // Mindestens 0 %: Familie bei niedrigem Einkommen (Tabelle 0,1 % − 6 → 0)
+    assert.equal(ti({ householdSize: 2, numChildren: 1, familyStatus: 'single', annualNetMonthly: 1410 }).zumutbarPercent, 0);
+});
+
+test('Tirol Wohnbeihilfe: Rundung auf volle Euro, unter 7 € keine Beihilfe (Punkt 6), Eigentum', () => {
+    // 1 Person, 1.500 €: Beginn 1.300 → (1.500 − 1.300) / 5 = 40 → 41. Stufe = 4,1 % → 61,50 €
+    // Aufwand 68 → 6,50 → kaufmännisch 7 (Land: 7); 67,99 → 6,49 → 6 → unter 7 → keine Beihilfe (Land: 0)
+    const o = { annualNetMonthly: 1500 };
+    assert.equal(ti({ ...o, monthlyRent: 68 }).amount, 7);
+    assert.equal(ti({ ...o, monthlyRent: 68.49 }).amount, 7); // 6,99 → 7
+    assert.equal(ti({ ...o, monthlyRent: 68.5 }).amount, 7); // 7,00
+    assert.equal(ti({ ...o, monthlyRent: 69 }).amount, 8); // 7,50 → 8 (Land: 8)
+    assert.equal(ti({ ...o, monthlyRent: 70 }).amount, 9); // 8,50 → 9 (Land: 9)
+    assert.equal(ti({ ...o, monthlyRent: 75 }).amount, 14); // 13,50 → 14 (Land: 14)
+    const low = ti({ ...o, monthlyRent: 67.99 });
+    assert.equal(low.amount, 0);
+    assert.equal(low.eligible, false);
+    assert.match(low.reason, /unter 7 €/);
+    assert.equal(ti({ ...o, monthlyRent: 67 }).amount, 0); // 5,50 → 6 → unter 7
+    // zumutbar nicht niedriger als anrechenbar
+    const none = ti({ ...o, monthlyRent: 61.5 });
+    assert.equal(none.amount, 0);
+    assert.match(none.reason, /nicht niedriger/);
+    // Eigentum/Kredit: nur Annuitätenbeihilfe (nicht erfasst)
+    for (const t of ['owned', 'loan']) {
+        const r = ti({ ...o, monthlyRent: 600, housingType: t });
+        assert.equal(r.amount, 0);
+        assert.match(r.reason, /Eigentum/);
+    }
+});
+
+test('Tirol Wohnbeihilfe: Satz je Gemeinde (Auslegung: Regelsatz 4 €/m²; Parameter tirolRatePerSqm für 2–6 €/m²)', () => {
+    // 2 Personen, 1.500 €: 70 m²; Beginn 1.400 → (1.500 − 1.400) / 5 = 20 → 21. Stufe = 2,1 % → 31,50 €
+    const o = { householdSize: 2, numChildren: 0, familyStatus: 'single', annualNetMonthly: 1500, apartmentSize: 70, monthlyRent: 2000 };
+    assert.equal(ti(o).ratePerSqm, 4);
+    assert.equal(ti(o).amount, 249); // 280 − 31,50 = 248,50 → 249 (Land, 4-€-Gemeinde: 249)
+    assert.equal(ti({ ...o, tirolRatePerSqm: 6 }).amount, 389); // 420 − 31,50 = 388,50 → 389 (Land: Innsbruck 389)
+    assert.equal(ti({ ...o, tirolRatePerSqm: 5 }).amount, 319); // 350 − 31,50 = 318,50 → 319 (Land: Schwaz 319)
+    // Warnung weist auf die Gemeinde-Förderung hin
+    assert.match(ti(o).warning, /Gemeinde/);
+    assert.match(ti(o).warning, /80 %/);
+});
+
+test('Tirol Wohnbeihilfe: Einkommen = Jahresnetto/12 inkl. Familienbonus Plus und AVAB/AEAB (Auslegung: mindern die Lohnsteuer)', () => {
+    // 1 Person, 2.000 € → 14,1 % (282,00 €); mit 100 € Steuerabsetzbeträgen/Monat: 2.100 € → (2.100 − 1.300) / 5 = 160 → 161. Stufe = 16,1 % → 338,10 €
+    assert.equal(ti({ annualNetMonthly: 2000 }).income, 2000);
+    const w = ti({ annualNetMonthly: 2000, taxCreditsMonthly: 100 });
+    assert.equal(w.income, 2100);
+    assert.equal(w.zumutbarPercent, 16.1);
+    assert.equal(w.reasonableHousingCost, 338.1);
+    // Rechner: Alleinerziehende, 2.800 € brutto, 1 Kind: Jahresnetto/12 = 2.426,26 € + Familienbonus Plus 2.000 €/12 (166,67) = 2.592,93 €
+    // 2 Personen (Beginn 1.400 €): Stufe 239 → 23,9 % → höchstens 22 %; Familie −6 → 16 % → 414,87 € > anrechenbar 280 → keine Beihilfe
+    const sc = runScenario({ monthlyGross: 2800, familyStatus: 'single', children: [{ age: 5 }], childrenAges: [5], monthlyRent: 800, apartmentSize: 60, housingType: 'rent', federalState: 'tyrol' });
+    assert.equal(sc.benefits.familienbonus.usedBonus, 2000);
+    assert.equal(round2(sc.tax.annualNet / 12), 2426.26);
+    assert.equal(round2(sc.benefits.wohnbeihilfe.income), 2592.93);
+    assert.equal(sc.benefits.wohnbeihilfe.zumutbarPercent, 16);
+    assert.equal(sc.benefits.wohnbeihilfe.reasonableHousingCost, 414.87);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 0);
+});
+
+test('Tirol: Mietzinsbeihilfe mindert die Wohnleistung der Sozialhilfe (TMSG, Modus „housing“) – Zusammenspiel im Rechner', () => {
+    // 900 € brutto, Miete 600 €, 1 Person: Jahresnetto/12 = 892,74 € < 1.300 € → 0 % → Beihilfe = 50 m² × 4 = 200 €
+    const sc = runScenario({ monthlyGross: 900, familyStatus: 'single', monthlyRent: 600, apartmentSize: 50, housingType: 'rent', federalState: 'tyrol' });
+    assert.equal(round2(sc.tax.annualNet / 12), 892.74);
+    assert.equal(sc.benefits.wohnbeihilfe.zumutbarPercent, 0);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 200);
+    assert.equal(data.sozialhilfeLaender.tyrol.wohnbeihilfe, 'housing');
+    // Sozialhilfe um genau die Beihilfe niedriger als ohne (mindert den Wohnanteil), kein gegenseitiger Ausschluss
+    const ohne = B.calculateSozialhilfeLand({ numChildren: 0, familyStatus: 'single', housingType: 'rent', monthlyGross: 900, monthlyNetIncome: sc.tax.netLaufend, monthlyRent: 600, wohnbeihilfe: 0 }, 'tyrol');
+    assert.equal(sc.benefits.sozialhilfe.amount, round2(ohne.amount - 200));
+    assert.ok(sc.benefits.wohnbeihilfe.eligible && sc.benefits.sozialhilfe.eligible);
+});
+
+test('berechnungen.html: Tirol-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, Stand, Gemeinde-Einordnung und Auslegungen', () => {
+    const html = readPage('berechnungen.html');
+    const sec = sectionById(html, 'wohnbeihilfe');
+    const i = sec.indexOf('<!-- Tirol -->');
+    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(i > 0 && block.length > 500, 'Tirol-Abschnitt fehlt');
+    const text = textOf(block);
+    assert.ok(!/Näherung, ungeprüft/.test(text), 'Tirol-Abschnitt trägt noch das Näherungs-Label');
+    const c = data.wohnbeihilfe.tyrol;
+    for (const k of ['_source', '_sourceRichtlinie', '_sourceWbfRichtlinie', '_sourceInfo', '_sourceCalculator']) assert.ok(block.includes(c[k]), `Quelle ${k}`);
+    assert.ok(text.includes('Stand 07.12.2026'));
+    assert.match(text, /Gemeinde-Förderung/);
+    assert.match(text, /80 % das Land und zu 20 % die Gemeinde/);
+    assert.match(text, /geförderte/);
+    assert.match(text, /Auslegungen/);
+    assert.match(text, /2,00 bis 6,00 € je m²/);
+    assert.match(text, /Regelsatz/);
+    assert.match(text, /Beihilfenrechner des Landes/);
+    assert.match(text, /angefangene/);
+    const r = B.calculateWohnbeihilfeTirol({ householdSize: 3, numChildren: 1, familyStatus: 'married', monthlyNetIncome: 2200, monthlyRent: 600, apartmentSize: 70, housingType: 'rent' });
+    assert.equal(r.amount, 182);
+    const ex = textOf(sectionById(html, 'beispiel-wohnbeihilfe-tirol'));
+    assert.ok(ex.includes(euro(r.amount)) && ex.includes(euro(r.reasonableHousingCost)) && ex.includes(euro(r.assessableHousingCost)), 'Beispiel = Code');
+    // Tirol steht nicht mehr in der Näherungstabelle und nicht mehr in deren Quellenliste
+    const generic = sec.slice(sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(!/<td><strong>Tirol<\/strong><\/td>/.test(generic), 'Tirol noch in der Näherungstabelle');
+    assert.ok(!/>Tirol<\/a>/.test(generic), 'Tirol noch in der Quellenliste der Näherung');
+    const lt = textOf(sectionById(html, 'laender'));
+    assert.ok(lt.includes(data.laenderStatus.tyrol.wohnbeihilfe.label));
 });

@@ -481,6 +481,88 @@ const BenefitsCalculator = {
     },
 
     /**
+     * Tirol: Mietzinsbeihilfe nach der Richtlinie „Mietzins- und Annuitätenbeihilfe“ (Ausgabe 1.1.2025, Land Tirol).
+     * Die „Wohnbeihilfe“ der Wohnbauförderungsrichtlinie 2026 (Punkt 7, Anlage 2) gilt nur für geförderte Wohnungen
+     * (Förderungskredit / Annuität) und wird NICHT nachgebaut; die Mietzinsbeihilfe für nicht geförderte Mietwohnungen
+     * ist eine Förderung von Land (80 %) und Gemeinde (20 %).
+     * Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (Punkt 1), kaufmännisch auf volle € gerundet, unter 7 € keine Beihilfe (Punkt 6).
+     * anrechenbar = min(Wohnungsaufwand, Satz je m² × förderbare Nutzfläche) (Punkt 2); Satz höchstens 4 €/m², je Gemeinde bis 6 €/m².
+     * förderbare Nutzfläche: 1 Person 50 m² (unabhängig von der tatsächlichen Fläche), je weitere Person +20 m², höchstens 110 m²;
+     * Wohnung über 110 m²: tatsächliche Fläche, bei 5 Personen höchstens 130 m², ab 6 Personen höchstens 150 m² (Punkt 2;
+     * bis 4 Personen bleibt es bei 50/70/90/110 m², so rechnet auch der Beihilfenrechner des Landes).
+     * zumutbar = Prozentsatz (Anlage, nach Personen im Haushalt und Familieneinkommen) × Familieneinkommen;
+     * Prozentsatz: ab (1.200 + 100 × Personen) € je 5 € 0,1 % mehr, höchstens (24 − Personen) %; bei „Familie“ − 6 Prozentpunkte
+     * bis 2.799,99 €, ab 2.800 € je angefangene 10 € Überschreitung 0,1 weniger (Punkt 1; 2.800 € = 1. Stufe nach dem Beihilfenrechner).
+     * AUSLEGUNGEN (siehe wohnbeihilfe.tyrol._note): Satz je Gemeinde nicht erfasst (Regelsatz 4 €/m²), Bruttomiete als Wohnungsaufwand,
+     * „Paar“ = verheiratet, Behinderungs-Minderung und Einkommen weiterer Personen ohne Familienbeihilfe nicht erfasst.
+     */
+    tirolPercent(config, persons, income) {
+        const z = config.zumutbar;
+        // Die Tabelle endet bei 10 Personen; ab 11 Personen wird die Tabellenregel fortgesetzt (wie im Beihilfenrechner des Landes)
+        const p = Math.max(1, persons);
+        const start = z.startIncome + (p - 1) * z.startPerPerson;
+        if (income < start) return 0;
+        // Stufen zu je 5 €: ab Einkommensgrenze (inklusive) 0,1 %, je weitere 5 € um 0,1 mehr (Anlage: „≥ … <“)
+        const steps = Math.floor(Math.round((income - start) / z.stepEuro * 1e6) / 1e6) + 1;
+        const maxTenths = Math.max(0, Math.round((z.maxPctOnePerson - (p - 1) * z.maxPctLessPerPerson) * 10));
+        return Math.min(steps, maxTenths) / 10;
+    },
+
+    calculateWohnbeihilfeTirol(params) {
+        const { householdSize, numChildren = 0, monthlyRent, apartmentSize, housingType, familyStatus } = params;
+        const config = this.getWohnbeihilfeConfig('tyrol');
+        const fed = { federalState: 'tyrol', federalStateName: 'Tirol' };
+        if (!config || !config.zumutbar) return { eligible: false, amount: 0, reason: 'Keine Daten für Tirol', ...fed };
+        if (housingType && housingType !== 'rent') {
+            return { eligible: false, amount: 0, reason: 'Eigentum: nur Annuitätenbeihilfe (braucht Kreditannuität, nicht erfasst)', ...fed };
+        }
+
+        // Familieneinkommen: gesamtes Netto-Jahreseinkommen inkl. Sonderzahlungen ÷ 12 (Land Tirol, Wohnbeihilfe – Information):
+        // Jahresbrutto ohne Familienbeihilfe − Werbungskosten (Sozialversicherung, ohne Pauschale) − Lohnsteuer (Punkt 4).
+        // Familienbonus Plus und AVAB/AEAB mindern die Lohnsteuer und erhöhen daher das Einkommen (Auslegung: wie vom Arbeitgeber berücksichtigt).
+        const income = (params.annualNetMonthly ?? params.monthlyNetIncome) + (params.taxCreditsMonthly || 0);
+        const persons = Math.max(1, householdSize);
+
+        // zumutbare Wohnungsaufwandsbelastung (Punkt 1, Anlage)
+        const tablePct = this.tirolPercent(config, persons, income);
+        // „Familie“: verheiratet (Paar) oder Alleinerziehende/Lebensgemeinschaft mit Kind (Familienbeihilfe)
+        const isFamily = familyStatus === 'married' || numChildren > 0;
+        const red = config.reduction;
+        let reduction = 0;
+        if (isFamily) {
+            // ab 2.800 € je angefangene 10 € über 2.799,99 € um 0,1 Prozentpunkte weniger (2.800 € = 1. Stufe; Beihilfenrechner des Landes)
+            const steps = income < red.fromIncome ? 0 : Math.floor(Math.round((income - red.fromIncome) / red.perEuro * 1e6) / 1e6) + 1;
+            reduction = Math.max(0, Math.round((red.pct - steps * red.pctPerStep) * 10) / 10);
+        }
+        const pct = Math.max(0, Math.round((tablePct - reduction) * 10) / 10);
+        const reasonable = income * pct / 100;
+
+        // förderbare Nutzfläche (Punkt 2)
+        const as = config.appropriateSize;
+        let eligibleArea = Math.min(as.first + (persons - 1) * as.perAdditional, as.max);
+        // über 110 m²: tatsächliche Fläche nur bei 5 Personen (höchstens 130 m²) und ab 6 Personen (höchstens 150 m²);
+        // bis 4 Personen bleibt es bei 50/70/90/110 m² (Beihilfenrechner des Landes)
+        if (persons >= 5 && apartmentSize > as.max) {
+            eligibleArea = Math.min(apartmentSize, persons >= 6 ? as.largeFlat.from6Persons : as.largeFlat.from5Persons);
+        }
+
+        // anrechenbarer Wohnungsaufwand: höchstens Satz je m² × förderbare Fläche, sonst der tatsächliche Aufwand
+        const rate = params.tirolRatePerSqm ?? config.ratePerSqm;
+        const assessable = Math.min(monthlyRent, rate * eligibleArea);
+
+        const benefit = Math.round(Math.round((assessable - reasonable) * 100) / 100);
+        const base = {
+            assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
+            zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: rate, ...fed,
+            warning: 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Regelsatz der Richtlinie); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.'
+        };
+        if (benefit < config.minBenefit) {
+            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € (Richtlinie Mietzins- und Annuitätenbeihilfe, Punkt 6)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', ...base };
+        }
+        return { eligible: true, amount: benefit, ...base };
+    },
+
+    /**
      * Calculate Wohnbeihilfe for other federal states (generic)
      */
     calculateWohnbeihilfeGeneric(params, state) {
@@ -852,6 +934,7 @@ const BenefitsCalculator = {
                 annualNetMonthly: situation.annualNetHousehold != null ? situation.annualNetHousehold / 12 : undefined,
                 annualNetOwnMonthly: situation.annualNetOwn != null ? situation.annualNetOwn / 12 : undefined,
                 annualNetPartnerMonthly: situation.annualNetPartner != null ? situation.annualNetPartner / 12 : undefined,
+                taxCreditsMonthly: situation.annualNetHousehold != null ? totalTaxCredits / 12 : 0,
                 housingType: situation.housingType,
                 familyStatus,
                 familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
@@ -862,6 +945,7 @@ const BenefitsCalculator = {
                 case 'steiermark': wohnbeihilfe = this.calculateWohnbeihilfeSteiermark(wohnParams); break;
                 case 'upperAustria': wohnbeihilfe = this.calculateWohnbeihilfeOOE(wohnParams); break;
                 case 'salzburg': wohnbeihilfe = this.calculateWohnbeihilfeSalzburg(wohnParams); break;
+                case 'tyrol': wohnbeihilfe = this.calculateWohnbeihilfeTirol(wohnParams); break;
                 default: wohnbeihilfe = this.calculateWohnbeihilfeGeneric(wohnParams, federalState); break;
             }
         }

@@ -1,6 +1,6 @@
 # Länderwerte 2026: Belegstand je Bundesland
 
-**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich und Salzburg 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg und Tirol 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
 `wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
 
 Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
@@ -8,7 +8,7 @@ verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel bele
 ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
 Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
 Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
-Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg) 2026-12-07 HTTP 200.
+Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol) 2026-12-07 HTTP 200.
 
 ## Übersicht
 
@@ -19,7 +19,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 | Niederösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Oberösterreich | belegt: belegt | belegt: belegt (Oö. Wohnbeihilfen-VO 2012) | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
-| Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
+| Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | teilweise: Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) belegt; Satz je Gemeinde, Bruttomiete und Behinderung ungeprüft; Wohnbeihilfe für geförderte Wohnungen nicht erfasst | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
 | Vorarlberg | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
 | Kärnten | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
 | Burgenland | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft |
@@ -125,14 +125,18 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000455>
   - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html>
   - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf>
-- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+- **Wohnbeihilfe** (teilweise): Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) belegt; Satz je Gemeinde, Bruttomiete und Behinderung ungeprüft; Wohnbeihilfe für geförderte Wohnungen nicht erfasst
   - <https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/>
+  - <https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/rl-muab_01-01-2025.pdf>
+  - <https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/wbf-richtlinie_01-01-2026.pdf>
+  - <https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/wohnbeihilfe/wohnbeihilfe-information/>
+  - <https://portal.tirol.gv.at/FitWeb/beihilfenrechner.show>
 - **Kinderbetreuung** (teilweise): 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft
   - <https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/>
 
   Sozialhilfe: TMSG idF ab 1.7.2026: Bemessungsgrundlage § 5a (100/70 %, Kinder 30/25/21/17/14/12 %), Lebensunterhalt 60 % (§ 5b), Wohnen nach tatsächlichem Aufwand plus 15-%-Pauschale, höchstens 70 % der Bemessungsgrundlage (§ 5c), Alleinstehende höchstens 825 € (LGBl. Nr. 45/2026 § 1 Abs. 2), Zuschläge Alleinerziehende 10/7,5/5/3 % (§ 5d). Ausgangsbetrag 2026: 1.229,89 € (LGBl. Nr. 98/2025); Euro-Beträge daraus abgeleitet. Die bezirksweisen Höchstbeträge (Anlage zu LGBl. Nr. 45/2026) sind nicht modelliert; der Rechner nimmt die gesetzliche Obergrenze von 70 % an (in vielen Bezirken niedriger). Mietzins-/Wohnbeihilfe mindert die Wohnleistung. Freibetrag 35 %, höchstens 35 % des Ausgangsbetrags. Der Freibetrag gilt laut TMSG § 15 Abs. 3 lit. a auch dauerhaft für erwerbstätige Alleinerziehende mit Kind bis zum Ende des Pflichtschulalters; der Rechner wendet ihn nur an, wenn der Wiedereinsteiger-Haken gesetzt ist (konservativ). Jänner–Juni 2026 galt das alte System (nicht modelliert).
 
-  Wohnbeihilfe: Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+  Wohnbeihilfe: Tiroler Mietzinsbeihilfe nach der Richtlinie „Mietzins- und Annuitätenbeihilfe“ (Amt der Tiroler Landesregierung, Ausgabe 1.1.2025; am 7.12.2026 auf der Landesseite als geltende Richtlinie verlinkt). Die Zumutbarkeitstabelle (Anlage) ist Ziffer für Ziffer gleich der Anlage 2 der Wohnbauförderungsrichtlinie 2026 (Ausgabe 1.1.2026). KLASSIFIZIERUNG: Tirol kennt zwei Beihilfen. (a) „Wohnbeihilfe“ (Wohnbauförderungsrichtlinie 2026 Punkt 7, Anlage 2): nur für geförderte Wohnungen (Förderungskredit nach WFG/TWFG), der Wohnungsaufwand ist der Annuitäten-/Kreditanteil des Mietzinses; NICHT nachgebaut, weil der Rechner keine Eingabe „geförderte Wohnung“ und keine Annuität hat. (b) „Mietzinsbeihilfe“ (Richtlinie Mietzins- und Annuitätenbeihilfe) für nicht geförderte Mietwohnungen bei Vermietung direkt durch den Eigentümer: eine Förderung von Land (80 %) und Gemeinde (20 %); die Gemeinde muss mitzahlen, sonst gibt es keine Beihilfe (Punkt 8). Diese Beihilfe ist nachgebaut. Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (Punkt 1), kaufmännisch auf volle Euro gerundet, unter 7 € keine Beihilfe (Punkt 6). Anrechenbar = der tatsächliche Wohnungsaufwand, höchstens Satz je m² × förderbare Nutzfläche (Punkt 2): Satz höchstens 4 €/m², auf Ansuchen einzelner Gemeinden bis 6 €/m²; förderbare Nutzfläche 1 Person 50 m² (unabhängig von der tatsächlichen Fläche), je weitere Person +20 m², höchstens 110 m²; bei Wohnungen über 110 m² die tatsächliche Fläche, bei 5 Personen höchstens 130 m², ab 6 Personen höchstens 150 m². Zumutbar = Prozentsatz laut Zumutbarkeitstabelle (Personen im Haushalt × monatliches Familieneinkommen) × Familieneinkommen; der Prozentsatz beginnt bei (1.200 + 100 × Personen) € mit 0,1 %, steigt je 5 € um 0,1 Prozentpunkte und beträgt höchstens (24 − Personen) % (23 % bei 1 Person bis 14 % bei 10 Personen). Bei „Familie“ (verheiratet oder eingetragene Partner, Alleinerziehende oder Lebensgemeinschaft mit Kind mit Familienbeihilfe), bei Minderung der Erwerbsfähigkeit ab 50 % und bei behindertem Kind sinkt der Prozentsatz bis 2.799,99 € um 6 Prozentpunkte, ab 2.800 € je 10 € Überschreitung um 0,1 weniger (Punkt 1). Gegenprobe: Der Beihilfenrechner des Landes (portal.tirol.gv.at/FitWeb/beihilfenrechner.show) wurde am 7.12.2026 mit über 300 Fällen (1–11 Personen, alle Stufen- und Grenzwerte, Familie/Behinderung, Fläche, Aufwand) verglichen; das Modell stimmt mit dem Rechner auf den Euro überein. AUSLEGUNGEN: (1) Satz je Gemeinde: Die Richtlinie nennt höchstens 4 €/m² (auf Antrag der Gemeinde bis 6 €/m²); der Beihilfenrechner des Landes liefert je Gemeinde 2,00 bis 6,00 €/m² (Abfrage aller 280 Einträge am 7.12.2026: 207 × 4,00 €, 27 × 3,50 €, 13 × 3,00 €, 13 × 5,00 €, 8 × 2,00 €, 4 × 6,00 € (Innsbruck, Kitzbühel, Kirchberg, Westendorf), 8 Gemeinden mit 2,20 bis 2,60 € bzw. 5,50 €). Der Rechner kennt die Gemeinde nicht und rechnet mit dem Regelsatz 4 €/m² (in 74 % der Gemeinden zutreffend); je nach Gemeinde liegt die Beihilfe höher oder niedriger (ungeprüft). Die Funktion kennt dafür den optionalen Parameter tirolRatePerSqm. (2) Wohnungsaufwand: Laut Richtlinie der Hauptmietzins zuzüglich vorgeschriebener angemessener Instandhaltungs- und Verwaltungskosten und Umsatzsteuer (ohne Betriebskosten, Formblatt F8a); der Rechner setzt die eingegebene Bruttomiete (inkl. Betriebskosten) an. Das wirkt nur, wenn der Aufwand unter dem Höchstbetrag (4 € × förderbare Fläche) liegt; dann ist die Beihilfe eher zu hoch. (3) Familieneinkommen = gesamtes Netto-Jahreseinkommen inkl. Sonderzahlungen ÷ 12 des Haushalts (Land Tirol, Wohnbeihilfe – Information; Richtlinie Punkt 4: Jahresbrutto ohne Familienbeihilfe − Werbungskosten ohne Pauschale − Lohnsteuer). Auslegung: Familienbonus Plus und AVAB/AEAB mindern die Lohnsteuer und erhöhen daher das Einkommen (wie vom Arbeitgeber berücksichtigt; wer sie erst über die Veranlagung erhält, hat im Lohnzettel einen höheren Lohnsteuerabzug). Nicht erfasst: Einkommen weiterer Haushaltsmitglieder ohne Familienbeihilfe (z. B. volljährige Kinder: ein Drittel des Einkommens, mindestens der TMSG-Mindestsatz), steuerfreie Bezüge, Unterhalt, ein mögliches Mindesteinkommen („kann“, Wohnbauförderungsrichtlinie 2026, 2.2.6). Kinder im Rechner = Kinder mit Familienbeihilfe. (4) „Familie“: „Paar“ im Rechner gilt als verheiratet (eine Lebensgemeinschaft ohne Kind wäre keine Familie, dort wäre die Beihilfe zu hoch); Alleinerziehende oder Paar mit Kind gelten als Familie. Die Minderung bei Behinderung (Minderung der Erwerbsfähigkeit ab 50 %, behindertes Kind) ist nicht erfasst (Beihilfe dann zu niedrig). (5) Stufen: Die Tabelle nennt je 50-€-Spanne einen Prozentbereich („0,1–1“); der Rechner steigert um 0,1 Prozentpunkte je angefangene 5 € (wie in der Spalte „ab 2.250 €“ der Tabelle), die Minderung ab 2.800 € je angefangene 10 € über 2.799,99 € (2.800 € ist die erste Stufe); beides stimmt mit dem Beihilfenrechner des Landes überein. Die Tabelle endet bei 10 Personen; ab 11 Personen setzt der Rechner die Tabellenregel fort (so rechnet auch der Beihilfenrechner des Landes). (6) Nicht geprüft/nicht modelliert: zweijähriger Hauptwohnsitz in der Gemeinde (bzw. 15 Jahre), Staatsbürgerschaft/Gleichstellung (Drittstaatsangehörige 5 Jahre Hauptwohnsitz in Tirol), Mietvertrag direkt mit dem Eigentümer, Wohnung nicht gefördert, Studierende (Punkt 9), Ablehnung oder Kürzung nach Ermessen (Punkte 10 und 11), Eigentum (Annuitätenbeihilfe braucht die Kreditannuität). Bewilligung jeweils für ein Jahr. Zusammenspiel: Die Mietzins-/Wohnbeihilfe mindert bei der Tiroler Sozialhilfe die Wohnleistung (Modus „housing“, TMSG).
 
   Kinderbetreuung: Tiroler Gratis-Kindergarten: halbtags (20 Wochenstunden) kostenlos für 4- und 5-Jährige. Für jüngere Kinder, Ganztag und Essen legt der Erhalter die Beiträge fest (Krippe: unverbindlicher Richtwert 1,20 €/Stunde ab 2026/27) – Halbtag unter 4 Jahren, Ganztag und Essen sind Schätzwerte, ungeprüft.
 
@@ -198,12 +202,26 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   die Bruttomiete gilt als Hauptmietzins (höchstens 12,57 €/m²), das Ergebnis ist eine Obergrenze, die Hauptmietzins-Grenze (12,57 bzw. 11,17 €/m²) kann
   nicht geprüft werden. Mit neuen Eingaben „davon Betriebskosten“ und „Gemeinde (Stadt/Umland oder sonstige)“ wäre „belegt“ möglich.
   Nicht modelliert: Jungfamilie/wachsende Familie (Alter fehlt), Behinderung, Unterhalt, Staatsbürgerschaft.
+- **Tirol – Mietzinsbeihilfe nachgebaut, Status „teilweise“ (Richtlinie Mietzins- und Annuitätenbeihilfe, Ausgabe 1.1.2025; Zumutbarkeitstabelle
+  identisch mit Anlage 2 der Wohnbauförderungsrichtlinie 2026; Stand 2026-12-07):** Tirol hat zwei Beihilfen. Die „Wohnbeihilfe“
+  (WBF-Richtlinie 2026 Punkt 7) gilt nur für **geförderte** Wohnungen (Aufwand = Annuität, Förderungskredit) und ist wie in NÖ ohne
+  die Eingaben „geförderte Wohnung/Annuität“ nicht abbildbar → nicht nachgebaut. Die **Mietzinsbeihilfe** (nicht geförderte Mietwohnung,
+  Vermietung direkt durch den Eigentümer) ist eine Förderung von **Land (80 %) und Gemeinde (20 %)**; sie ist nachgebaut: anrechenbarer −
+  zumutbarer Aufwand, Zumutbarkeitstabelle (0,1 Prozentpunkte je 5 € ab 1.200 + 100 × Personen €, höchstens 24 − Personen %), Familien-/Behinderungs-Minderung
+  6 Prozentpunkte bis 2.799,99 € (danach 0,1 je angefangene 10 €), förderbare Nutzfläche 50/70/90/110 m² (5 Personen bis 130 m², ab 6 bis 150 m²
+  bei großer Wohnung), Satz höchstens 4 €/m², Rundung auf volle €, ab 7 €. Gegenprobe: Beihilfenrechner des Landes
+  (<https://portal.tirol.gv.at/FitWeb/beihilfenrechner.show>), über 300 Fälle auf den Euro gleich. **Offen:** Der **Satz je Gemeinde** liegt laut
+  Beihilfenrechner zwischen 2,00 und 6,00 €/m² (280 Einträge: 207 × 4,00, 27 × 3,50, 13 × 3,00, 13 × 5,00, 8 × 2,00, 4 × 6,00 u. a. Innsbruck, Kitzbühel,
+  8 sonstige); der Rechner hat keine Gemeinde-Eingabe und nimmt den Regelsatz 4 €/m² (Funktionsparameter `tirolRatePerSqm` vorhanden). Weiter:
+  Bruttomiete statt Hauptmietzins (+ Instandhaltung/Verwaltung/USt, ohne Betriebskosten), „Paar“ = verheiratet, Behinderungs-Minderung und Einkommen weiterer
+  Personen ohne Familienbeihilfe nicht erfasst, 2 Jahre Hauptwohnsitz in der Gemeinde, Staatsbürgerschaft, Studierende, Ermessen/Härtefälle nicht geprüft. Mit neuen Eingaben
+  „Gemeinde“ und „davon Betriebskosten“ wäre „belegt“ möglich (Gemeindesätze: auf den Landesseiten keine Tabelle gefunden, nur über den Beihilfenrechner abfragbar).
 - **Niederösterreich – nicht umgesetzt (bewusst):** Die Regeln sind öffentlich (NÖ Wohnungsförderungsrichtlinien 2019,
   §§ 38–50 und Beilage B), aber die Wohnbeihilfe gibt es nur für **geförderte** Wohnungen, der Aufwand ist die
   **Annuität** (je m² gedeckelt, 4,00/4,50/2,00 €), nicht die Miete, und das Einkommen ist das Vorjahres-Jahreseinkommen.
   Der Rechner kennt weder „geförderte Wohnung“ noch Annuität/Förderart. Ohne diese Eingaben wäre jeder Wert erfunden
   → Label bleibt „Näherung, ungeprüft“. Details und Vorschlag für neue Eingaben:
-  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Tirol, Vbg, Ktn, Bgld: noch nicht bearbeitet.
+  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Vbg, Ktn, Bgld: noch nicht bearbeitet.
 
 ## Rechenregeln Sozialhilfe der Länder (Modell)
 
