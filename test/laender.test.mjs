@@ -395,7 +395,7 @@ test('berechnungen.html: OÖ-Wohnbeihilfe ohne Näherungs-Label, mit Quellen und
     const html = readPage('berechnungen.html');
     const sec = sectionById(html, 'wohnbeihilfe');
     const i = sec.indexOf('<!-- Oberösterreich -->');
-    const ooeBlock = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    const ooeBlock = sec.slice(i, sec.indexOf('<!-- Salzburg -->'));
     assert.ok(i > 0 && ooeBlock.length > 500, 'OÖ-Abschnitt fehlt');
     assert.ok(!/Näherung|ungeprüft/.test(textOf(ooeBlock)), 'OÖ-Abschnitt trägt noch ein Näherungs-Label');
     for (const u of data.laenderStatus.upperAustria.wohnbeihilfe.sources) assert.ok(ooeBlock.includes(u.replace(/&/g, '&amp;')), `Quelle ${u}`);
@@ -410,4 +410,239 @@ test('berechnungen.html: OÖ-Wohnbeihilfe ohne Näherungs-Label, mit Quellen und
     assert.ok(lt.includes('belegt (Oö. Wohnbeihilfen-VO 2012)'));
     // Das Näherungsmodell wird nicht mehr für OÖ ausgewiesen
     assert.ok(!/<td><strong>Oberösterreich<\/strong><\/td>\s*<td>€1\.451/.test(html));
+});
+
+// ---- Salzburg: (erweiterte) Wohnbeihilfe nach S.WFG 2025 §§ 31–33 und S.WFV 2025 §§ 23–25 mit Anlage A ----
+// Handrechnung: zumutbar = Prozentsatz × Haushaltseinkommen; Prozentsatz = Anlage A (Spalte = Personen im Haushalt, Zeile = erste
+// Stufe „bis“ ≥ Einkommen) − 4 je Kind − 3 Alleinerziehende − 1 ab 3 Kindern, mindestens 0, höchstens 25.
+// maßgeblich = min(Miete; 12,57 × Fläche) × min(1; förderbare Fläche / Fläche); WBH = maßgeblich − zumutbar; ab 5 €.
+// AUSLEGUNGEN (siehe wohnbeihilfe.salzburg._note) sind unten jeweils mit „Auslegung“ markiert.
+const sbg = (o) => B.calculateWohnbeihilfeSalzburg({ householdSize: 1, numChildren: 0, familyStatus: 'single', monthlyNetIncome: 1650, monthlyRent: 640, apartmentSize: 80, housingType: 'rent', ...o });
+
+test('Salzburg Wohnbeihilfe: Status teilweise, Quellen, Stand und Werte aus Gesetz/Verordnung 2026', () => {
+    const st = data.laenderStatus.salzburg.wohnbeihilfe;
+    assert.equal(st.status, 'teilweise');
+    assert.match(st.label, /ungeprüft/);        // Miete = Bruttomiete, Hauptmietzins-Grenze/Gemeinde nicht prüfbar
+    assert.ok(!/^Näherung, ungeprüft$/.test(st.label));
+    assert.equal(st.stand, '2026-12-07');
+    assert.ok(st.sources.some(u => /LrSbg&Gesetzesnummer=20001524/.test(u)), 'S.WFV 2025');
+    assert.ok(st.sources.some(u => /LrSbg&Gesetzesnummer=20001522/.test(u)), 'S.WFG 2025');
+    assert.ok(st.sources.some(u => /LSB40029026\/Anlage_A\.pdf/.test(u)), 'Anlage A');
+    const c = data.wohnbeihilfe.salzburg;
+    assert.equal(c._status, 'teilweise verifiziert 2026');
+    assert.equal(c.zumutbarTable.rows.length, 101);
+    assert.equal(c.zumutbarTable.firstUpTo, 668.1);
+    assert.equal(c.zumutbarTable.step, 45.9);
+    // Anlage A: Zeile „bis 1.677,90 €“ (Index 22) und letzte Zeile „bis 5.258,10 €“
+    assert.deepEqual(c.zumutbarTable.rows[22], [14.25, 12, 10.5, 9, 9.75, 10.5]);
+    assert.deepEqual(c.zumutbarTable.rows[100], [64.75, 57.25, 53, 50.75, 50.25, 50.75]);
+    assert.equal(round2(668.1 + 22 * 45.9), 1677.9);
+    assert.equal(round2(668.1 + 100 * 45.9), 5258.1);
+    assert.equal(c.maxPct, 25);
+    assert.deepEqual(c.reductions, { perChild: 4, singleParent: 3, manyChildren: 1, manyChildrenFrom: 3 });
+    assert.deepEqual(c.appropriateSize, { bySize: [55, 65, 80, 90], furtherPerson: 10, singleParent: 80, max: 150 });
+    // Richtwert 9,31 € (ab 1.4.2026) + 35 % bzw. + 20 %, kaufmännisch auf 2 Stellen: 12,57 / 11,17
+    assert.equal(round2(c.hauptmietzinsLimit.richtwert * 1.35), c.hauptmietzinsLimit.core);
+    assert.equal(round2(c.hauptmietzinsLimit.richtwert * 1.2), c.hauptmietzinsLimit.other);
+    assert.equal(c.hauptmietzinsLimit.core, 12.57);
+    assert.equal(c.hauptmietzinsLimit.other, 11.17);
+    assert.equal(c.minBenefit, 5);
+});
+
+test('Salzburg Wohnbeihilfe: Normalfall (Beispiel des Landes: Alleinerzieherin, 1 Kind, 1.650 €, 80 m², 640 €)', () => {
+    // 2 Personen, „bis 1.677,90“: 12,00 % − 4 (Kind) − 3 (Alleinerziehende) = 5 % → 82,50; 640 − 82,50 = 557,50
+    const r = sbg({ householdSize: 2, numChildren: 1 });
+    assert.equal(r.tablePercent, 12);
+    assert.equal(r.zumutbarPercent, 5);
+    assert.equal(r.reasonableHousingCost, 82.5);
+    assert.equal(r.eligibleArea, 80);
+    assert.equal(r.assessableHousingCost, 640);
+    assert.equal(r.amount, 557.5);
+    // 1 Person, 1.200 €, 600 €, 50 m²: „bis 1.218,90“ = 6,75 % → 81,00; 600 − 81 = 519,00
+    assert.equal(sbg({ monthlyNetIncome: 1200, monthlyRent: 600, apartmentSize: 50 }).amount, 519);
+});
+
+test('Salzburg Wohnbeihilfe: Einkommensstufen („bis“ inklusive), Nullstufe und 0 %-Bereich', () => {
+    const o = { monthlyRent: 600, apartmentSize: 50 };
+    // genau an der Stufengrenze 1.218,90 → 6,75 % → 1.218,90 × 6,75 % = 82,2758 → 82,28 (kaufmännisch) → 600 − 82,28 = 517,72
+    const at = sbg({ ...o, monthlyNetIncome: 1218.9 });
+    assert.equal(at.tablePercent, 6.75);
+    assert.equal(at.reasonableHousingCost, 82.28);
+    assert.equal(at.amount, 517.72);
+    // 1 Cent darüber: nächste Stufe „bis 1.264,80“ = 7,50 % → 91,42 (1.218,91 × 7,5 % = 91,41825) → 508,58
+    const over = sbg({ ...o, monthlyNetIncome: 1218.91 });
+    assert.equal(over.tablePercent, 7.5);
+    assert.equal(over.reasonableHousingCost, 91.42);
+    assert.equal(over.amount, 508.58);
+    // 0 %-Bereich 1 Person bis 805,80 €; 851,70 € → 0,75 %
+    assert.equal(sbg({ ...o, monthlyNetIncome: 805.8 }).tablePercent, 0);
+    assert.equal(sbg({ ...o, monthlyNetIncome: 805.8 }).amount, 600);
+    assert.equal(sbg({ ...o, monthlyNetIncome: 805.81 }).tablePercent, 0.75);
+    assert.equal(sbg({ ...o, monthlyNetIncome: 300 }).tablePercent, 0);       // unter der ersten Stufe 668,10
+    assert.equal(sbg({ ...o, monthlyNetIncome: 668.1 }).tablePercent, 0);
+    assert.equal(sbg({ ...o, householdSize: 2, monthlyNetIncome: 989.4 }).tablePercent, 0.75); // 2 Personen: 0 % bis 943,50, dann 0,75 % bis 989,40
+    assert.equal(sbg({ ...o, householdSize: 2, monthlyNetIncome: 943.5 }).tablePercent, 0);
+});
+
+test('Salzburg Wohnbeihilfe: Spalte je Haushaltsgröße (Haushaltssumme, jede Person zählt) und ab 7 Personen', () => {
+    // Zeile „bis 2.045,10“ (Einkommen 2.000): 1 P. 20,25 | 2 P. 18,00 | 3 P. 16,50 | 4 P. 15,00 | 5 P. 15,25 | 6 P. 15,75
+    // (die Spalten sind NICHT monoton: 5 und 6 Personen liegen über 4 Personen)
+    const expected = [20.25, 18, 16.5, 15, 15.25, 15.75];
+    expected.forEach((pct, i) => assert.equal(B.salzburgPercent(data.wohnbeihilfe.salzburg, i + 1, 2000), pct, `${i + 1} Personen`));
+    // Fußnote 1: ab der 7. Person je weitere Person −1 Prozentpunkt
+    assert.equal(B.salzburgPercent(data.wohnbeihilfe.salzburg, 7, 2000), 14.75);
+    assert.equal(B.salzburgPercent(data.wohnbeihilfe.salzburg, 8, 2000), 13.75);
+    // Paar mit 2 Kindern = 4 Personen: 15,00 − 8 = 7 % von 2.000 = 140,00
+    const fam = sbg({ householdSize: 4, numChildren: 2, familyStatus: 'married', monthlyNetIncome: 2000, monthlyRent: 800, apartmentSize: 90 });
+    assert.equal(fam.zumutbarPercent, 7);
+    assert.equal(fam.reasonableHousingCost, 140);
+    assert.equal(fam.amount, 660);
+});
+
+test('Salzburg Wohnbeihilfe: Abschläge je Kind, Alleinerziehende (nur ohne Partner) und kinderreich', () => {
+    const o = { monthlyNetIncome: 2000, monthlyRent: 700, apartmentSize: 80 };
+    // Paar ohne Kinder (2 P.): 18,00 % → 360,00
+    assert.equal(sbg({ ...o, householdSize: 2, familyStatus: 'married' }).reasonableHousingCost, 360);
+    // Paar mit 1 Kind (3 P.): 16,50 − 4 = 12,5 % → 250,00
+    assert.equal(sbg({ ...o, householdSize: 3, numChildren: 1, familyStatus: 'married' }).reasonableHousingCost, 250);
+    // Alleinerziehend mit 1 Kind (2 P.): 18,00 − 4 − 3 = 11 % → 220,00 (Paar mit Kind bekommt die 3 Punkte NICHT)
+    const sp = sbg({ ...o, householdSize: 2, numChildren: 1, familyStatus: 'single' });
+    assert.equal(sp.zumutbarPercent, 11);
+    assert.equal(sp.reasonableHousingCost, 220);
+    // Paar mit 3 Kindern (5 P.): 15,25 − 12 − 1 (kinderreich ab 3 Kindern) = 2,25 % → 45,00; mit 2 Kindern kein Zusatzabzug (4 P.: 15 − 8 = 7)
+    assert.equal(sbg({ ...o, householdSize: 5, numChildren: 3, familyStatus: 'married' }).reasonableHousingCost, 45);
+    assert.equal(sbg({ ...o, householdSize: 4, numChildren: 2, familyStatus: 'married' }).zumutbarPercent, 7);
+    // Alleinerziehend mit 3 Kindern (4 P.): 15,00 − 12 − 3 − 1 = −1 → Auslegung: nicht unter 0 % → zumutbar 0, WBH = ganzer maßgeblicher Aufwand
+    const big = sbg({ ...o, householdSize: 4, numChildren: 3, familyStatus: 'single', apartmentSize: 80 });
+    assert.equal(big.zumutbarPercent, 0);
+    assert.equal(big.amount, 700);
+});
+
+test('Salzburg Wohnbeihilfe: 25-%-Grenze (§ 23 Abs. 2 S.WFV; Auslegung: nach den Abschlägen)', () => {
+    // 1 Person, 2.400 €: „bis 2.412,30“ = 26,25 % → auf 25 % begrenzt → 600,00; Miete 650 (55 m²) → 50,00 (ohne Grenze 20,00)
+    const r = sbg({ monthlyNetIncome: 2400, monthlyRent: 650, apartmentSize: 55 });
+    assert.equal(r.tablePercent, 26.25);
+    assert.equal(r.zumutbarPercent, 25);
+    assert.equal(r.reasonableHousingCost, 600);
+    assert.equal(r.amount, 50);
+    // Auslegung Reihenfolge: Alleinerziehend + 1 Kind (2 P.) bei 3.000 €: „bis 3.009,00“ = 32,75 % − 7 = 25,75 → Grenze 25 % → 750,00
+    // (würde die Grenze VOR den Abschlägen greifen: 25 − 7 = 18 % → 540,00)
+    const sp = sbg({ householdSize: 2, numChildren: 1, familyStatus: 'single', monthlyNetIncome: 3000, monthlyRent: 1000, apartmentSize: 80 });
+    assert.equal(sp.tablePercent, 32.75);
+    assert.equal(sp.zumutbarPercent, 25);
+    assert.equal(sp.reasonableHousingCost, 750);
+    assert.equal(sp.amount, 250);
+    // Über der Tabelle (Fußnote 2): je angefangene 45,90 € über 5.258,10 € +0,5 Prozentpunkte
+    const c = data.wohnbeihilfe.salzburg;
+    assert.equal(B.salzburgPercent(c, 1, 5258.1), 64.75);
+    assert.equal(B.salzburgPercent(c, 1, 5258.11), 65.25);
+    assert.equal(B.salzburgPercent(c, 1, 5304), 65.25);
+    assert.equal(B.salzburgPercent(c, 1, 5304.01), 65.75);
+});
+
+test('Salzburg Wohnbeihilfe: förderbare Fläche, anteilige Kürzung und Mietobergrenze 12,57 €/m²', () => {
+    // § 11 Abs. 1: 55 / 65 / 80 / 90 m², dann je Person +10; höchstens 150 m² (Abs. 4)
+    const area = n => sbg({ householdSize: n, numChildren: n - 1, familyStatus: 'married' }).eligibleArea;
+    assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map(n => sbg({ householdSize: n, numChildren: 0, familyStatus: 'married' }).eligibleArea), [55, 65, 80, 90, 100, 110, 120]);
+    assert.equal(area(10), 150);
+    assert.equal(area(11), 150);
+    // Auslegung (wörtlich § 11 Abs. 2 Z 2): Alleinerziehende 80 m² (auch mit 1 oder 3 Kindern)
+    assert.equal(sbg({ householdSize: 2, numChildren: 1, familyStatus: 'single' }).eligibleArea, 80);
+    assert.equal(sbg({ householdSize: 4, numChildren: 3, familyStatus: 'single' }).eligibleArea, 80);
+    // 1 Person, 80 m² (förderbar 55), Miete 800 ≤ 12,57 × 80 = 1.005,60: maßgeblich 800 × 55/80 = 550,00; 1.200 € → 81,00 → 469,00
+    const big = sbg({ monthlyNetIncome: 1200, monthlyRent: 800, apartmentSize: 80 });
+    assert.equal(big.assessableHousingCost, 550);
+    assert.equal(big.amount, 469);
+    // Kleine Wohnung (50 m² < 55): keine Kürzung; Miete 900 > 12,57 × 50 = 628,50 → Obergrenze 628,50; 628,50 − 81,00 = 547,50
+    const small = sbg({ monthlyNetIncome: 1200, monthlyRent: 900, apartmentSize: 50 });
+    assert.equal(small.assessableHousingCost, 628.5);
+    assert.equal(small.amount, 547.5);
+    // Große Wohnung mit hoher Miete: 100 m², 1.500 €: Obergrenze 1.257 → × 55/100 = 691,35 → 691,35 − 81,00 = 610,35
+    const huge = sbg({ monthlyNetIncome: 1200, monthlyRent: 1500, apartmentSize: 100 });
+    assert.equal(huge.assessableHousingCost, 691.35);
+    assert.equal(huge.amount, 610.35);
+});
+
+test('Salzburg Wohnbeihilfe: Mindestbetrag 5 € (§ 25 Abs. 2 S.WFV) und Eigentum', () => {
+    // 1 Person, 1.200 € → zumutbar 81,00; Miete 86 → 5,00 (wird gezahlt), 85,99 → 4,99 (nicht), 84 → 3,00 (nicht)
+    const o = { monthlyNetIncome: 1200, apartmentSize: 50 };
+    assert.equal(sbg({ ...o, monthlyRent: 86 }).amount, 5);
+    assert.equal(sbg({ ...o, monthlyRent: 85.99 }).amount, 0);
+    assert.match(sbg({ ...o, monthlyRent: 85.99 }).reason, /unter 5 €/);
+    assert.equal(sbg({ ...o, monthlyRent: 84 }).amount, 0);
+    assert.equal(sbg({ ...o, monthlyRent: 50 }).eligible, false);
+    for (const t of ['owned', 'loan']) {
+        const r = sbg({ ...o, monthlyRent: 600, housingType: t });
+        assert.equal(r.amount, 0);
+        assert.match(r.reason, /Eigentum/);
+    }
+});
+
+test('Salzburg Wohnbeihilfe: Haushaltssumme statt Einzelgrenze, Rechner-Wiring (Jahresnetto/12 beider Partner)', () => {
+    // Keine Einzelpersonen-Schwelle im Salzburger Recht (§ 14 S.WFG: Summe der Einkommen); die Funktion nutzt nur die Haushaltssumme
+    const a = sbg({ householdSize: 2, familyStatus: 'married', monthlyNetIncome: 1984, monthlyRent: 700, apartmentSize: 65, annualNetMonthly: 1984, annualNetOwnMonthly: 1984, annualNetPartnerMonthly: 0 });
+    const b = sbg({ householdSize: 2, familyStatus: 'married', monthlyNetIncome: 1984, monthlyRent: 700, apartmentSize: 65, annualNetMonthly: 1984, annualNetOwnMonthly: 992, annualNetPartnerMonthly: 992 });
+    assert.equal(a.amount, b.amount);
+    // Rechner: Paar 1.200 + 800 € brutto → Jahresnetto/12: 1.190,32 + 793,55 = 1.983,87 → 2 P. „bis 1.999,20“ = 17,25 % → 342,22; 700 − 342,22 = 357,78
+    const sc = runScenario({ monthlyGross: 1200, partnerIncome: 800, familyStatus: 'married', monthlyRent: 700, apartmentSize: 65, housingType: 'rent', federalState: 'salzburg' });
+    assert.equal(round2((sc.tax.annualNet + sc.partner.annualNet) / 12), 1983.87);
+    assert.equal(sc.benefits.wohnbeihilfe.zumutbarPercent, 17.25);
+    assert.equal(sc.benefits.wohnbeihilfe.reasonableHousingCost, 342.22);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 357.78);
+    // Alleinerziehend im Rechner: familyStatus 'single' + Kind → 3 Punkte Abschlag
+    const sp = runScenario({ monthlyGross: 1200, familyStatus: 'single', children: [{ age: 5 }], childrenAges: [5], monthlyRent: 640, apartmentSize: 80, housingType: 'rent', federalState: 'salzburg' });
+    // Einkommen 1.190,32 → 2 P. „bis 1.218,90“ = 4,50 % − 4 − 3 → 0 % → WBH = 640
+    assert.equal(sp.benefits.wohnbeihilfe.zumutbarPercent, 0);
+    assert.equal(sp.benefits.wohnbeihilfe.amount, 640);
+});
+
+test('Salzburg: höchstzulässiges Einkommen (§ 4 S.WFV) bleibt ohne Wirkung (Auslegung: nicht geprüft)', () => {
+    // § 4 Abs. 1 Z 1 Miete: 40.000 / 60.000 / 72.000 / 84.000 / 96.000 / 108.000 € Jahreseinkommen (÷ 12) für 1–6 Personen.
+    // Dort ist der zumutbare Aufwand (25 %) höher als jeder mögliche maßgebliche Aufwand (12,57 × förderbare Fläche) → 0 €.
+    const limits = [40000, 60000, 72000, 84000, 96000, 108000];
+    limits.forEach((yearly, i) => {
+        const n = i + 1;
+        const r = sbg({ householdSize: n, numChildren: 0, familyStatus: 'married', monthlyNetIncome: yearly / 12, monthlyRent: 5000, apartmentSize: 200 });
+        assert.equal(r.amount, 0, `${n} Personen bei ${yearly}`);
+        assert.ok(r.reasonableHousingCost > r.assessableHousingCost, `${n} Personen: zumutbar > maßgeblich`);
+    });
+    // Alleinerziehend mit 1 Kind: § 4 Abs. 2 Z 2 → Haushaltsgröße 3 → 72.000 €/12 = 6.000 €
+    const sp = sbg({ householdSize: 2, numChildren: 1, familyStatus: 'single', monthlyNetIncome: 6000, monthlyRent: 5000, apartmentSize: 200 });
+    assert.equal(sp.amount, 0);
+});
+
+test('Salzburg: Wohnbeihilfe zählt als Einkommen der Sozialhilfe (Sbg. SUG) – Zusammenspiel im Rechner', () => {
+    // 900 € brutto, 640 € Miete, 55 m²: Einkommen 892,74 → „bis 897,60“ = 1,5 % → 13,39 → WBH 640 − 13,39 = 626,61
+    const sc = runScenario({ monthlyGross: 900, familyStatus: 'single', monthlyRent: 640, apartmentSize: 55, housingType: 'rent', federalState: 'salzburg' });
+    assert.equal(sc.benefits.wohnbeihilfe.zumutbarPercent, 1.5);
+    assert.equal(sc.benefits.wohnbeihilfe.amount, 626.61);
+    // Sozialhilfe um genau die Wohnbeihilfe niedriger als ohne (Wohnbeihilfe = Einkommen), kein gegenseitiger Ausschluss
+    const ohne = B.calculateSozialhilfeLand({ numChildren: 0, familyStatus: 'single', housingType: 'rent', monthlyGross: 900, monthlyNetIncome: sc.tax.netLaufend, monthlyRent: 640, wohnbeihilfe: 0 }, 'salzburg');
+    assert.ok(ohne.amount > 626.61);
+    assert.equal(sc.benefits.sozialhilfe.amount, round2(ohne.amount - 626.61));
+    assert.ok(sc.benefits.wohnbeihilfe.eligible);
+    assert.equal(data.sozialhilfeLaender.salzburg.wohnbeihilfe, 'income');
+});
+
+test('berechnungen.html: Salzburg-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, Stand und Auslegungen', () => {
+    const html = readPage('berechnungen.html');
+    const sec = sectionById(html, 'wohnbeihilfe');
+    const i = sec.indexOf('<!-- Salzburg -->');
+    const block = sec.slice(i, sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(i > 0 && block.length > 500, 'Salzburg-Abschnitt fehlt');
+    const text = textOf(block);
+    assert.ok(!/Näherung, ungeprüft/.test(text), 'Salzburg-Abschnitt trägt noch das Näherungs-Label');
+    for (const u of data.laenderStatus.salzburg.wohnbeihilfe.sources.filter(u => !/wbf_miete/.test(u))) assert.ok(block.includes(u.replace(/&/g, '&amp;')), `Quelle ${u}`);
+    assert.ok(block.includes('wbf_miete.pdf'), 'Broschüre');
+    assert.ok(text.includes('Stand 07.12.2026'));
+    assert.match(text, /Auslegungen/);
+    assert.match(text, /Obergrenze/);
+    const r = B.calculateWohnbeihilfeSalzburg({ householdSize: 2, numChildren: 1, familyStatus: 'single', monthlyNetIncome: 1650, monthlyRent: 640, apartmentSize: 80, housingType: 'rent' });
+    const ex = textOf(sectionById(html, 'beispiel-wohnbeihilfe-salzburg'));
+    assert.ok(ex.includes(euro(r.amount)) && ex.includes(euro(r.reasonableHousingCost)), 'Beispiel = Code');
+    // Salzburg steht nicht mehr in der Näherungstabelle
+    const generic = sec.slice(sec.indexOf('<!-- Andere Bundesländer -->'));
+    assert.ok(!/<td><strong>Salzburg<\/strong><\/td>/.test(generic), 'Salzburg noch in der Näherungstabelle');
+    const lt = textOf(sectionById(html, 'laender'));
+    assert.ok(lt.includes(data.laenderStatus.salzburg.wohnbeihilfe.label));
 });

@@ -1,6 +1,6 @@
 # Länderwerte 2026: Belegstand je Bundesland
 
-**Stand:** 2026-12-02; Oberösterreich Wohnbeihilfe 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich und Salzburg 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
 `wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
 
 Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
@@ -8,7 +8,7 @@ verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel bele
 ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
 Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
 Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
-Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Oö. Wohnbeihilfe) 2026-12-07 HTTP 200.
+Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg) 2026-12-07 HTTP 200.
 
 ## Übersicht
 
@@ -18,7 +18,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Oö. Wohnbeihilfe) 2026-
 | Steiermark | belegt: Sozialunterstützung belegt (StSUG-DVO 2026) | belegt: Wohnunterstützung belegt (StWUG-DVO) | teilweise: Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft |
 | Niederösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Oberösterreich | belegt: belegt | belegt: belegt (Oö. Wohnbeihilfen-VO 2012) | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
-| Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
+| Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
 | Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | ungeprüft: Näherung, ungeprüft | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
 | Vorarlberg | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
 | Kärnten | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
@@ -104,14 +104,18 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Oö. Wohnbeihilfe) 2026-
 - **Sozialhilfe** (belegt): belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt)
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001585>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000685>
-- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+- **Wohnbeihilfe** (teilweise): Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001524>
+  - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001522>
+  - <https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029026/Anlage_A.pdf>
   - <https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe>
+  - <https://www.salzburg.gv.at/fileadmin/SP-Dateien/bauenwohnen_/Documents/wbf_miete.pdf>
 - **Kinderbetreuung** (teilweise): ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft
   - <https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf>
 
   Sozialhilfe: Kundmachung der Richtsätze 2026 (LGBl. Nr. 124/2025). Sbg. SUG § 11: Wohngrundbetrag 40 % der Richtsätze, bei höheren Wohnkosten erweiterter Wohngrundbetrag bis 70 %, Kürzung bei geringerem Wohnbedarf. Die regionale Obergrenze (höchstzulässiger Wohnungsaufwand, Verordnung) ist nicht modelliert – sie kann niedriger sein. Erwerbsfreibetrag (§ 6 Abs. 4): 110,69 € bis 20 Wochenstunden, 221,38 € darüber; das Modell nimmt über 20 Stunden an.
 
-  Wohnbeihilfe: Keine pauschalen Einkommensgrenzen, individuelle Berechnung über zumutbare Belastung. €/m²-Richtwerte 2026 verifiziert; Einkommensgrenzen/Deckel sind Richtwerte (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft), unverändert aus Rechenstand 2025.
+  Wohnbeihilfe: Salzburger Wohnbauförderungsgesetz 2025 (S.WFG 2025, LGBl. Nr. 123/2024) §§ 31–33, 11, 13, 14 und Wohnbauförderungsverordnung 2025 (S.WFV 2025, LGBl. Nr. 134/2024 idF 99/2026) §§ 23–25 mit Anlage A (RIS-Fassung 7.12.2026; Zumutbarkeitstabelle Anlage A unverändert aus LGBl. 134/2024, mit der Broschüre „Wohnbauförderung Miete“ des Landes, 15. Auflage April 2026, abgeglichen). Wohnbeihilfe = maßgeblicher − zumutbarer Wohnungsaufwand (§ 32 S.WFG 2025). Zumutbar = Prozentsatz (Anlage A nach Haushaltsgröße und monatlichem Haushaltseinkommen; Abschläge je Kind 4 Prozentpunkte, Alleinerziehende 3, kinderreich (ab 3 Kindern) 1; höchstens 25 %) × Haushaltseinkommen (§ 23 S.WFV). Maßgeblicher Aufwand nur für die förderbare Wohnnutzfläche (§ 11 S.WFG: 55/65/80/90 m² + 10 m² je weitere Person; Alleinerziehende 80 m²; höchstens 150 m²); bei größerer Wohnung anteilig gekürzt (Land Salzburg, Broschüre S. 13/20). Auszahlung ab 5 € (§ 25 Abs. 2 S.WFV). Die erweiterte Wohnbeihilfe (alle nicht geförderten Mietwohnungen) braucht Hauptmietzins (ohne Betriebskosten) höchstens Richtwert 9,31 € + 35 % = 12,57 €/m² (Stadt Salzburg, Umland und größere Orte) bzw. + 20 % = 11,17 €/m² (übrige Gemeinden) (§ 24 S.WFV; Land Salzburg, Stand April 2026). AUSLEGUNGEN: (1) Der Rechner kennt weder Betriebskosten noch die Gemeinde: Die eingegebene Bruttomiete wird als Hauptmietzins angesetzt und höchstens mit 12,57 €/m² × Wohnfläche (gesetzliche Obergrenze für Anspruchsberechtigte), das Ergebnis ist daher eine Obergrenze („bis zu“); die Hauptmietzins-Grenze selbst (12,57 bzw. 11,17 €/m²) kann nicht geprüft werden. (2) Die 25-%-Grenze (§ 23 Abs. 2 S.WFV, § 32 Abs. 3 S.WFG; Broschüre: „Maximal sind 25 % zumutbar“) wird auf den Prozentsatz nach den Abschlägen angewendet; ein negativer Prozentsatz wird 0. (3) Einkommen = Jahresnetto inkl. Sonderzahlungen ÷ 12 des Haushalts (Land: „gesamtes Netto-Haushaltseinkommen (Jahreszwölftel)“); die Werbungskostenpauschale von 132 € wird nicht abgezogen (Einkommen etwas zu hoch, Beihilfe eher zu niedrig). Familienbeihilfe zählt nicht (§ 13 Abs. 2 S.WFG). (4) Förderbare Fläche für Alleinerziehende wörtlich nach § 11 Abs. 2 Z 2 (80 m², auch bei mehr Kindern). (5) Das höchstzulässige Einkommen (§ 4 S.WFV) wird nicht geprüft; bei Anwendung der 25-%-Grenze und der Mietobergrenze bleibt es ohne Wirkung (Test). Nicht modelliert: Jungfamilie (−1 Prozentpunkt) und wachsende Familie (90 m²; beides braucht das Alter der Erwachsenen), Kinder mit Behinderung (−5) und Behindertenpass (−3), Flächenerhöhung bei Pflegegeld/Behinderung, Ausstattungskategorie A, schriftlicher Mietvertrag, Unterhalt, geförderte Mietwohnungen mit eigenem Mietentgelt, Hauptwohnsitz, Staatsbürgerschaft (§ 5 S.WFV), Wartezeit.
 
   Kinderbetreuung: Land Salzburg: ab 3 Jahren (Stichtag 1.9.) übernimmt das Land den Elternbeitrag für 20 Wochenstunden; unter 3 keine Beitragsfreiheit. Rahmen für Ganztagsbeiträge ohne Verpflegung ab 1.9.2026: unter 3 Jahren 85–440 €, ab 3 Jahren höchstens 360 € (Gemeinde) bzw. 440 € (privat); die konkrete Höhe legt der Träger fest – Ganztags- und Essensbetrag sind Schätzwerte, ungeprüft. Halbtags für unter 3-Jährige ungeprüft.
 
@@ -188,12 +192,18 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Oö. Wohnbeihilfe) 2026-
 - **Nachgebaut und belegt:** Wien (WrWbG), Steiermark (StWUG), Oberösterreich (Oö. Wohnbeihilfen-VO 2012 idF
   LGBl. 79/2025, Oö. WFG 1993 §§ 23–25; Stand 2026-12-07). Oberösterreich: Das ab 1.1.2027 geltende LGBl. 88/2026
   (Flächen 50/70/85/95 m², Faktoren 2,48/3,91, kein 300-€-Deckel mehr) ist bewusst nicht übernommen.
+- **Salzburg – Verfahren nachgebaut, Status „teilweise“ (S.WFG 2025 §§ 31–33, S.WFV 2025 §§ 23–25 mit Anlage A; Stand 2026-12-07):**
+  Zumutbarkeitstabelle (101 Einkommensstufen × 1–6 Personen, mit der Broschüre des Landes abgeglichen), Abschläge je Kind/Alleinerziehende/kinderreich,
+  25-%-Grenze, förderbare Fläche mit anteiliger Kürzung, Mindestbetrag 5 €. **Offen:** Der Rechner hat weder Betriebskosten noch Gemeinde;
+  die Bruttomiete gilt als Hauptmietzins (höchstens 12,57 €/m²), das Ergebnis ist eine Obergrenze, die Hauptmietzins-Grenze (12,57 bzw. 11,17 €/m²) kann
+  nicht geprüft werden. Mit neuen Eingaben „davon Betriebskosten“ und „Gemeinde (Stadt/Umland oder sonstige)“ wäre „belegt“ möglich.
+  Nicht modelliert: Jungfamilie/wachsende Familie (Alter fehlt), Behinderung, Unterhalt, Staatsbürgerschaft.
 - **Niederösterreich – nicht umgesetzt (bewusst):** Die Regeln sind öffentlich (NÖ Wohnungsförderungsrichtlinien 2019,
   §§ 38–50 und Beilage B), aber die Wohnbeihilfe gibt es nur für **geförderte** Wohnungen, der Aufwand ist die
   **Annuität** (je m² gedeckelt, 4,00/4,50/2,00 €), nicht die Miete, und das Einkommen ist das Vorjahres-Jahreseinkommen.
   Der Rechner kennt weder „geförderte Wohnung“ noch Annuität/Förderart. Ohne diese Eingaben wäre jeder Wert erfunden
   → Label bleibt „Näherung, ungeprüft“. Details und Vorschlag für neue Eingaben:
-  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Sbg, Tirol, Vbg, Ktn, Bgld: noch nicht bearbeitet.
+  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo). Tirol, Vbg, Ktn, Bgld: noch nicht bearbeitet.
 
 ## Rechenregeln Sozialhilfe der Länder (Modell)
 

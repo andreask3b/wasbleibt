@@ -402,6 +402,77 @@ const BenefitsCalculator = {
     },
 
     /**
+     * Salzburg: (erweiterte) Wohnbeihilfe nach S.WFG 2025 §§ 31–33 und S.WFV 2025 §§ 23–25 mit Anlage A.
+     * Wohnbeihilfe = maßgeblicher − zumutbarer Wohnungsaufwand (§ 32 S.WFG 2025).
+     * zumutbar = Prozentsatz × monatliches Haushaltseinkommen; Prozentsatz = Anlage A (Haushaltsgröße, Einkommensstufe)
+     *   − Abschläge (4 je Kind, 3 Alleinerziehende, 1 kinderreich), mindestens 0, höchstens 25 (§ 23 S.WFV).
+     * maßgeblich = Hauptmietzins nur für die förderbare Wohnnutzfläche (§ 11 S.WFG; anteilig gekürzt bei größerer Wohnung).
+     * Auszahlung ab 5 € (§ 25 Abs. 2 S.WFV).
+     * AUSLEGUNGEN (siehe wohnbeihilfe.salzburg._note): Bruttomiete = Hauptmietzins, höchstens 12,57 €/m² (Obergrenze),
+     * Hauptmietzins-Grenze und Gemeinde nicht prüfbar; 25-%-Grenze nach den Abschlägen; Einkommen = Jahresnetto/12.
+     */
+    salzburgPercent(config, persons, income) {
+        const t = config.zumutbarTable;
+        const col = Math.min(persons, 6) - 1;
+        const last = t.rows.length - 1;
+        // "bis" ist inklusive: erste Zeile, deren Einkommensgrenze ≥ Einkommen
+        let idx = Math.ceil(Math.round((income - t.firstUpTo) / t.step * 1e6) / 1e6);
+        let pct;
+        if (idx <= 0) pct = t.rows[0][col];
+        else if (idx <= last) pct = t.rows[idx][col];
+        else {
+            const beyond = Math.ceil(Math.round((income - (t.firstUpTo + last * t.step)) / config.beyondTable.step * 1e6) / 1e6);
+            pct = t.rows[last][col] + beyond * config.beyondTable.pctPerStep;
+        }
+        if (persons > 6) pct -= (persons - 6) * config.furtherPersonPct;
+        return pct;
+    },
+
+    calculateWohnbeihilfeSalzburg(params) {
+        const { householdSize, numChildren = 0, monthlyRent, apartmentSize, housingType, familyStatus } = params;
+        const config = this.getWohnbeihilfeConfig('salzburg');
+        const fed = { federalState: 'salzburg', federalStateName: 'Salzburg' };
+        if (!config || !config.zumutbarTable) return { eligible: false, amount: 0, reason: 'Keine Daten für Salzburg', ...fed };
+        if (housingType && housingType !== 'rent') {
+            return { eligible: false, amount: 0, reason: 'Keine Wohnbeihilfe für Eigentumswohnungen oder Eigenheime', ...fed };
+        }
+
+        // Haushaltseinkommen (§ 14 S.WFG): Summe der Einkommen aller Haushaltsmitglieder, Jahresnetto inkl. Sonderzahlungen / 12
+        const income = params.annualNetMonthly ?? params.monthlyNetIncome;
+        const persons = Math.max(1, householdSize);
+
+        // zumutbarer Wohnungsaufwand (§ 23 S.WFV, Anlage A)
+        const red = config.reductions;
+        const singleParent = familyStatus !== 'married' && numChildren > 0;
+        const tablePct = this.salzburgPercent(config, persons, income);
+        const reduction = numChildren * red.perChild
+            + (singleParent ? red.singleParent : 0)
+            + (numChildren >= red.manyChildrenFrom ? red.manyChildren : 0);
+        const pct = Math.min(config.maxPct, Math.max(0, tablePct - reduction));
+        const reasonable = Math.round(income * pct) / 100;
+
+        // förderbare Wohnnutzfläche (§ 11 S.WFG)
+        const sz = config.appropriateSize;
+        let eligibleArea = singleParent
+            ? sz.singleParent
+            : (persons <= sz.bySize.length ? sz.bySize[persons - 1] : sz.bySize[sz.bySize.length - 1] + (persons - sz.bySize.length) * sz.furtherPerson);
+        eligibleArea = Math.min(eligibleArea, sz.max);
+        const area = apartmentSize > 0 ? apartmentSize : eligibleArea;
+
+        // maßgeblicher Wohnungsaufwand: Hauptmietzins (Obergrenze 12,57 €/m²), anteilig für die förderbare Fläche
+        const rentCap = config.hauptmietzinsLimit.core * area;
+        const rent = Math.min(monthlyRent, rentCap);
+        const relevant = rent * Math.min(1, eligibleArea / area);
+
+        let benefit = Math.round((relevant - reasonable) * 100) / 100;
+        const base = { assessableHousingCost: Math.round(relevant * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed };
+        if (benefit < config.minBenefit) {
+            return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 5 € (§ 25 Abs. 2 S.WFV 2025)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der maßgebliche', ...base };
+        }
+        return { eligible: true, amount: benefit, ...base };
+    },
+
+    /**
      * Calculate Wohnbeihilfe for other federal states (generic)
      */
     calculateWohnbeihilfeGeneric(params, state) {
@@ -774,6 +845,7 @@ const BenefitsCalculator = {
                 annualNetOwnMonthly: situation.annualNetOwn != null ? situation.annualNetOwn / 12 : undefined,
                 annualNetPartnerMonthly: situation.annualNetPartner != null ? situation.annualNetPartner / 12 : undefined,
                 housingType: situation.housingType,
+                familyStatus,
                 familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
             };
 
@@ -781,6 +853,7 @@ const BenefitsCalculator = {
                 case 'vienna': wohnbeihilfe = this.calculateWohnbeihilfeVienna(wohnParams); break;
                 case 'steiermark': wohnbeihilfe = this.calculateWohnbeihilfeSteiermark(wohnParams); break;
                 case 'upperAustria': wohnbeihilfe = this.calculateWohnbeihilfeOOE(wohnParams); break;
+                case 'salzburg': wohnbeihilfe = this.calculateWohnbeihilfeSalzburg(wohnParams); break;
                 default: wohnbeihilfe = this.calculateWohnbeihilfeGeneric(wohnParams, federalState); break;
             }
         }
