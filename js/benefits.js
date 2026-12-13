@@ -476,14 +476,14 @@ const BenefitsCalculator = {
 
         // Optionales Feld „Geförderte Wohnung“ + Finanzierungsbeitrag: „Wohnbeihilfe“ für geförderte Mietwohnungen
         // (§ 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025): maßgeblich ist das Mietentgelt für Bau-, Grund- und Aufschließungskosten
-        // + EVB + Rücklage (§ 14 WGG) = eingegebene Annuität, anteilig für die förderbare Fläche; keine Hauptmietzins-Obergrenze.
+        // + EVB + Rücklage (§ 14 WGG) = eingegebene Annuität (ohne BK, HK und USt), anteilig für die förderbare Fläche; keine Hauptmietzins-Obergrenze.
         if (params.gefoerdert && params.annuitaet > 0) {
             const relevantG = params.annuitaet * areaShare;
             const benefitG = Math.round((relevantG - reasonable) * 100) / 100;
             const baseG = {
                 assessableHousingCost: Math.round(relevantG * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed,
                 variant: 'gefoerdert', annuitaet: params.annuitaet,
-                warning: 'Wohnbeihilfe für geförderte Mietwohnungen (§ 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025): Als maßgeblicher Wohnungsaufwand zählt der eingegebene Finanzierungsbeitrag (Bau-, Grund- und Aufschließungskosten, Erhaltungs- und Verbesserungsbeitrag, Rücklage), bei größerer Wohnung anteilig für die förderbare Fläche; Betriebskosten zählen nicht.'
+                warning: 'Wohnbeihilfe für geförderte Mietwohnungen (§ 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025): Als maßgeblicher Wohnungsaufwand zählt der eingegebene Finanzierungsbeitrag (Bau-, Grund- und Aufschließungskosten, Erhaltungs- und Verbesserungsbeitrag, Rücklage), bei größerer Wohnung anteilig für die förderbare Fläche; Betriebskosten, Heizkosten und Umsatzsteuer zählen nicht.'
             };
             if (benefitG < config.minBenefit) return { eligible: false, amount: 0, reason: minReason(benefitG), ...baseG };
             return { eligible: true, amount: benefitG, ...baseG };
@@ -537,8 +537,8 @@ const BenefitsCalculator = {
     /**
      * Tirol: Mietzinsbeihilfe nach der Richtlinie „Mietzins- und Annuitätenbeihilfe“ (Ausgabe 1.1.2025, Land Tirol).
      * Die „Wohnbeihilfe“ der Wohnbauförderungsrichtlinie 2026 (Punkt 7, Anlage 2) gilt nur für geförderte Wohnungen
-     * (Förderungskredit / Annuität) und wird NICHT nachgebaut; die Mietzinsbeihilfe für nicht geförderte Mietwohnungen
-     * ist eine Förderung von Land (80 %) und Gemeinde (20 %).
+     * (Förderungskredit / Annuität) und wird nur mit den optionalen Angaben „geförderte Wohnung“ + Annuität gerechnet (siehe unten);
+     * die Mietzinsbeihilfe für nicht geförderte Mietwohnungen ist eine Förderung von Land (80 %) und Gemeinde (20 %).
      * Beihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (Punkt 1), kaufmännisch auf volle € gerundet, unter 7 € keine Beihilfe (Punkt 6).
      * anrechenbar = min(Wohnungsaufwand × min(1, förderbare / tatsächliche Fläche), Satz je m² × förderbare Nutzfläche) (Punkt 2;
      * bei größerer Wohnung anteilig, kleinere Wohnungen werden nicht hochgerechnet); Satz höchstens 4 €/m², je Gemeinde bis 6 €/m².
@@ -642,13 +642,17 @@ const BenefitsCalculator = {
         const benefit = Math.round(Math.round((assessable - reasonable) * 100) / 100);
         const warning = gemeindeRate != null
             ? `Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Anrechenbarer Satz in ${gemeinde}: ${gemeindeRate.toFixed(2).replace('.', ',')} € pro m² (laut Beihilfenrechner des Landes); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.`
-            : 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Höchstsatz der Richtlinie, in 207 von 280 Gemeinden; in 55 Gemeinden niedriger, in 18 höher); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.';
+            : 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Höchstsatz der Richtlinie, in 207 von 277 Gemeinden; in 52 Gemeinden niedriger, in 18 höher); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.';
+        // Review H4: „gefördert“ ohne Annuität → Mietzinsbeihilfe (gilt nur für nicht geförderte Wohnungen), darauf hinweisen
+        const ohneAnnuitaet = params.gefoerdert === true
+            ? ' Geförderte Wohnung angegeben, aber keine Annuität: berechnet ist die Mietzinsbeihilfe (gilt für nicht geförderte Wohnungen). Für die Wohnbeihilfe für geförderte Wohnungen (Punkt 7) bitte die Annuität angeben.'
+            : '';
         const base = {
             assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
             zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: rate, ...fed,
-            warning: params.betriebskostenInput != null
+            warning: (params.betriebskostenInput != null
                 ? warning + ' Wohnungsaufwand: eingegebene Miete ohne Betriebs- und Heizkosten (Richtlinie Punkt 2).'
-                : warning
+                : warning) + ohneAnnuitaet
         };
         if (gemeindeRate != null) base.gemeinde = gemeinde;
         if (benefit < config.minBenefit) {

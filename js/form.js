@@ -195,19 +195,35 @@ const FormManager = {
 
     SALZBURG_GEMEINDEN: [
         ['sbg-stadt', 'Stadt Salzburg'],
-        ['sbg-stadtgemeinde', 'Bischofshofen, Hallein, Neumarkt am Wallersee, Saalfelden am Steinernen Meer, Seekirchen am Wallersee, St. Johann im Pongau oder Zell am See'],
-        ['sbg-umland', 'an die Stadt Salzburg unmittelbar angrenzende Gemeinde'],
+        ['sbg-stadtgemeinde', 'größere Stadtgemeinde (Bischofshofen, Hallein …)'],
+        ['sbg-umland', 'Umlandgemeinde der Stadt Salzburg'],
         ['sbg-sonstige', 'andere Gemeinde in Salzburg']
     ],
 
     GEMEINDE_HINTS: {
-        salzburg: 'Bestimmt die Obergrenze für den Hauptmietzins (12,57 bzw. 11,17 €/m², § 24 S.WFV 2025).',
+        salzburg: 'Bestimmt die Obergrenze für den Hauptmietzins (12,57 bzw. 11,17 €/m², § 24 S.WFV 2025). Größere Stadtgemeinden: Bischofshofen, Hallein, Neumarkt am Wallersee, Saalfelden am Steinernen Meer, Seekirchen am Wallersee, St. Johann im Pongau, Zell am See. Umlandgemeinden: Bergheim, Hallwang, Koppl, Elsbethen, Anif, Grödig, Wals-Siezenheim.',
         tyrol: 'Bestimmt den Satz je m² der Mietzinsbeihilfe (laut Beihilfenrechner des Landes).'
     },
 
     // Land-spezifischer Hinweis zur Annuität (sonst der Text aus index.html)
     ANNUITAET_HINTS: {
-        lowerAustria: 'Monatliche Rückzahlung (Tilgung und Verzinsung) der Förderungsdarlehen, ohne Betriebskosten – steht auf der Mietvorschreibung bzw. bei der Hausverwaltung. Die Miete selbst ist nicht der Aufwand.'
+        lowerAustria: 'Monatliche Rückzahlung (Tilgung und Verzinsung) der Förderungsdarlehen, ohne Betriebskosten – steht auf der Mietvorschreibung bzw. bei der Hausverwaltung. Die Miete selbst ist nicht der Aufwand.',
+        salzburg: 'Monatliches Mietentgelt aus Finanzierungsbeitrag/Annuität (Tilgung und Verzinsung der Förderungs- und Baukredite), Erhaltungs- und Verbesserungsbeitrag (EVB) und Rücklage (§ 32 Abs. 2 S.WFG 2025), ohne Betriebskosten, Heizkosten und Umsatzsteuer – steht auf der Vorschreibung.'
+    },
+
+    // Felder, die das Land nicht verwendet: Hinweis „wird in … nicht berücksichtigt“ (Zusatz in Klammern, '' = ohne).
+    // Betriebskosten wirken in Salzburg, Tirol, Vorarlberg, Kärnten, Burgenland; „geförderte Wohnung“ in Salzburg,
+    // Tirol und Niederösterreich (Burgenland: nur Hinweis, Betrag unverändert).
+    UNUSED_FIELDS: {
+        betriebskosten: { vienna: '', lowerAustria: 'der Aufwand ist dort die Annuität', upperAustria: '', steiermark: '' },
+        gefoerdert: { vienna: '', upperAustria: '', steiermark: '', vorarlberg: '', carinthia: '', burgenland: 'nur ein Hinweis im Ergebnis, der Betrag ändert sich nicht' }
+    },
+
+    unusedFieldHint(field, state, landName) {
+        const table = this.UNUSED_FIELDS[field] || {};
+        if (!Object.hasOwn(table, state)) return '';
+        const note = table[state];
+        return `In ${landName} wird dieses Feld nicht berücksichtigt${note ? ` (${note})` : ''}.`;
     },
 
     readBetriebskosten() {
@@ -279,6 +295,15 @@ const FormManager = {
             const state = document.getElementById('federalState')?.value || 'vienna';
             const text = this.ANNUITAET_HINTS[state] || annHint.dataset.defaultHint;
             if (annHint.textContent !== text) annHint.textContent = text;
+        }
+        const stateSelect = document.getElementById('federalState');
+        const landName = stateSelect?.selectedOptions?.[0]?.text || '';
+        for (const [field, id] of [['betriebskosten', 'betriebskostenUnused'], ['gefoerdert', 'gefoerdertUnused']]) {
+            const el = document.getElementById(id);
+            if (!el) continue;
+            const text = this.unusedFieldHint(field, stateSelect?.value || 'vienna', landName);
+            if (el.textContent !== text) el.textContent = text;
+            el.style.display = text ? '' : 'none';
         }
     },
 

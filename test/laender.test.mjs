@@ -1014,7 +1014,10 @@ test('berechnungen.html: Tirol-Wohnbeihilfe ohne Näherungs-Label, mit Quellen, 
     assert.match(text, /Auslegungen/);
     assert.match(text, /2,00 bis 6,00 € je m²/);
     assert.match(text, /Höchstsatz der Richtlinie/);
-    assert.match(text, /55 Gemeinden niedriger/);
+    assert.match(text, /in 207 von 277 Gemeinden; in 52 Gemeinden niedriger, in 18 höher/);
+    assert.match(text, /277 Gemeinde-Einträge/);
+    assert.match(text, /Euribor \+ 5,25 Prozentpunkte/);
+    assert.match(text, /Familienabschlag von 6 %/);
     assert.match(text, /Aufwand für die förderbare Fläche \(bei größeren Wohnungen anteilig\)/);
     assert.match(text, /Beihilfenrechner des Landes/);
     assert.match(text, /angefangene/);
