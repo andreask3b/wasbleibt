@@ -80,7 +80,8 @@ const ALLOWED_2025 = [
     /S\.WF[GV] 2025/,                         // Kurztitel Salzburger Wohnbauförderungsgesetz/-verordnung 2025
     /Ausgabe 1\.1\.2025/,                      // Tiroler Richtlinie Mietzins- und Annuitätenbeihilfe
     /Wohnbeihilfeverordnung 2026 \(LGBl\. Nr\. 72\/2025\)/, // Kärntner Wohnbeihilfeverordnung 2026, kundgemacht 2025
-    /Mikrozensus 2025/                        // Statistik Austria, Mikrozensus Wohnen 2025 (Betriebskosten je m², Burgenland)
+    /Mikrozensus 2025/,                       // Statistik Austria, Mikrozensus Wohnen 2025 (Betriebskosten je m², Burgenland)
+    /1\.3\.2024 bis 28\.2\.2025/                // NÖ WFRL 2019, 18. Änderung (Schlussbestimmung (24)): befristete Betriebskostenpauschale
 ];
 
 test('Kein veraltetes "2025"-Label in nutzersichtbarem HTML', () => {

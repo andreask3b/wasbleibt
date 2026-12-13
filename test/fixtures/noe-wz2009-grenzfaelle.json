@@ -1,0 +1,599 @@
+{
+ "_source": "Offizieller Wohnzuschuss-Rechner 2009 des Landes NÖ, Live-Abfragen am 13.12.2026 (nur lesend): Grenzfälle mit Wohnung über der förderbaren Fläche je Personenzahl (Review N5) und Reviewer-Fälle zu F1 (5 Personen, 105 m²).",
+ "cases": [
+  {
+   "label": "1P",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 9000,
+    "annuity": 300,
+    "size": 55,
+    "partner": false,
+    "children": 0,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 200.0,
+    "pauschale": 50.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 250.0
+   }
+  },
+  {
+   "label": "4P allein+Kind",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 23000,
+    "annuity": 420,
+    "size": 95,
+    "partner": false,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 360.0,
+    "pauschale": 90.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 450.0
+   }
+  },
+  {
+   "label": "5P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 500,
+    "size": 100,
+    "partner": true,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 400.0,
+    "pauschale": 100.0,
+    "zumutbar": 166.67,
+    "wohnzuschuss": 333.0
+   }
+  },
+  {
+   "label": "6P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 130,
+    "partner": true,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 480.0,
+    "pauschale": 120.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 600.0
+   }
+  },
+  {
+   "label": "7P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 700,
+    "size": 150,
+    "partner": true,
+    "children": 5,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 540.0,
+    "pauschale": 135.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 675.0
+   }
+  },
+  {
+   "label": "2P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 31000,
+    "annuity": 380,
+    "size": 40,
+    "partner": true,
+    "children": 0,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 160.0,
+    "pauschale": 40.0,
+    "zumutbar": 516.67,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "2P allein+Kind",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 24000,
+    "annuity": 260,
+    "size": 50,
+    "partner": false,
+    "children": 1,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 200.0,
+    "pauschale": 50.0,
+    "zumutbar": 250.0,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "4P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 60000,
+    "annuity": 450,
+    "size": 90,
+    "partner": true,
+    "children": 2,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 360.0,
+    "pauschale": 90.0,
+    "zumutbar": 1250.0,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "1P",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 19500,
+    "annuity": 500,
+    "size": 48,
+    "partner": false,
+    "children": 0,
+    "benutzbarAb2009": true
+   },
+   "out": {
+    "anerkannt": 216.0,
+    "pauschale": 48.0,
+    "zumutbar": 284.38,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "5P allein+Kind",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out.json)",
+   "in": {
+    "incomeYear": 36000,
+    "annuity": 480,
+    "size": 110,
+    "partner": false,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 525.0
+   }
+  },
+  {
+   "label": "5P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out2.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 120,
+    "partner": true,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 166.67,
+    "wohnzuschuss": 358.0
+   }
+  },
+  {
+   "label": "5P allein+Kind",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out2.json)",
+   "in": {
+    "incomeYear": 36000,
+    "annuity": 600,
+    "size": 120,
+    "partner": false,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 525.0
+   }
+  },
+  {
+   "label": "6P Paar",
+   "source": "Reviewer-Live-Abfrage 13.12.2026 (tools/review-noe/live-out2.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 700,
+    "size": 140,
+    "partner": true,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 480.0,
+    "pauschale": 120.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 600.0
+   }
+  },
+  {
+   "label": "1P",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 70,
+    "partner": false,
+    "children": 0,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 200.0,
+    "pauschale": 50.0,
+    "zumutbar": 262.5,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "1P",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 70,
+    "partner": false,
+    "children": 0,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 200.0,
+    "pauschale": 50.0,
+    "zumutbar": 833.33,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "2P Paar",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 90,
+    "partner": true,
+    "children": 0,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 280.0,
+    "pauschale": 70.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 350.0
+   }
+  },
+  {
+   "label": "2P Paar",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 90,
+    "partner": true,
+    "children": 0,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 280.0,
+    "pauschale": 70.0,
+    "zumutbar": 833.33,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "3P Paar+1",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 100,
+    "partner": true,
+    "children": 1,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 320.0,
+    "pauschale": 80.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 400.0
+   }
+  },
+  {
+   "label": "3P Paar+1",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 100,
+    "partner": true,
+    "children": 1,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 320.0,
+    "pauschale": 80.0,
+    "zumutbar": 666.67,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "4P Paar+2",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 110,
+    "partner": true,
+    "children": 2,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 360.0,
+    "pauschale": 90.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 450.0
+   }
+  },
+  {
+   "label": "4P Paar+2",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 110,
+    "partner": true,
+    "children": 2,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 360.0,
+    "pauschale": 90.0,
+    "zumutbar": 583.33,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "5P Paar+3",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 120,
+    "partner": true,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 525.0
+   }
+  },
+  {
+   "label": "5P Paar+3",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 120,
+    "partner": true,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 166.67,
+    "wohnzuschuss": 358.0
+   }
+  },
+  {
+   "label": "6P Paar+4",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 140,
+    "partner": true,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 480.0,
+    "pauschale": 120.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 600.0
+   }
+  },
+  {
+   "label": "6P Paar+4",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 140,
+    "partner": true,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 480.0,
+    "pauschale": 120.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 600.0
+   }
+  },
+  {
+   "label": "2P allein+1",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 90,
+    "partner": false,
+    "children": 1,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 280.0,
+    "pauschale": 70.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 350.0
+   }
+  },
+  {
+   "label": "2P allein+1",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 90,
+    "partner": false,
+    "children": 1,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 280.0,
+    "pauschale": 70.0,
+    "zumutbar": 833.33,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "3P allein+2",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 100,
+    "partner": false,
+    "children": 2,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 320.0,
+    "pauschale": 80.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 400.0
+   }
+  },
+  {
+   "label": "3P allein+2",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 100,
+    "partner": false,
+    "children": 2,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 320.0,
+    "pauschale": 80.0,
+    "zumutbar": 833.33,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "4P allein+3",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 110,
+    "partner": false,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 360.0,
+    "pauschale": 90.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 450.0
+   }
+  },
+  {
+   "label": "4P allein+3",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 110,
+    "partner": false,
+    "children": 3,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 360.0,
+    "pauschale": 90.0,
+    "zumutbar": 583.33,
+    "wohnzuschuss": 0.0
+   }
+  },
+  {
+   "label": "5P allein+4",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 18000,
+    "annuity": 600,
+    "size": 120,
+    "partner": false,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 0.0,
+    "wohnzuschuss": 525.0
+   }
+  },
+  {
+   "label": "5P allein+4",
+   "source": "eigene Live-Abfrage 13.12.2026 (noe/wz2009/boundary-out.json)",
+   "in": {
+    "incomeYear": 40000,
+    "annuity": 600,
+    "size": 120,
+    "partner": false,
+    "children": 4,
+    "benutzbarAb2009": false
+   },
+   "out": {
+    "anerkannt": 420.0,
+    "pauschale": 105.0,
+    "zumutbar": 166.67,
+    "wohnzuschuss": 358.0
+   }
+  }
+ ]
+}

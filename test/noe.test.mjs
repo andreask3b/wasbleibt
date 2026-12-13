@@ -119,7 +119,7 @@ test('Prozentsatz zumutbar: Obergrenzen einschließlich (§ 48 Abs. 4)', () => {
 
 test('förderbare Nutzfläche nach Personen (Rechner des Landes)', () => {
     const areas = [1, 2, 3, 4, 5, 6, 7, 8].map(n => B.noeFoerderbareNutzflaeche(config, n));
-    assert.deepEqual(areas, [50, 70, 80, 90, 100, 120, 135, 150]);
+    assert.deepEqual(areas, [50, 70, 80, 90, 105, 120, 135, 150]);
 });
 
 test('incomeFacts: Jahreslohnzettel Kz 245 − Kz 260', () => {
@@ -221,4 +221,40 @@ test('Daten: NÖ Wohnbeihilfe teilweise, Label = UI-Label, Quellen amtlich, kein
     assert.equal(config.maxRatePerSqm, undefined);
     assert.equal(config._stand, '2026-12-13');
     for (const k of ['_source', '_sourceRichtlinie', '_sourceBroschuere']) assert.ok(st.sources.includes(config[k]), `${k} in laenderStatus`);
+});
+
+// Review F1 (13.12.2026): förderbare Fläche bei 5 Personen = 105 m² (§ 48 Abs. 3, Broschüre S. 11, Landesrechner).
+// Review N5: Grenzfälle mit Wohnung über der förderbaren Fläche für 1–6 Personen, Live-Abfragen am Landesrechner.
+const grenz = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/noe-wz2009-grenzfaelle.json'), 'utf8'));
+
+test('Review F1/N5: Landesrechner-Fälle mit Wohnung über der förderbaren Fläche (1–7 Personen)', () => {
+    assert.ok(grenz.cases.length >= 20);
+    const persons = new Set();
+    for (const c of grenz.cases) {
+        const m = model(c.in);
+        const label = `${c.label} ${JSON.stringify(c.in)}`;
+        const n = 1 + (c.in.partner ? 1 : 0) + c.in.children;
+        if (c.in.size > m.eligibleArea) persons.add(n);
+        assert.equal(m.assessableHousingCost, c.out.anerkannt, `anerkannt ${label}`);
+        assert.equal(m.betriebskostenPauschale, c.out.pauschale, `pauschale ${label}`);
+        assert.equal(m.reasonableHousingCost, c.out.zumutbar, `zumutbar ${label}`);
+        assert.equal(m.amountRaw, c.out.wohnzuschuss, `wohnzuschuss ${label}`);
+        const r = calc(c.in);
+        assert.equal(r.amount, c.out.wohnzuschuss > 7 ? c.out.wohnzuschuss : 0, `amount ${label}`);
+    }
+    for (const n of [1, 2, 3, 4, 5, 6]) assert.ok(persons.has(n), `Grenzfall über der förderbaren Fläche für ${n} Personen fehlt`);
+});
+
+test('Review F1: 5 Personen → 105 m² förderbare Fläche (Landesrechner live)', () => {
+    assert.equal(B.noeFoerderbareNutzflaeche(config, 5), 105);
+    // Paar + 3 Kinder, 120 m², Annuität 600 €, 40.000 €/Jahr, vor 2009 → 420 / 105 / 166,67 → 358 €
+    const a = model({ incomeYear: 40000, annuity: 600, size: 120, partner: true, children: 3 });
+    assert.equal(a.eligibleArea, 105);
+    assert.equal(a.assessableHousingCost, 420);
+    assert.equal(a.betriebskostenPauschale, 105);
+    assert.equal(a.reasonableHousingCost, 166.67);
+    assert.equal(calc({ incomeYear: 40000, annuity: 600, size: 120, partner: true, children: 3 }).amount, 358);
+    // Alleinerziehend + 4 Kinder, 120 m², 600 €, 36.000 € → 525 €; ebenso 110 m², 480 € → 525 €
+    assert.equal(calc({ incomeYear: 36000, annuity: 600, size: 120, children: 4 }).amount, 525);
+    assert.equal(calc({ incomeYear: 36000, annuity: 480, size: 110, children: 4 }).amount, 525);
 });

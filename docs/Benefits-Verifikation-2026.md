@@ -195,6 +195,6 @@ Genauigkeit. Das 2025-Dokument nennt die Punkte nur als „separat zu besprechen
   ohne Strom/Heizung), weil Wohnbeihilfe und Sozialhilfe auf den Wohnungsaufwand abstellen. Bei „Eigentum
   (mit Kredit)“ wird der Betrag wie Miete behandelt (unverändert gegenüber vorher).
 - AVAB-Partnergrenze: Partner-„Einkünfte“ werden als Monatsbrutto × 12 angenähert (unverändert).
-- Wohnbeihilfe Niederösterreich: Wohnzuschuss Modell 2009 nachgebaut (Status „teilweise“, Punkt E); Wohnbeihilfe § 46 / Wohnzuschuss § 47, Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale 1,00 € (Richtlinie 1,50 €) und Deckel 4,00 €/m² sind offen, siehe Laenderwerte-2026.md.
+- Wohnbeihilfe Niederösterreich: Wohnzuschuss Modell 2009 nachgebaut (Status „teilweise“, Punkt E); Wohnbeihilfe § 46 / Wohnzuschuss § 47, Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale 1,00 € (die 1,50 € im Richtlinientext stammen von der befristeten 18. Änderung, Schlussbestimmung (24), 3/2024–2/2025) und Deckel 4,00 €/m² sind offen, siehe Laenderwerte-2026.md.
 - Kinderbetreuung: landesweite Regeln belegt, Gemeinde-/Trägerbeiträge und Essen Schätzwerte (ungeprüft).
 - Tirol: Freibetrag 35 % nach TMSG § 15 Abs. 3 lit. a auch dauerhaft für erwerbstätige Alleinerziehende mit Kind bis zum Ende des Pflichtschulalters; im Modell nur mit Wiedereinsteiger-Haken (konservativ).
