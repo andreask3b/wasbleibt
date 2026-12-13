@@ -73,7 +73,9 @@ test('Ergebnis-Hinweis (Länderhinweis) zeigt ungeprüfte Kategorien', () => {
     assert.match(stmk.text, /Kinderbetreuung Sozialstaffel 2026\/27 belegt, Essen: Schätzwert, ungeprüft/);
     const noe = B.getLandNote('lowerAustria');
     assert.ok(noe.ungeprueft);
-    assert.match(noe.text, /Wohnbeihilfe Näherung, ungeprüft/);
+    assert.match(noe.text, /Wohnbeihilfe Wohnzuschuss Modell 2009 \(§ 48 WFRL 2019\)/);
+    assert.ok(!/Näherung/.test(noe.text), 'NÖ: kein Näherungs-Label mehr');
+    assert.equal(noe.items.find(i => i.key === 'wohnbeihilfe').status, 'teilweise');
     const ooe = B.getLandNote('upperAustria');
     assert.ok(!/Wohnbeihilfe Näherung/.test(ooe.text), 'OÖ: Wohnbeihilfe ist belegt');
     assert.match(ooe.text, /Wohnbeihilfe belegt/);

@@ -1,6 +1,6 @@
 # Länderwerte 2026: Belegstand je Bundesland
 
-**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten und Burgenland 2026-12-07 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
+**Stand:** 2026-12-02; Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten und Burgenland 2026-12-07, Wohnbeihilfe Niederösterreich 2026-12-13 · Daten: `js/data/benefits-data.json` (`laenderStatus`, `sozialhilfeLaender`,
 `wohnbeihilfe`, `childcareCosts`) · Tests: `test/laender.test.mjs`
 
 Regeln: Nur amtliche Quellen (RIS, Landes-/Stadtseiten, Statistik Austria für den Richtwert). **belegt** = alle
@@ -8,7 +8,7 @@ verwendeten Werte an der Quelle geprüft. **teilweise** = landesweite Regel bele
 ausgewiesen. **ungeprüft** = Näherung/Schätzwert. Ein Land ohne eigene Sozialhilfe-Konfiguration würde mit Wiener
 Werten rechnen und als **„Wiener Werte, ungeprüft“** ausgewiesen (Test erzwingt das); derzeit betrifft das kein Land.
 Der Hinweis steht im Rechner unter dem Ergebnis (`#landNote`) und auf `berechnungen.html#laender`.
-Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten, Burgenland) 2026-12-07 HTTP 200.
+Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten, Burgenland) 2026-12-07 bzw. (Wohnbeihilfe Niederösterreich) 2026-12-13 HTTP 200.
 
 ## Übersicht
 
@@ -16,7 +16,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 |---|---|---|---|
 | Wien | belegt: belegt (WMG-VO 2026) | belegt: belegt (WrWbG) | belegt: belegt (städtische Kindergärten) |
 | Steiermark | belegt: Sozialunterstützung belegt (StSUG-DVO 2026) | belegt: Wohnunterstützung belegt (StWUG-DVO) | teilweise: Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft |
-| Niederösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
+| Niederösterreich | belegt: belegt | teilweise: Wohnzuschuss Modell 2009 (§ 48 WFRL 2019) für geförderte Wohnungen mit Annuität nachgebaut und mit dem Landesrechner abgeglichen; Wohnbeihilfe vor 1993 (§ 46) und Wohnzuschuss bis 6/2009 (§ 47), Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale (1,00 € laut Landesrechner, Richtlinie 1,50 €), Deckel 4,50 €/m² und Begünstigungen ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Oberösterreich | belegt: belegt | belegt: belegt (Oö. Wohnbeihilfen-VO 2012) | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); mit Angabe von Gemeinde und Betriebs-/Heizkosten Hauptmietzins-Grenze belegt (Hauptmietzins netto = (Miete − BK/HK) ÷ 1,10, Annahme 10 % USt, Kleinunternehmer ungeprüft), geförderte Mietwohnung mit Finanzierungsbeitrag; ohne Angaben Miete = Bruttomiete und Gemeinde ungeprüft; Jungfamilie und Behinderung ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
 | Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | teilweise: Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) und Wohnbeihilfe für geförderte Wohnungen (WBF-Richtlinie 2026, Punkt 7, mit Annuität) belegt; Satz je Gemeinde laut Beihilfenrechner des Landes; ohne Angaben Satz 4 €/m² und Bruttomiete ungeprüft; Behinderung und Verwaltungskosten ungeprüft | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
@@ -68,15 +68,17 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 - **Sozialhilfe** (belegt): belegt
   - <https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&Gesetzesnummer=20001239>
-- **Wohnbeihilfe** (ungeprüft): Näherung, ungeprüft
+- **Wohnbeihilfe** (teilweise): Wohnzuschuss Modell 2009 (§ 48 WFRL 2019) für geförderte Wohnungen mit Annuität nachgebaut und mit dem Landesrechner abgeglichen; Wohnbeihilfe vor 1993 (§ 46) und Wohnzuschuss bis 6/2009 (§ 47), Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale (1,00 € laut Landesrechner, Richtlinie 1,50 €), Deckel 4,50 €/m² und Begünstigungen ungeprüft
   - <https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html>
+  - <https://www.noe.gv.at/noe/Bauen-Neubau/NOe_Wohnungsfoerderungsrichtlinien_2019_-_Beilagen.pdf>
+  - <https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf>
 - **Kinderbetreuung** (teilweise): Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft
   - <https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html>
   - <https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html>
 
   Sozialhilfe: Richtsätze 2026 laut Land NÖ; NÖ SAG § 14: Wohnanteil 40 % (bei Eigentum 20 %), Kürzung bei geringerem Wohnaufwand oder bedarfsdeckender Wohnbeihilfe/Wohnzuschuss (§ 14 Abs. 2). Freibetrag 35 % des Erwerbsnettos nach Sozialhilfebezug (NÖ SAG § 15a).
 
-  Wohnbeihilfe: Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.
+  Wohnbeihilfe: NÖ Wohnungsförderungsrichtlinien 2019 idF 26. Änderung (LReg-Beschluss 10.2.2026), Abschnitt VIII Subjektförderung: Wohnzuschuss „Modell 2009“ (§ 48, Zumutbarkeitstabelle Abs. 4 und Gewichtungsfaktoren) für geförderte Wohnungen mit Nutzungsvertrag ab 1.7.2009; Wohnungsaufwand = Annuität der Förderungsdarlehen (§ 43 Abs. 1), nicht die Miete; Beträge bis 7 € werden nicht zuerkannt (§ 44 Abs. 2). Gegenprobe: offizieller Wohnzuschuss-Rechner 2009 des Landes (13.12.2026, 248 Fälle, alle gleich; test/fixtures/noe-wz2009-rechner.json). Familieneinkommen = Jahreslohnzettel Kz 245 − Kz 260 (Land: Vorjahr; hier das heutige Einkommen). Ohne „geförderte Wohnung“ oder ohne Annuität gibt es kein Ergebnis (Hinweis). Offen/nicht nachgebaut: Wohnbeihilfe § 46 (Förderung vor 1993), Wohnzuschuss § 47 (Nutzungsvertrag bis 30.6.2009), Mindesteinkommen § 40 Abs. 3, steuerfreie Einkünfte, Behinderung/Junges Wohnen/Wohnheim/Jungbürger, Zusatzförderungen (+2 €/m², +25 %). Ungeklärte Abweichungen: Betriebskostenpauschale 1,00 €/m² (Landesrechner, Broschüre 3/2026) gegen 1,50 € im Richtlinientext (angesetzt: 1,00 €); förderbare Fläche bei 5 Personen 100 m² (Landesrechner, angesetzt) gegen 105 m² (Richtlinie, Broschüre); Deckel 4,00 €/m² angesetzt, 4,50 € bei Benützbarkeit ab 1.1.2009 (Baujahr wird nicht erfragt).
 
   Kinderbetreuung: NÖ: Landeskindergarten (ab 2 Jahren) Mo–Fr 7–13 Uhr kostenlos; unter 3 Jahren in Tagesbetreuungseinrichtungen über den NÖ Kinderbetreuungsbeitrag ebenfalls vormittags beitragsfrei (vor 7/nach 13 Uhr: 55,58–200,11 €/Monat ab März 2026, Förderrichtlinie). Kindergarten-Nachmittag und Mittagessen legt die Gemeinde fest – Ganztags- und Essensbetrag sind Schätzwerte, ungeprüft.
 
@@ -216,8 +218,9 @@ Drei freiwillige Felder: **Gemeinde** (nur Salzburg und Tirol), **davon Betriebs
 | Vorarlberg | – | Miete ohne BK aus der Eingabe, dann + 2,80 €/m² (§ 7 Abs. 3) | – | Wohnbeihilferichtlinie 2026 |
 | Kärnten | – | Hauptmietzins/Betriebskosten getrennt (§ 3 K-WBHG: BK nach § 21 MRG + Heizkosten) | – | K-WBHG, Wohnbeihilfeverordnung 2026 |
 | Burgenland | – | BK aus der Eingabe statt 1,908 €/m² (USt-Annahme bleibt) | nur Hinweis (Finanzierungsanteil Beilage A nicht nachgebaut) | Wohnbeihilferichtlinie 2026 |
+| Niederösterreich | – | nicht verwendet (Aufwand ist die Annuität, nicht die Miete) | **Voraussetzung**: ohne „gefördert“ und Annuität kein Wohnzuschuss (Hinweis); mit beiden: Wohnzuschuss Modell 2009 (§ 48 WFRL 2019, Landesrechner abgeglichen) | NÖ WFRL 2019, Broschüre 3/2026, Wohnzuschuss-Rechner 2009 |
 
-Status je Land unverändert (teilweise): Behinderung und Vermögen bleiben bewusst außerhalb des Formulars; die übrigen offenen Punkte stehen im Label.
+Status je Land (teilweise): Behinderung und Vermögen bleiben bewusst außerhalb des Formulars; die übrigen offenen Punkte stehen im Label. Niederösterreich (Schritt 2, 2026-12-13): Status von „ungeprüft“ (Näherung) auf „teilweise"; Details im Abschnitt Niederösterreich unten.
 
 ## Wohnbeihilfe: Stand je Land (Verfahren nachgebaut?)
 
@@ -284,12 +287,19 @@ Status je Land unverändert (teilweise): Behinderung und Vermögen bleiben bewus
   Mietvertrag unter 3 Jahren befristet, Einliegerwohnung/nahestehende Vermieter, anderes Wohnobjekt im Eigentum, Behinderung (−30 %, Beihilfe dann zu niedrig), Familienbeihilfe je Kind, Mietrückstand nicht geprüft. Mit neuen Eingaben „davon Betriebskosten“, „Wohnungsart (Genossenschaft)“ und „Behinderung“ wäre „belegt“ möglich.
   Zusammenspiel: keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (Richtlinie § 4 Abs. 3, § 5 Abs. 1 lit. c; Modus `excluded`).
 
-- **Niederösterreich – nicht umgesetzt (bewusst):** Die Regeln sind öffentlich (NÖ Wohnungsförderungsrichtlinien 2019,
-  §§ 38–50 und Beilage B), aber die Wohnbeihilfe gibt es nur für **geförderte** Wohnungen, der Aufwand ist die
-  **Annuität** (je m² gedeckelt, 4,00/4,50/2,00 €), nicht die Miete, und das Einkommen ist das Vorjahres-Jahreseinkommen.
-  Der Rechner kennt weder „geförderte Wohnung“ noch Annuität/Förderart. Ohne diese Eingaben wäre jeder Wert erfunden
-  → Label bleibt „Näherung, ungeprüft“. Details und Vorschlag für neue Eingaben:
-  `wasbleibt-notes/noe-wbh-findings.md` (nicht im Repo).
+- **Niederösterreich – Wohnzuschuss „Modell 2009“ (Schritt 2, 2026-12-13):** NÖ Wohnungsförderungsrichtlinien 2019 (WFRL) § 48; es gibt Wohnzuschuss/Wohnbeihilfe nur für
+  **geförderte** Wohnungen, Aufwand = **Annuität** (§ 43 Abs. 1), nicht die Miete. Der Rechner braucht deshalb die optionalen Angaben „Geförderte Wohnung“ + „Annuität“;
+  **ohne** „gefördert“ (oder mit „gefördert“, aber ohne Annuität) rechnet er in NÖ **keinen** Betrag und zeigt einen Hinweis; „davon Betriebs- und Heizkosten“ wird in NÖ nicht verwendet.
+  Formel (an 248 Fällen mit dem offiziellen Wohnzuschuss-Rechner 2009 des Landes abgeglichen, Fixture `test/fixtures/noe-wz2009-rechner.json`):
+  anerkennbarer Aufwand = min(Annuität, 4,00 €/m² × Nutzfläche) × min(1, förderbare ÷ tatsächliche Fläche) (4,50 € bei Benützbarkeit ab 1.1.2009, Baujahr wird nicht erfragt → 4,00 €);
+  + Betriebskostenpauschale 1,00 €/m² × förderbare Fläche (Landesrechner/Broschüre 3/2026; der Richtlinientext nennt 1,50 € → offen);
+  − zumutbarer Aufwand = Prozentsatz laut Tabelle § 48 Abs. 4 (gesucht nach Einkommen ÷ Gewichtungsfaktor) × Familieneinkommen ÷ 12; Gewichtungsfaktor 1 + 0,5 Partner + Kinder 0,30/0,35/0,40 + 0,10 alleinerziehend;
+  förderbare Fläche 50/70/80/90/100 m² (1–5 Personen; Richtlinie und Broschüre 105 m² bei 5, Landesrechner 100), ab 6 Personen 120 m² + 15 m² je weitere; Ergebnis auf ganze Euro (kaufmännisch), Beträge bis 7 € entfallen (§ 44 Abs. 2).
+  Familieneinkommen = Jahreslohnzettel Kz 245 − Kz 260 (Land: Vorjahr; der Rechner nimmt das heutige Einkommen; Kz 245 ohne 13./14. Bezug, Kz 260 mit der gesamten Lohnsteuer; Familienbonus/AVAB wie Tirol/Salzburg als Einkommensbestandteil).
+  **Nicht nachgebaut:** Wohnbeihilfe § 46 (Förderung vor 1993 beantragt; Beilage B), Wohnzuschuss § 47 (Nutzungsvertrag bis 30.6.2009; Beilage C), Mindesteinkommen § 40 Abs. 3 (Richtsatz-Verordnung und Jahresumrechnung nicht eindeutig belegt),
+  steuerfreie Einkünfte (ALG, KBG, Unterhalt), Behinderung (+0,10 je Person), Junges Wohnen, Wohnheim (+25 %), Jungbürgerregel, weitere Förderungen (+2 €/m²), Staatsbürgerschaft/Wohnsitzdauer. Die Beilage-B-Tabelle (Wohnbeihilfe § 46) wurde zeilenweise gegen die Formel
+  geprüft (308 Zellen, 0 Abweichungen) und liegt als Vorarbeit in den Notizen, ist aber nicht im Code, weil Förderjahr/Vertragsdatum nicht erfragt werden.
+  Status Wohnbeihilfe NÖ: „ungeprüft“ (Näherung) → **teilweise**.
 
 ## Rechenregeln Sozialhilfe der Länder (Modell)
 

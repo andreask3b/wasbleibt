@@ -1,0 +1,3973 @@
+{
+"_source": "Offizieller Wohnzuschuss-Rechner 2009 des Landes Niederösterreich (https://www.noe.gv.at/wohnzuschuss-2009-rechner), abgefragt am 13.12.2026; Eingaben jährliches Familieneinkommen, Wohnungsaufwand (Annuität), Wohnungsgröße, Fertigstellungsdatum, (Ehe)Partner ja/nein, Kinder mit Familienbeihilfe; Wohnheim/Junges Wohnen/Jungbürger/begünstigte Personen = nein. Ausgabe: anerkennbarer Aufwand, Betriebskostenpauschale, zumutbarer Aufwand (Selbstbehalt), Wohnzuschuss (ganze Euro). Alleinerziehend = kein Partner und mindestens ein Kind.",
+"cases": [
+{
+"in": {
+"incomeYear": 14600,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 250.0
+}
+},
+{
+"in": {
+"incomeYear": 14601,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 178.57,
+"pauschale": 50.0,
+"zumutbar": 60.84,
+"wohnzuschuss": 168.0
+}
+},
+{
+"in": {
+"incomeYear": 16000,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 138.89,
+"pauschale": 50.0,
+"zumutbar": 66.67,
+"wohnzuschuss": 122.0
+}
+},
+{
+"in": {
+"incomeYear": 16001,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 100.01,
+"wohnzuschuss": 150.0
+}
+},
+{
+"in": {
+"incomeYear": 16350,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 178.57,
+"pauschale": 50.0,
+"zumutbar": 102.19,
+"wohnzuschuss": 126.0
+}
+},
+{
+"in": {
+"incomeYear": 16351,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 138.89,
+"pauschale": 50.0,
+"zumutbar": 136.26,
+"wohnzuschuss": 53.0
+}
+},
+{
+"in": {
+"incomeYear": 16700,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 139.17,
+"wohnzuschuss": 111.0
+}
+},
+{
+"in": {
+"incomeYear": 16701,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 178.57,
+"pauschale": 50.0,
+"zumutbar": 173.97,
+"wohnzuschuss": 55.0
+}
+},
+{
+"in": {
+"incomeYear": 17200,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 138.89,
+"pauschale": 50.0,
+"zumutbar": 179.17,
+"wohnzuschuss": 10.0
+}
+},
+{
+"in": {
+"incomeYear": 17201,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 215.01,
+"wohnzuschuss": 35.0
+}
+},
+{
+"in": {
+"incomeYear": 17700,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 178.57,
+"pauschale": 50.0,
+"zumutbar": 221.25,
+"wohnzuschuss": 7.0
+}
+},
+{
+"in": {
+"incomeYear": 17701,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 138.89,
+"pauschale": 50.0,
+"zumutbar": 258.14,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 20150,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 293.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 20151,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 178.57,
+"pauschale": 50.0,
+"zumutbar": 335.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 22600,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 138.89,
+"pauschale": 50.0,
+"zumutbar": 376.67,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 22601,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 470.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 20440,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 320.0
+}
+},
+{
+"in": {
+"incomeYear": 20441,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 85.17,
+"wohnzuschuss": 179.0
+}
+},
+{
+"in": {
+"incomeYear": 22400,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 93.33,
+"wohnzuschuss": 207.0
+}
+},
+{
+"in": {
+"incomeYear": 22401,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 140.01,
+"wohnzuschuss": 180.0
+}
+},
+{
+"in": {
+"incomeYear": 22890,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 143.06,
+"wohnzuschuss": 121.0
+}
+},
+{
+"in": {
+"incomeYear": 22891,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 190.76,
+"wohnzuschuss": 109.0
+}
+},
+{
+"in": {
+"incomeYear": 23380,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 194.83,
+"wohnzuschuss": 125.0
+}
+},
+{
+"in": {
+"incomeYear": 23381,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 243.55,
+"wohnzuschuss": 21.0
+}
+},
+{
+"in": {
+"incomeYear": 24080,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 250.83,
+"wohnzuschuss": 49.0
+}
+},
+{
+"in": {
+"incomeYear": 24081,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 301.01,
+"wohnzuschuss": 19.0
+}
+},
+{
+"in": {
+"incomeYear": 24780,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 309.75,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 24781,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 361.39,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 28210,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 411.4,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 28211,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 470.18,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31640,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 527.33,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31641,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 659.19,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 25550,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 302.0
+}
+},
+{
+"in": {
+"incomeYear": 25551,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 106.46,
+"wohnzuschuss": 194.0
+}
+},
+{
+"in": {
+"incomeYear": 28000,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 116.67,
+"wohnzuschuss": 203.0
+}
+},
+{
+"in": {
+"incomeYear": 28001,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 175.01,
+"wohnzuschuss": 127.0
+}
+},
+{
+"in": {
+"incomeYear": 28612,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 178.83,
+"wohnzuschuss": 121.0
+}
+},
+{
+"in": {
+"incomeYear": 28613,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 238.44,
+"wohnzuschuss": 82.0
+}
+},
+{
+"in": {
+"incomeYear": 29225,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 243.54,
+"wohnzuschuss": 59.0
+}
+},
+{
+"in": {
+"incomeYear": 29226,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 304.44,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30100,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 313.54,
+"wohnzuschuss": 6.0
+}
+},
+{
+"in": {
+"incomeYear": 30101,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 376.26,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30975,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 387.19,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30976,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 451.73,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 35262,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 514.24,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 35263,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 587.72,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 39550,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 659.17,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 39551,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 823.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31390,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 300.0
+}
+},
+{
+"in": {
+"incomeYear": 31391,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 130.8,
+"wohnzuschuss": 189.0
+}
+},
+{
+"in": {
+"incomeYear": 34400,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 143.33,
+"wohnzuschuss": 197.0
+}
+},
+{
+"in": {
+"incomeYear": 34401,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 215.01,
+"wohnzuschuss": 85.0
+}
+},
+{
+"in": {
+"incomeYear": 35152,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 219.7,
+"wohnzuschuss": 100.0
+}
+},
+{
+"in": {
+"incomeYear": 35153,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 292.94,
+"wohnzuschuss": 47.0
+}
+},
+{
+"in": {
+"incomeYear": 35905,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 299.21,
+"wohnzuschuss": 1.0
+}
+},
+{
+"in": {
+"incomeYear": 35906,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 374.02,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 36980,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 385.21,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 36981,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 462.26,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 38055,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 475.69,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 38056,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 554.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43322,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 631.78,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43323,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 722.05,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 48590,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 809.83,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 48591,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 1012.31,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 37230,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 320.0
+}
+},
+{
+"in": {
+"incomeYear": 37231,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 155.13,
+"wohnzuschuss": 185.0
+}
+},
+{
+"in": {
+"incomeYear": 40800,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 170.0,
+"wohnzuschuss": 130.0
+}
+},
+{
+"in": {
+"incomeYear": 40801,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 255.01,
+"wohnzuschuss": 65.0
+}
+},
+{
+"in": {
+"incomeYear": 41692,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 260.58,
+"wohnzuschuss": 79.0
+}
+},
+{
+"in": {
+"incomeYear": 41693,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 347.44,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 42585,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 354.88,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 42586,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 443.6,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43860,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 456.88,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43861,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 548.26,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 45135,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 564.19,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 45136,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 658.23,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 51382,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 749.32,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 51383,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 856.38,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 57630,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 960.5,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 57631,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 1200.65,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 21900,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 264.0
+}
+},
+{
+"in": {
+"incomeYear": 21901,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 91.25,
+"wohnzuschuss": 209.0
+}
+},
+{
+"in": {
+"incomeYear": 24000,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 100.0,
+"wohnzuschuss": 220.0
+}
+},
+{
+"in": {
+"incomeYear": 24001,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 150.01,
+"wohnzuschuss": 114.0
+}
+},
+{
+"in": {
+"incomeYear": 24525,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 153.28,
+"wohnzuschuss": 147.0
+}
+},
+{
+"in": {
+"incomeYear": 24526,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 204.38,
+"wohnzuschuss": 116.0
+}
+},
+{
+"in": {
+"incomeYear": 25050,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 208.75,
+"wohnzuschuss": 56.0
+}
+},
+{
+"in": {
+"incomeYear": 25051,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 260.95,
+"wohnzuschuss": 39.0
+}
+},
+{
+"in": {
+"incomeYear": 25800,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 268.75,
+"wohnzuschuss": 51.0
+}
+},
+{
+"in": {
+"incomeYear": 25801,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 322.51,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 26550,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 331.88,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 26551,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 387.2,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30225,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 440.78,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30226,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 503.77,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 33900,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 565.0,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 33901,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 194.44,
+"pauschale": 70.0,
+"zumutbar": 706.27,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 26280,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 300.0
+}
+},
+{
+"in": {
+"incomeYear": 26281,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 109.5,
+"wohnzuschuss": 211.0
+}
+},
+{
+"in": {
+"incomeYear": 28800,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 120.0,
+"wohnzuschuss": 182.0
+}
+},
+{
+"in": {
+"incomeYear": 28801,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 180.01,
+"wohnzuschuss": 120.0
+}
+},
+{
+"in": {
+"incomeYear": 29430,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 183.94,
+"wohnzuschuss": 136.0
+}
+},
+{
+"in": {
+"incomeYear": 29431,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 245.26,
+"wohnzuschuss": 57.0
+}
+},
+{
+"in": {
+"incomeYear": 30060,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 250.5,
+"wohnzuschuss": 50.0
+}
+},
+{
+"in": {
+"incomeYear": 30061,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 313.14,
+"wohnzuschuss": 7.0
+}
+},
+{
+"in": {
+"incomeYear": 30960,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 322.5,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30961,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 387.01,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31860,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 398.25,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31861,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 464.64,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 36270,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 528.94,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 36271,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 604.52,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 40680,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 222.22,
+"pauschale": 80.0,
+"zumutbar": 678.0,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 40681,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 847.52,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31390,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 320.0
+}
+},
+{
+"in": {
+"incomeYear": 31391,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 130.8,
+"wohnzuschuss": 209.0
+}
+},
+{
+"in": {
+"incomeYear": 34400,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 143.33,
+"wohnzuschuss": 157.0
+}
+},
+{
+"in": {
+"incomeYear": 34401,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 215.01,
+"wohnzuschuss": 105.0
+}
+},
+{
+"in": {
+"incomeYear": 35152,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 219.7,
+"wohnzuschuss": 120.0
+}
+},
+{
+"in": {
+"incomeYear": 35153,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 292.94,
+"wohnzuschuss": 7.0
+}
+},
+{
+"in": {
+"incomeYear": 35905,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 299.21,
+"wohnzuschuss": 21.0
+}
+},
+{
+"in": {
+"incomeYear": 35906,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 374.02,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 36980,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 385.21,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 36981,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 462.26,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 38055,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 475.69,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 38056,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 554.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43322,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 631.78,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43323,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 722.05,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 48590,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 809.83,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 48591,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 1012.31,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 37230,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 340.0
+}
+},
+{
+"in": {
+"incomeYear": 37231,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 155.13,
+"wohnzuschuss": 145.0
+}
+},
+{
+"in": {
+"incomeYear": 40800,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 170.0,
+"wohnzuschuss": 150.0
+}
+},
+{
+"in": {
+"incomeYear": 40801,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 255.01,
+"wohnzuschuss": 85.0
+}
+},
+{
+"in": {
+"incomeYear": 41692,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 260.58,
+"wohnzuschuss": 39.0
+}
+},
+{
+"in": {
+"incomeYear": 41693,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 347.44,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 42585,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 354.88,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 42586,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 443.6,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43860,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 456.88,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43861,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 548.26,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 45135,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 564.19,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 45136,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 658.23,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 51382,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 749.32,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 51383,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 856.38,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 57630,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 960.5,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 57631,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 1200.65,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43070,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 300.0
+}
+},
+{
+"in": {
+"incomeYear": 43071,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 179.46,
+"wohnzuschuss": 141.0
+}
+},
+{
+"in": {
+"incomeYear": 47200,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 196.67,
+"wohnzuschuss": 143.0
+}
+},
+{
+"in": {
+"incomeYear": 47201,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 295.01,
+"wohnzuschuss": 5.0
+}
+},
+{
+"in": {
+"incomeYear": 48232,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 301.45,
+"wohnzuschuss": 19.0
+}
+},
+{
+"in": {
+"incomeYear": 48233,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 401.94,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 49265,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 410.54,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 49266,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 513.19,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 50740,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 528.54,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 50741,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 634.26,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 52215,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 652.69,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 52216,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 761.48,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 59442,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 866.86,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 59443,
+"annuity": 250,
+"size": 70,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 70.0,
+"zumutbar": 990.72,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 66670,
+"annuity": 250,
+"size": 90,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 250.0,
+"pauschale": 90.0,
+"zumutbar": 1111.17,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 66671,
+"annuity": 250,
+"size": 60,
+"benutzbarAb2009": false,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 240.0,
+"pauschale": 60.0,
+"zumutbar": 1388.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 275.0
+}
+},
+{
+"in": {
+"incomeYear": 14600,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 275.0
+}
+},
+{
+"in": {
+"incomeYear": 14601,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 60.84,
+"wohnzuschuss": 214.0
+}
+},
+{
+"in": {
+"incomeYear": 16000,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 66.67,
+"wohnzuschuss": 208.0
+}
+},
+{
+"in": {
+"incomeYear": 16001,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 100.01,
+"wohnzuschuss": 175.0
+}
+},
+{
+"in": {
+"incomeYear": 16350,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 102.19,
+"wohnzuschuss": 173.0
+}
+},
+{
+"in": {
+"incomeYear": 16351,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 136.26,
+"wohnzuschuss": 139.0
+}
+},
+{
+"in": {
+"incomeYear": 16700,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 139.17,
+"wohnzuschuss": 136.0
+}
+},
+{
+"in": {
+"incomeYear": 16701,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 173.97,
+"wohnzuschuss": 101.0
+}
+},
+{
+"in": {
+"incomeYear": 17200,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 179.17,
+"wohnzuschuss": 96.0
+}
+},
+{
+"in": {
+"incomeYear": 17201,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 215.01,
+"wohnzuschuss": 60.0
+}
+},
+{
+"in": {
+"incomeYear": 17700,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 221.25,
+"wohnzuschuss": 54.0
+}
+},
+{
+"in": {
+"incomeYear": 17701,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 258.14,
+"wohnzuschuss": 17.0
+}
+},
+{
+"in": {
+"incomeYear": 20150,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 293.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 20151,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 335.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 22600,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 376.67,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 22601,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 470.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 30000,
+"annuity": 400,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 625.0,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 22599.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 376.65,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 22601.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 470.85,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 14599.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 275.0
+}
+},
+{
+"in": {
+"incomeYear": 14601.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 60.84,
+"wohnzuschuss": 214.0
+}
+},
+{
+"in": {
+"incomeYear": 33899.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 564.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 33901.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 706.27,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 21899.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 385.0
+}
+},
+{
+"in": {
+"incomeYear": 21901.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 0
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 91.25,
+"wohnzuschuss": 294.0
+}
+},
+{
+"in": {
+"incomeYear": 31639.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 527.32,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31641.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 659.19,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 20439.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 385.0
+}
+},
+{
+"in": {
+"incomeYear": 20441.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 1
+},
+"out": {
+"anerkannt": 315.0,
+"pauschale": 70.0,
+"zumutbar": 85.17,
+"wohnzuschuss": 300.0
+}
+},
+{
+"in": {
+"incomeYear": 39549.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 659.15,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 39551.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 823.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 25549.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 440.0
+}
+},
+{
+"in": {
+"incomeYear": 25551.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 2
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 106.46,
+"wohnzuschuss": 334.0
+}
+},
+{
+"in": {
+"incomeYear": 48589.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 809.82,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 48591.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 1012.31,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31389.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 495.0
+}
+},
+{
+"in": {
+"incomeYear": 31391.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 3
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 130.8,
+"wohnzuschuss": 364.0
+}
+},
+{
+"in": {
+"incomeYear": 57629.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 960.48,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 57631.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 1200.65,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 37229.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 550.0
+}
+},
+{
+"in": {
+"incomeYear": 37231.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 155.13,
+"wohnzuschuss": 395.0
+}
+},
+{
+"in": {
+"incomeYear": 40679.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 677.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 40681.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 847.52,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 26279.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 440.0
+}
+},
+{
+"in": {
+"incomeYear": 26281.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 1
+},
+"out": {
+"anerkannt": 360.0,
+"pauschale": 80.0,
+"zumutbar": 109.5,
+"wohnzuschuss": 331.0
+}
+},
+{
+"in": {
+"incomeYear": 48589.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 809.82,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 48591.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 1012.31,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 31389.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 495.0
+}
+},
+{
+"in": {
+"incomeYear": 31391.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 2
+},
+"out": {
+"anerkannt": 405.0,
+"pauschale": 90.0,
+"zumutbar": 130.8,
+"wohnzuschuss": 364.0
+}
+},
+{
+"in": {
+"incomeYear": 57629.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 960.48,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 57631.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 1200.65,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 37229.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 550.0
+}
+},
+{
+"in": {
+"incomeYear": 37231.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 3
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 155.13,
+"wohnzuschuss": 395.0
+}
+},
+{
+"in": {
+"incomeYear": 66669.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 1111.15,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 66671.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 1388.98,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 43069.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 550.0
+}
+},
+{
+"in": {
+"incomeYear": 43071.0,
+"annuity": 1000,
+"size": 100,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 450.0,
+"pauschale": 100.0,
+"zumutbar": 179.46,
+"wohnzuschuss": 371.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 150.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 100,
+"size": 40,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 40.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 140.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 300,
+"size": 40,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 180.0,
+"pauschale": 40.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 220.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 150,
+"size": 80,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 93.75,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 144.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 300,
+"size": 80,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 187.5,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 238.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 400,
+"size": 80,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 275.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 400,
+"size": 80,
+"benutzbarAb2009": false,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 200.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 250.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 400,
+"size": 80,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 275.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 300,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 4
+},
+"out": {
+"anerkannt": 540.0,
+"pauschale": 120.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 660.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 300,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 5
+},
+"out": {
+"anerkannt": 607.5,
+"pauschale": 135.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 743.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 300,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 6
+},
+"out": {
+"anerkannt": 675.0,
+"pauschale": 150.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 825.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 300,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 5
+},
+"out": {
+"anerkannt": 540.0,
+"pauschale": 120.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 660.0
+}
+},
+{
+"in": {
+"incomeYear": 17701,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 258.14,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 17900,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 261.04,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 18000,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 262.5,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 18100,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 263.96,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 18200,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 265.42,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 18300,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 266.88,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 14601,
+"annuity": 100,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 100.0,
+"pauschale": 50.0,
+"zumutbar": 60.84,
+"wohnzuschuss": 89.0
+}
+},
+{
+"in": {
+"incomeYear": 15000,
+"annuity": 250,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 62.5,
+"wohnzuschuss": 213.0
+}
+},
+{
+"in": {
+"incomeYear": 18400,
+"annuity": 225,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 268.33,
+"wohnzuschuss": 7.0
+}
+},
+{
+"in": {
+"incomeYear": 18500,
+"annuity": 225,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 269.79,
+"wohnzuschuss": 5.0
+}
+},
+{
+"in": {
+"incomeYear": 18600,
+"annuity": 225,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 271.25,
+"wohnzuschuss": 4.0
+}
+},
+{
+"in": {
+"incomeYear": 18700,
+"annuity": 225,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 272.71,
+"wohnzuschuss": 2.0
+}
+},
+{
+"in": {
+"incomeYear": 18800,
+"annuity": 225,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 274.17,
+"wohnzuschuss": 1.0
+}
+},
+{
+"in": {
+"incomeYear": 18900,
+"annuity": 225,
+"size": 50,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 0
+},
+"out": {
+"anerkannt": 225.0,
+"pauschale": 50.0,
+"zumutbar": 275.63,
+"wohnzuschuss": 0.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 400,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 6
+},
+"out": {
+"anerkannt": 607.5,
+"pauschale": 135.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 743.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 400,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 7
+},
+"out": {
+"anerkannt": 675.0,
+"pauschale": 150.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 825.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 400,
+"benutzbarAb2009": true,
+"partner": false,
+"children": 8
+},
+"out": {
+"anerkannt": 742.5,
+"pauschale": 165.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 908.0
+}
+},
+{
+"in": {
+"incomeYear": 10000,
+"annuity": 3000,
+"size": 400,
+"benutzbarAb2009": true,
+"partner": true,
+"children": 7
+},
+"out": {
+"anerkannt": 742.5,
+"pauschale": 165.0,
+"zumutbar": 0.0,
+"wohnzuschuss": 908.0
+}
+}
+]
+}

@@ -325,8 +325,8 @@
                 <p class="section-intro">
                     Die Wohnbeihilfe ist Ländersache, die Verfahren unterscheiden sich grundlegend. Für
                     <strong>Wien</strong>, die <strong>Steiermark</strong>, <strong>Oberösterreich</strong>, <strong>Salzburg</strong>, <strong>Tirol</strong> (Mietzinsbeihilfe), <strong>Vorarlberg</strong>, <strong>Kärnten</strong> und das <strong>Burgenland</strong> bildet der Rechner das gesetzliche
-                    Verfahren nach. Für die übrigen Länder verwendet er ein Näherungsmodell (<strong>Näherung,
-                    ungeprüft</strong>). Als Wohnkosten zählt die Bruttomiete (Hauptmietzins inkl. Betriebskosten,
+                    Verfahren nach, für <strong>Niederösterreich</strong> den Wohnzuschuss „Modell 2009“ für geförderte Wohnungen (die übrigen niederösterreichischen Förderverfahren sind nicht nachgebaut).
+                    Als Wohnkosten zählt die Bruttomiete (Hauptmietzins inkl. Betriebskosten,
                     ohne Strom und Heizung).
                 </p>
 
@@ -1368,74 +1368,90 @@
 
                 <!-- Optionale Angaben -->
                 <h3 id="optionale-angaben">Optionale Angaben: Gemeinde, Betriebs- und Heizkosten, geförderte Wohnung</h3>
-                <p>Das Formular hat drei freiwillige Felder. Ohne sie rechnet der Rechner genau wie vorher (Annahmen wie in den Abschnitten oben). Mit ihnen fallen in fünf Ländern Annahmen weg:</p>
+                <p>Das Formular hat drei freiwillige Felder. Ohne sie rechnet der Rechner genau wie vorher (Annahmen wie in den Abschnitten oben). Mit ihnen fallen in fünf Ländern Annahmen weg, und in Niederösterreich sind sie die Voraussetzung für ein Ergebnis:</p>
                 <ul>
                     <li><strong>Salzburg:</strong> Die Gemeinde bestimmt die Obergrenze für den Hauptmietzins: Richtwert + 35 % = €12,57/m² in der Stadt Salzburg, in Bischofshofen, Hallein, Neumarkt am Wallersee, Saalfelden am Steinernen Meer, Seekirchen am Wallersee, St. Johann im Pongau, Zell am See und den an die Stadt Salzburg unmittelbar angrenzenden Gemeinden, sonst + 20 % = €11,17/m² (§ 24 Abs. 2 S.WFV 2025). Mit „davon Betriebs- und Heizkosten“ wird der Hauptmietzins netto angerechnet: (Miete minus diese Kosten) ÷ 1,10, weil angenommen wird, dass der Vermieter 10 % Umsatzsteuer verrechnet. Die Grenze gilt für den Hauptmietzins netto („Nettomiete“, § 15 Abs. 1 Z 1 MRG), die Umsatzsteuer wird nicht gefördert. Private Vermieter als Kleinunternehmer verrechnen oft keine Umsatzsteuer; dann ist der Hauptmietzins höher. Liegt er je m² über der Grenze, gibt es keine erweiterte Wohnbeihilfe (§ 33 Abs. 1 Z 4 S.WFG 2025). Bei einer geförderten Mietwohnung zählt der eingegebene Finanzierungsbeitrag (Mietentgelt für Bau-, Grund- und Aufschließungskosten, Erhaltungs- und Verbesserungsbeitrag, Rücklage; § 32 Abs. 2 S.WFG 2025), ohne Hauptmietzins-Grenze.</li>
                     <li><strong>Tirol:</strong> Mit der Gemeinde gilt deren Satz je m² laut <a href="https://portal.tirol.gv.at/FitWeb/beihilfenrechner.show" target="_blank" rel="noopener">Beihilfenrechner des Landes</a> (€2,00 bis €6,00, Abfrage aller Gemeinden am 13.12.2026; eine veröffentlichte Tabelle gibt es nicht). Mit den Betriebs- und Heizkosten zählt die Miete ohne diese Kosten (Richtlinie Mietzins- und Annuitätenbeihilfe, Punkt 2: Hauptmietzins, Instandhaltung, Verwaltung, Umsatzsteuer). Verwaltungskosten, die in den Betriebskosten stecken, fallen dabei mit weg (Ergebnis dann eher etwas zu niedrig). Bei einer geförderten Wohnung mit Annuität rechnet der Rechner die <strong>Wohnbeihilfe</strong> nach Punkt 7 der Wohnbauförderungsrichtlinie (Ausgabe 1.1.2026): Annuität × förderbare Fläche (50 m² + 20 m² je weitere Person) ÷ tatsächliche Fläche, ohne Satz je m², minus zumutbarer Aufwand (gleiche Tabelle), unter €7 nichts; mit dem Beihilfenrechner des Landes auf den Euro abgeglichen.</li>
                     <li><strong>Vorarlberg:</strong> Mit den Betriebs- und Heizkosten wird die Miete ohne Betriebskosten aus der Eingabe genommen statt mit €2,80/m² geschätzt; danach wie bisher m²-Preis + Betriebskostenanteil €2,80, höchstens €11,50 (§ 7 Abs. 3 Wohnbeihilferichtlinie 2026).</li>
                     <li><strong>Kärnten:</strong> Mit den Betriebs- und Heizkosten (§ 3 K-WBHG: Betriebskosten nach § 21 MRG und Heizkosten, inkl. USt) werden Hauptmietzins und Betriebskosten getrennt gedeckelt (€4,00 bzw. €2,50 je m²) statt mit dem Anteil 61,54 %.</li>
                     <li><strong>Burgenland:</strong> Mit den Betriebs- und Heizkosten entfällt die Pauschale €1,908/m²; der Hauptmietzins wird weiter durch 1,10 geteilt (10 % USt, Annahme). Für geförderte/gemeinnützige Wohnungen zählt laut Richtlinie nur der Finanzierungsanteil (Beilage A); das ist nicht nachgebaut, der Rechner weist nur darauf hin.</li>
+                    <li><strong>Niederösterreich:</strong> Wohnzuschuss und Wohnbeihilfe gibt es nur für geförderte Wohnungen; ihr Aufwand ist die Annuität der Förderungsdarlehen (§ 43 Abs. 1 NÖ Wohnungsförderungsrichtlinien 2019), nicht die Miete. Ohne den Haken „Geförderte Wohnung“ und die Annuität rechnet der Rechner in Niederösterreich keinen Wohnzuschuss (er zeigt einen Hinweis), mit beiden den Wohnzuschuss „Modell 2009“ (siehe <a href="#wohnzuschuss-noe">Niederösterreich</a>). „Davon Betriebs- und Heizkosten“ wird dort nicht verwendet.</li>
                 </ul>
-                <p>Wien, Steiermark, Oberösterreich und Niederösterreich nutzen die Felder nicht. Behinderung und Vermögen fragt der Rechner bewusst nicht ab.</p>
+                <p>Wien, Steiermark und Oberösterreich nutzen die Felder nicht. Behinderung und Vermögen fragt der Rechner bewusst nicht ab.</p>
 
                 <!-- Andere Bundesländer -->
-                <h3>Weitere Bundesländer</h3>
-                <p><strong>Näherung, ungeprüft:</strong> Für die übrigen Bundesländer sind die Landesverfahren (noch) nicht
-                    nachgebaut. Der Rechner verwendet ein <strong>generisches Näherungsmodell</strong> auf Basis der
-                    "zumutbaren Wohnbelastung":
-                    <code>Förderbare Miete - (Einkommen × Zumutbarkeitsfaktor)</code>, mit Deckel und Einschleifung.
-                    Die Parameter sind Richtwerte und <strong>für 2026 nicht verifiziert</strong>. Wie die Wohnbeihilfe
-                    mit der Sozialhilfe zusammenspielt, ist dagegen belegt (siehe <a href="#sozialhilfe">Sozialhilfe</a>).
-                </p>
-
+                <h3 id="wohnzuschuss-noe">Niederösterreich (Wohnzuschuss „Modell 2009“, NÖ Wohnungsförderungsrichtlinien 2019)</h3>
+                <p><strong>Modell (Verfahren belegt, Eingaben vereinfacht):</strong> In Niederösterreich gibt es Wohnzuschuss und Wohnbeihilfe nur für
+                    <strong>geförderte</strong> Wohnungen (z. B. Genossenschaftswohnungen), Wohnheime und Eigenheime mit Förderung. Der Wohnungsaufwand ist dort nicht die Miete,
+                    sondern die <strong>Annuität</strong> der Förderungsdarlehen (§ 43 Abs. 1). Der Rechner bildet den <strong>Wohnzuschuss „Modell 2009“</strong>
+                    (§ 48) nach, der für geförderte Wohnungen mit einem Nutzungsvertrag ab dem 1. Juli 2009 gilt. Er braucht deshalb die optionalen Angaben
+                    <em>Geförderte Wohnung</em> und <em>Annuität</em>; ohne den Haken „Geförderte Wohnung“ rechnet der Rechner in Niederösterreich keinen Wohnzuschuss, mit Haken aber ohne Annuität ebenfalls nicht
+                    (die Miete wäre der falsche Aufwand). Das Feld „davon Betriebs- und Heizkosten“ wird in Niederösterreich nicht verwendet.</p>
+                <p>Wohnzuschuss = anerkennbarer Wohnungsaufwand + Betriebskostenpauschale − zumutbarer Wohnungsaufwand (Selbstbehalt), auf ganze Euro gerundet. Anerkennbar ist die Annuität
+                    höchstens bis €4,00 je m² Nutzfläche (€4,50 bei baubehördlicher Benützbarkeit ab 1.1.2009), bei Wohnungen über der förderbaren Nutzfläche anteilig. Die förderbare Nutzfläche beträgt
+                    50 m² für 1 Person, 70 m² für 2, 80 m² für 3, 90 m² für 4, 100 m² für 5 Personen und ab 6 Personen 120 m² plus 15 m² je weitere Person; ist die Wohnung kleiner, zählt die tatsächliche Nutzfläche.
+                    Die Betriebskostenpauschale beträgt €1,00 je m² (Wohnzuschuss-Rechner und Broschüre des Landes; der Richtlinientext nennt €1,50, siehe offene Punkte).
+                    Der zumutbare Wohnungsaufwand ist ein Prozentsatz des Familieneinkommens ÷ 12. Der Prozentsatz wird in der Tabelle nach dem <strong>gewichteten</strong>
+                    Jahreseinkommen (Jahreseinkommen ÷ Gewichtungsfaktor) gesucht, der Betrag aber vom ungewichteten Einkommen berechnet. Beträge bis €7,00 werden nicht zuerkannt (§ 44 Abs. 2).</p>
                 <div class="table-wrapper">
                     <table class="calc-table">
                         <thead>
                             <tr>
-                                <th>Bundesland</th>
-                                <th>Max. Einkommen (1 Pers.)</th>
-                                <th>Max. Beihilfe (Deckel)</th>
-                                <th>Zumutbarkeit</th>
+                                <th>Gewichtetes Jahreseinkommen (§ 48 Abs. 4)</th>
+                                <th>Zumutbar (Prozent des Familieneinkommens ÷ 12)</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><strong>Niederösterreich</strong></td>
-                                <td>€1.500,00*</td>
-                                <td>€280</td>
-                                <td>25%</td>
-                            </tr>
+                            <tr><td>bis €14.600,00</td><td>0 %</td></tr>
+                            <tr><td>bis €16.000,00</td><td>5 %</td></tr>
+                            <tr><td>bis €16.350,00</td><td>7,5 %</td></tr>
+                            <tr><td>bis €16.700,00</td><td>10 %</td></tr>
+                            <tr><td>bis €17.200,00</td><td>12,5 %</td></tr>
+                            <tr><td>bis €17.700,00</td><td>15 %</td></tr>
+                            <tr><td>bis €20.150,00</td><td>17,5 %</td></tr>
+                            <tr><td>bis €22.600,00</td><td>20 %</td></tr>
+                            <tr><td>ab €22.600,01</td><td>25 %</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="info-note">
-                    *Für NÖ gibt es keine harten Einkommensgrenzen in Tabellenform, die Werte sind
-                    Richtwerte für die Berechnung.
-                    Die tatsächliche Förderhöhe hängt stark von der individuellen Miethöhe und Wohnungsgröße ab.
-                </p>
+                <p>Gewichtungsfaktor (§ 48 Abs. 4): 1,0 für den Förderungswerber, +0,5 für den (Ehe-)Partner, für Kinder mit Familienbeihilfe +0,30 für das erste, +0,35 für das zweite und je +0,40
+                    ab dem dritten Kind, +0,10 für Alleinerziehende mit Alleinerzieherabsetzbetrag. Das Familieneinkommen ist laut Land das <strong>Jahresnettoeinkommen des Vorjahres</strong>: steuerpflichtige Bezüge laut Jahreslohnzettel (Kennzahl 245)
+                    abzüglich der anrechenbaren Lohnsteuer (Kennzahl 260); die Familienbeihilfe zählt nicht dazu. Der Rechner setzt dafür 12 × (Brutto − Sozialversicherung) − Jahreslohnsteuer an,
+                    zuzüglich der Absetzbeträge (Familienbonus Plus, Alleinverdiener-/Alleinerzieherabsetzbetrag), die die einbehaltene Lohnsteuer mindern, und nimmt das heutige Einkommen statt des Vorjahres.</p>
+                <p><strong>Gegenprobe:</strong> Der Wohnzuschuss-Rechner 2009 des Landes (noe.gv.at/wohnzuschuss-2009-rechner) wurde am 13.12.2026 mit 248 Fällen abgefragt (alle Einkommensstufen, Haushalte
+                    mit Partner und 0–8 Kindern, Alleinerziehende, Wohnungsgrößen, Deckel 4,00/4,50 €/m²); der Code liefert in allen 248 Fällen dieselben vier Werte (anerkennbarer Aufwand, Betriebskostenpauschale, zumutbarer Aufwand, Wohnzuschuss).</p>
+                <p><strong>Offene Punkte (nicht nachgebaut oder ungeprüft):</strong></p>
+                <ul>
+                    <li><strong>Andere Verfahren:</strong> Die <em>Wohnbeihilfe</em> (§ 46, Beilage B) gilt laut Land nur, wenn die Förderung des Gebäudes vor 1993 beantragt wurde; der <em>Wohnzuschuss</em> (§ 47, Beilage C) für
+                        Nutzungsverträge bis 30.6.2009. Beide sind nicht nachgebaut; wer darunter fällt, kann einen anderen Betrag erhalten. Der Rechner fragt weder Förderjahr noch Vertragsdatum.</li>
+                    <li><strong>Einkommen:</strong> Das Land stellt auf das Vorjahr ab (Anpassung an das aktuelle Einkommen nur bei mindestens 30 % Einbuße, § 40 Abs. 2). Steuerfreie Einkünfte (z. B. Arbeitslosengeld, Kinderbetreuungsgeld, Unterhalt) zählen mit und sind hier nicht erfasst.
+                        Das Mindesteinkommen (§ 40 Abs. 3) ist nicht berücksichtigt; bei sehr niedrigem Einkommen kann der Zuschuss daher niedriger sein.</li>
+                    <li><strong>Deckel und Pauschale:</strong> Das Baujahr wird nicht erfragt, der Rechner nimmt den niedrigeren Deckel €4,00 je m² (bei Benützbarkeit ab 2009 gilt €4,50; im Landesrechner gleicher Aufbau). Weitere Förderungen (+€2,00 je m²) und
+                        Zusatzförderungen für Wohnheime (+25 %) sind nicht erfasst. Die Betriebskostenpauschale nimmt der Rechner mit €1,00 je m² wie Landesrechner, Hilfetexte und Broschüre (Stand 3/2026); der Richtlinientext (§ 46, § 47, § 48) nennt €1,50.
+                        Bei 5 Personen nennen Richtlinie und Broschüre 105 m² förderbare Fläche (der Landesrechner rechnet mit 100 m²), der Rechner verwendet 100 m².</li>
+                    <li><strong>Nicht erfragt:</strong> Behinderung/Pflegegeld, erhöhte Familienbeihilfe (je +0,10 Gewichtung), Jungbürgerregel, Junges Wohnen, Wohnheim, weitere im Haushalt lebende Personen und Kinder ohne Familienbeihilfe,
+                        getrennte Sorgepflicht, Staatsbürgerschaft und Wohnsitzdauer, Mietrückstände.</li>
+                </ul>
+                <p>Mit der NÖ Sozialhilfe: Ein bedarfsdeckender Wohnzuschuss mindert die Wohnleistung (siehe <a href="#sozialhilfe">Sozialhilfe</a>).</p>
 
-                <div class="formula-box" id="beispiel-wohnbeihilfe">
-                    <h4>Beispielrechnung Näherungsmodell (Niederösterreich)</h4>
+                <div class="formula-box" id="beispiel-wohnbeihilfe-noe">
+                    <h4>Beispielrechnung (Niederösterreich, Wohnzuschuss Modell 2009)</h4>
                     <code>
-                        <strong>Annahme:</strong> 1 Person, €1.000 Netto, €500 Miete (45m²)<br><br>
-                        <strong>1. Förderbare Miete:</strong><br>
-                        45 m² × €4,00 (Max. Satz) = €180,00<br><br>
-                        <strong>2. Zumutbare Belastung:</strong><br>
-                        €1.000 × 25% = €250,00<br><br>
-                        <strong>3. Berechnung:</strong><br>
-                        €180,00 (Miete) - €250,00 (Zumutbarkeit) = -€70,00<br>
-                        <em>Ergebnis: Kein Anspruch, da zumutbare Belastung höher als förderbare Miete (Näherung, ungeprüft).</em>
+                        <strong>Fall 1:</strong> 1 Person, Familieneinkommen €15.000,00 (Kennzahl 245 − 260), Annuität €250,00, 50 m²<br><br>
+                        <strong>1. Anerkennbarer Aufwand:</strong> min(€250,00; 50 m² × €4,00 = €200,00) = €200,00; Betriebskostenpauschale 50 m² × €1,00 = €50,00<br>
+                        <strong>2. Zumutbar:</strong> €15.000,00 ÷ 1,0 = €15.000,00 → 5 %; €15.000,00 ÷ 12 × 5 % = €62,50<br>
+                        <strong>3. Wohnzuschuss:</strong> €200,00 + €50,00 − €62,50 = €187,50 → <strong>€188/Monat</strong><br>
+                        (Landesrechner mit Fertigstellung vor 2009: €188; mit Deckel €4,50 ab 2009: €213)<br><br>
+                        <strong>Fall 2:</strong> Paar mit 2 Kindern (4 Personen), Familieneinkommen €33.000,00, Annuität €330,00, 90 m²<br><br>
+                        <strong>1. Anerkennbarer Aufwand:</strong> min(€330,00; 90 m² × €4,00 = €360,00) = €330,00; Betriebskostenpauschale 90 m² × €1,00 = €90,00<br>
+                        <strong>2. Gewichtung:</strong> 1,0 + 0,5 + 0,30 + 0,35 = 2,15; €33.000,00 ÷ 2,15 = €15.348,84 → 5 %; €33.000,00 ÷ 12 × 5 % = €137,50<br>
+                        <strong>3. Wohnzuschuss:</strong> €330,00 + €90,00 − €137,50 = €282,50 → <strong>€283/Monat</strong> (Landesrechner: €283)
                     </code>
-                    <br><br>
-                    <strong>Hinweis zur Berechnung:</strong> Viele Bundesländer nutzen eine "Einschleifregelung".
-                    Das bedeutet, je näher man an der Einkommensobergrenze ist, desto stärker wird die Förderung
-                    reduziert (nicht linear).
                 </div>
-
-                <div class="formula-box">
-                    <strong>Quellen:</strong><br>
-                    <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">Niederösterreich</a>
-                </div>
+                <p class="source-note">Quellen: <a href="https://www.noe.gv.at/noe/Bauen-Neubau/NOe_Wohnungsfoerderungsrichtlinien_2019_-_Beilagen.pdf" target="_blank" rel="noopener">NÖ Wohnungsförderungsrichtlinien 2019 (§§ 38–48, § 40, § 43, § 44)</a> |
+                    <a href="https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf" target="_blank" rel="noopener">Broschüre Wohnzuschuss / Wohnbeihilfe (3/2026)</a> |
+                    <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">Land NÖ: Wohnzuschuss / Wohnbeihilfe</a> ·
+                    Wohnzuschuss-Rechner 2009 des Landes (noe.gv.at/wohnzuschuss-2009-rechner) · Stand 13.12.2026</p>
             </section>
 
             <!-- Kinderbetreuung Section -->
@@ -1883,9 +1899,9 @@
                             <tr id="land-lowerAustria">
                                 <td>Niederösterreich</td>
                                 <td>belegt <a href="https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&amp;Gesetzesnummer=20001239" target="_blank" rel="noopener">[2]</a></td>
-                                <td><strong>Näherung, ungeprüft</strong> <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">[1]</a></td>
+                                <td><strong>Wohnzuschuss Modell 2009 (§ 48 WFRL 2019) für geförderte Wohnungen mit Annuität nachgebaut und mit dem Landesrechner abgeglichen; Wohnbeihilfe vor 1993 (§ 46) und Wohnzuschuss bis 6/2009 (§ 47), Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale (1,00 € laut Landesrechner, Richtlinie 1,50 €), Deckel 4,50 €/m² und Begünstigungen ungeprüft</strong> <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.noe.gv.at/noe/Bauen-Neubau/NOe_Wohnungsfoerderungsrichtlinien_2019_-_Beilagen.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf" target="_blank" rel="noopener">[3]</a></td>
                                 <td><strong>Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html" target="_blank" rel="noopener">[2]</a></td>
-                                <td>02.12.2026</td>
+                                <td>13.12.2026 (Wohnbeihilfe), 02.12.2026 (übrige)</td>
                             </tr>
                             <tr id="land-upperAustria">
                                 <td>Oberösterreich</td>
@@ -1927,8 +1943,8 @@
                 </div>
                 <p class="info-note">
                     Wohnbeihilfe: Nachgebaut sind Wien, die Steiermark, Oberösterreich, Salzburg, Tirol (Mietzinsbeihilfe; die Wohnbeihilfe für geförderte
-                    Wohnungen nicht), Vorarlberg, Kärnten und Burgenland. In Niederösterreich ist das Landesverfahren (noch) nicht nachgebaut; der Rechner
-                    verwendet dort ein Näherungsmodell mit Landesparametern (Näherung, ungeprüft). Kinderbetreuung: Essensbeiträge und
+                    Wohnungen nicht), Vorarlberg, Kärnten und das Burgenland sowie in Niederösterreich der Wohnzuschuss „Modell 2009“ für geförderte Wohnungen
+                    (Wohnbeihilfe vor 1993 und Wohnzuschuss bis 6/2009 nicht). Kinderbetreuung: Essensbeiträge und
                     Beiträge, die Gemeinden oder Träger festlegen, sind Schätzwerte (ungeprüft).
                 </p>
             </section>

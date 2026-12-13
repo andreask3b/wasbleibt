@@ -1107,6 +1107,115 @@ const BenefitsCalculator = {
     },
 
     /**
+     * Niederösterreich: Wohnzuschuss „Modell 2009“ nach § 48 NÖ Wohnungsförderungsrichtlinien 2019 (WFRL),
+     * für geförderte Wohnungen/Eigenheime (§ 38, § 42 Abs. 1) mit Nutzungsvertrag ab 1.7.2009.
+     * Gegengeprüft mit dem Wohnzuschuss-Rechner 2009 des Landes (test/fixtures/noe-wz2009-rechner.json).
+     * - Aufwand zum Wohnen = Annuität der Förderungsdarlehen, nicht die Miete (§ 43 Abs. 1); das Feld
+     *   „davon Betriebs- und Heizkosten“ wird daher für NÖ nicht verwendet.
+     * - Gewichtungsfaktor (§ 48 Abs. 4): 1 + 0,5 Partner + Kinder 0,30 / 0,35 / 0,40 (je weiteres) + 0,10 alleinerziehend.
+     *   Nicht abgebildet: sonstige Angehörige, erhöhte Familienbeihilfe/Behinderung, Trennungskinder, Jungbürger.
+     * - zumutbarer Wohnungsaufwand = Prozentsatz laut Tabelle (nach gewichtetem Einkommen) × ungewichtetes Einkommen ÷ 12.
+     * - anerkennbarer Aufwand = min(Annuität, Deckel × Fläche) × min(1, förderbare ÷ tatsächliche Fläche);
+     *   Betriebskostenpauschale je m² der kleineren der beiden Flächen.
+     * - Wohnzuschuss in ganzen Euro; nicht über 7 € wird nicht gewährt (§ 44 Abs. 2).
+     */
+    noeWeightFactor(config, { partner = false, numChildren = 0 } = {}) {
+        const w = config.weights;
+        let factor = 1 + (partner ? w.partner : 0);
+        for (let i = 0; i < numChildren; i++) factor += w.children[Math.min(i, w.children.length - 1)];
+        if (!partner && numChildren > 0) factor += w.alleinerziehend;
+        return Math.round(factor * 100) / 100;
+    },
+
+    // Tabelle § 48 Abs. 4: Obergrenzen einschließlich; gewichtetes Einkommen auf Cent (wie der Rechner des Landes)
+    noeZumutbarPct(config, weightedIncome) {
+        const cents = Math.round(weightedIncome * 100) / 100;
+        const row = config.zumutbarTable.find(r => r.upTo == null || cents <= r.upTo);
+        return row.pct;
+    },
+
+    noeFoerderbareNutzflaeche(config, persons) {
+        const n = Math.max(1, persons);
+        if (n < 6) return config.areaByPersons[String(n)];
+        const six = config.areaFromSixPersons;
+        return six.sixPersons + (n - 6) * six.perFurtherPerson;
+    },
+
+    /**
+     * Reines Modell (ohne Lohnzettel): incomeYear = jährliches Familieneinkommen Y.
+     * amountRaw = gerundeter Betrag wie im Rechner des Landes (vor der 7-€-Grenze, negativ = 0).
+     */
+    noeWohnzuschussModel(config, { incomeYear, annuitaet, apartmentSize, partner = false, numChildren = 0, persons, benutzbarAb2009 = false }) {
+        const r2 = x => Math.round(x * 100) / 100;
+        const n = persons ?? (1 + (partner ? 1 : 0) + numChildren);
+        const weightFactor = this.noeWeightFactor(config, { partner, numChildren });
+        const income = Math.max(0, incomeYear || 0);
+        const weightedIncome = r2(income / weightFactor);
+        const pctZumutbar = this.noeZumutbarPct(config, weightedIncome);
+        const reasonableHousingCost = r2(pctZumutbar / 100 * income / 12);
+        const eligibleArea = this.noeFoerderbareNutzflaeche(config, n);
+        const size = apartmentSize > 0 ? apartmentSize : eligibleArea;
+        const cap = benutzbarAb2009 ? config.aufwandCapPerSqm.from2009 : config.aufwandCapPerSqm.before2009;
+        const assessableHousingCost = r2(Math.min(annuitaet, cap * size) * Math.min(1, eligibleArea / size));
+        const betriebskostenPauschale = r2(config.betriebskostenPauschalePerSqm * Math.min(eligibleArea, size));
+        const diff = r2(assessableHousingCost + betriebskostenPauschale - reasonableHousingCost);
+        const amountRaw = diff > 0 ? Math.round(diff) : 0;
+        return {
+            weightFactor, weightedIncome, pctZumutbar, reasonableHousingCost, eligibleArea,
+            assessableHousingCost, betriebskostenPauschale, amountRaw, income
+        };
+    },
+
+    calculateWohnbeihilfeNoe(params) {
+        const { numAdults, numChildren = 0, apartmentSize, familyStatus } = params;
+        const config = this.getWohnbeihilfeConfig('lowerAustria');
+        const fed = { federalState: 'lowerAustria', federalStateName: 'Niederösterreich' };
+        if (!config || !config.zumutbarTable) return { eligible: false, amount: 0, reason: 'Keine Daten für Niederösterreich', ...fed };
+        if (!params.gefoerdert) {
+            return {
+                eligible: false, amount: 0, ...fed,
+                reason: 'Wohnzuschuss/Wohnbeihilfe nur für geförderte Wohnungen und Eigenheime (§ 38, § 42 Abs. 1 NÖ Wohnungsförderungsrichtlinien 2019)',
+                warning: 'Niederösterreich: Wohnzuschuss und Wohnbeihilfe gibt es nur für geförderte Wohnungen (z. B. Genossenschaftswohnungen) und Eigenheime mit Förderung. Ist Ihre Wohnung gefördert, haken Sie „Geförderte Wohnung“ an und geben Sie die Annuität an.'
+            };
+        }
+        if (!(params.annuitaet > 0)) {
+            return {
+                eligible: false, amount: 0, ...fed,
+                reason: 'Annuität fehlt: Aufwand zum Wohnen ist die Annuität der Förderungsdarlehen, nicht die Miete (§ 43 Abs. 1)',
+                warning: 'Ohne Angabe der Annuität kann der Wohnzuschuss nicht berechnet werden (§ 43 Abs. 1: Aufwand zum Wohnen = Annuität der Förderungsdarlehen, nicht die Miete). Sie steht auf der Mietvorschreibung bzw. bei der Hausverwaltung.'
+            };
+        }
+
+        // Familieneinkommen: je Erwachsenem Jahreslohnzettel Kz 245 − Kz 260 (incomeFacts); Familienbonus Plus und AVAB/AEAB
+        // mindern die Lohnsteuer und erhöhen daher das Einkommen (wie Tirol/Salzburg). Familienbeihilfe zählt nicht.
+        const incomeMonthly = (params.annualNetLohnzettelMonthly ?? params.monthlyNetIncome) + (params.taxCreditsMonthly || 0);
+        const partner = (numAdults ?? (familyStatus === 'married' ? 2 : 1)) >= 2;
+        const m = this.noeWohnzuschussModel(config, {
+            incomeYear: incomeMonthly * 12,
+            annuitaet: params.annuitaet,
+            apartmentSize,
+            partner,
+            numChildren,
+            persons: params.householdSize,
+            benutzbarAb2009: params.benutzbarAb2009 === true
+        });
+        const base = {
+            programName: config.programName, variant: 'gefoerdert',
+            assessableHousingCost: m.assessableHousingCost, betriebskostenPauschale: m.betriebskostenPauschale,
+            reasonableHousingCost: m.reasonableHousingCost, weightedIncome: m.weightedIncome, weightFactor: m.weightFactor,
+            pctZumutbar: m.pctZumutbar, income: m.income, eligibleArea: m.eligibleArea, annuitaet: params.annuitaet, ...fed,
+            warning: 'Wohnzuschuss „Modell 2009“ nach § 48 der NÖ Wohnungsförderungsrichtlinien 2019, gegengeprüft mit dem Wohnzuschuss-Rechner des Landes. Er gilt für geförderte Wohnungen mit Nutzungsvertrag ab 1. Juli 2009; für ältere Verträge (Wohnzuschuss, § 47) und Förderungen vor 1993 (Wohnbeihilfe, § 46) gelten andere Verfahren, die hier nicht nachgebaut sind. Als Einkommen zählt laut Land das Vorjahr (Jahreslohnzettel: Kennzahl 245 minus Kennzahl 260), hier wird Ihr heutiges Einkommen angesetzt. Nicht geprüft: Mindesteinkommen (§ 40 Abs. 3), Begünstigungen (Behinderung, Junges Wohnen, Wohnheim, Jungbürger), Staatsbürgerschaft und Wohnsitzdauer. Deckel 4,00 €/m² (4,50 € bei Benützbarkeit ab 2009) und Betriebskostenpauschale 1,00 €/m² (die Richtlinie nennt 1,50 €) sind vorsichtig angesetzt.'
+        };
+        if (m.amountRaw <= 0) {
+            return { eligible: false, amount: 0, reason: 'Zumutbarer Wohnungsaufwand deckt den anerkennbaren Aufwand', ...base };
+        }
+        if (m.amountRaw <= config.minAmountExclusive) {
+            return { eligible: false, amount: 0, reason: 'Berechneter Betrag nicht über 7 € (§ 44 Abs. 2 NÖ Wohnungsförderungsrichtlinien 2019)', ...base };
+        }
+        return { eligible: true, amount: m.amountRaw, ...base };
+    },
+
+    /**
      * Mietbeihilfenobergrenze nach WMG-VO 2026 § 2 Abs. 1 (inkl. Grundbetrag Wohnen)
      */
     getMietbeihilfeObergrenze(numAdults, numChildren) {
@@ -1323,15 +1432,18 @@ const BenefitsCalculator = {
     incomeFacts(taxResult, partnerTaxResult = null) {
         const one = t => t ? {
             annualNet: t.annualNet || 0,
-            credits: Math.max(0, (t.tariffTax || 0) - (t.annualTaxLaufend || 0))
-        } : { annualNet: 0, credits: 0 };
+            credits: Math.max(0, (t.tariffTax || 0) - (t.annualTaxLaufend || 0)),
+            // Niederösterreich: Jahreslohnzettel Kennzahl 245 (ohne 13./14. Bezug) minus Kennzahl 260 (gesamte Lohnsteuer)
+            lohnzettel: Math.max(0, 12 * ((t.gross || 0) - (t.socialSecurity?.total || 0)) - (t.annualTax || 0))
+        } : { annualNet: 0, credits: 0, lohnzettel: 0 };
         const a = one(taxResult);
         const b = one(partnerTaxResult);
         return {
             annualNetHousehold: a.annualNet + b.annualNet,
             absetzbetraegeHousehold: a.credits + b.credits,
             annualNetOwn: a.annualNet,
-            annualNetPartner: b.annualNet
+            annualNetPartner: b.annualNet,
+            annualNetLohnzettelHousehold: a.lohnzettel + b.lohnzettel
         };
     },
 
@@ -1434,6 +1546,7 @@ const BenefitsCalculator = {
                 annualNetMonthly: situation.annualNetHousehold != null ? situation.annualNetHousehold / 12 : undefined,
                 annualNetOwnMonthly: situation.annualNetOwn != null ? situation.annualNetOwn / 12 : undefined,
                 annualNetPartnerMonthly: situation.annualNetPartner != null ? situation.annualNetPartner / 12 : undefined,
+                annualNetLohnzettelMonthly: situation.annualNetLohnzettelHousehold != null ? situation.annualNetLohnzettelHousehold / 12 : undefined,
                 taxCreditsMonthly: situation.annualNetHousehold != null ? totalTaxCredits / 12 : 0,
                 familienbonusMonthly: situation.annualNetHousehold != null ? familienbonus.usedBonus / 12 : 0,
                 housingType: situation.housingType,
@@ -1442,7 +1555,8 @@ const BenefitsCalculator = {
                 monthlyGross: situation.monthlyGross,
                 partnerIncome: situation.partnerIncome,
                 familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus,
-                // Optionale Felder (leer = bisherige Rechnung); nur Salzburg, Tirol, Vorarlberg, Kärnten, Burgenland lesen sie
+                // Optionale Felder (leer = bisherige Rechnung); nur Salzburg, Tirol, Vorarlberg, Kärnten, Burgenland und
+                // Niederösterreich (nur gefoerdert/annuitaet, für jede Wohnform) lesen sie
                 ...this.optionalHousingFields(situation)
             };
 
@@ -1455,6 +1569,7 @@ const BenefitsCalculator = {
                 case 'vorarlberg': wohnbeihilfe = this.calculateWohnbeihilfeVorarlberg(wohnParams); break;
                 case 'carinthia': wohnbeihilfe = this.calculateWohnbeihilfeKaernten(wohnParams); break;
                 case 'burgenland': wohnbeihilfe = this.calculateWohnbeihilfeBurgenland(wohnParams); break;
+                case 'lowerAustria': wohnbeihilfe = this.calculateWohnbeihilfeNoe(wohnParams); break;
                 default: wohnbeihilfe = this.calculateWohnbeihilfeGeneric(wohnParams, federalState); break;
             }
         }

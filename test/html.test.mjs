@@ -39,14 +39,6 @@ test('berechnungen.html: Sozialhilfe-Beispiel = Code (FB nicht angerechnet)', ()
     assert.ok(!/\+\s*€455/.test(block), 'Familienbeihilfe darf nicht zum Einkommen addiert werden');
 });
 
-test('berechnungen.html: Wohnbeihilfe-Näherungsbeispiel (NÖ) = Code', () => {
-    const block = textOf(sectionById(readPage('berechnungen.html'), 'beispiel-wohnbeihilfe'));
-    const r = B.calculateWohnbeihilfeGeneric({ householdSize: 1, numChildren: 0, monthlyNetIncome: 1000, monthlyRent: 500, apartmentSize: 45 }, 'lowerAustria');
-    assert.equal(r.amount, 0);
-    has(block, 'Kein Anspruch', 'Ergebnis');
-    has(block, euro(45 * B.getWohnbeihilfeConfig('lowerAustria').maxRatePerSqm), 'förderbare Miete');
-});
-
 test('berechnungen.html: Wohnbeihilfe-Beispiel OÖ = Code', () => {
     const block = textOf(sectionById(readPage('berechnungen.html'), 'beispiel-wohnbeihilfe-ooe'));
     const r = B.calculateWohnbeihilfeOOE({ householdSize: 4, monthlyNetIncome: 3355, monthlyRent: 705.10, apartmentSize: 89, housingType: 'rent' });

@@ -205,6 +205,11 @@ const FormManager = {
         tyrol: 'Bestimmt den Satz je m² der Mietzinsbeihilfe (laut Beihilfenrechner des Landes).'
     },
 
+    // Land-spezifischer Hinweis zur Annuität (sonst der Text aus index.html)
+    ANNUITAET_HINTS: {
+        lowerAustria: 'Monatliche Rückzahlung (Tilgung und Verzinsung) der Förderungsdarlehen, ohne Betriebskosten – steht auf der Mietvorschreibung bzw. bei der Hausverwaltung. Die Miete selbst ist nicht der Aufwand.'
+    },
+
     readBetriebskosten() {
         const raw = document.getElementById('betriebskosten')?.value ?? '';
         if (raw === '') return { value: null, invalid: false };
@@ -268,6 +273,13 @@ const FormManager = {
         if (bkError) bkError.style.display = invalid ? '' : 'none';
         const annGroup = document.getElementById('annuitaetGroup');
         if (annGroup) annGroup.style.display = document.getElementById('gefoerdert')?.checked ? '' : 'none';
+        const annHint = document.getElementById('annuitaetHint');
+        if (annHint) {
+            if (annHint.dataset.defaultHint == null) annHint.dataset.defaultHint = annHint.textContent;
+            const state = document.getElementById('federalState')?.value || 'vienna';
+            const text = this.ANNUITAET_HINTS[state] || annHint.dataset.defaultHint;
+            if (annHint.textContent !== text) annHint.textContent = text;
+        }
     },
 
     resetOptionalHousingFields() {
@@ -475,10 +487,15 @@ const FormManager = {
                 carinthia: 'Kärnten',
                 burgenland: 'Burgenland'
             };
+            const stateName = stateNames[formData.federalState] || formData.federalState;
             const label = formData.federalState === 'steiermark' ? 'Wohnunterstützung' : 'Wohnbeihilfe';
             const variant = benefits.wohnbeihilfe.variant === 'gefoerdert' ? ' – geförderte Wohnung' : '';
+            // Niederösterreich: eigener Programmname („Wohnzuschuss Modell 2009 (Niederösterreich)“)
+            const rowLabel = formData.federalState === 'lowerAustria' && benefits.wohnbeihilfe.programName
+                ? `${benefits.wohnbeihilfe.programName} (${stateName})`
+                : `${label}${variant} (${stateName})`;
             rows.push({
-                label: `${label}${variant} (${stateNames[formData.federalState] || formData.federalState})`,
+                label: rowLabel,
                 value: benefits.wohnbeihilfe.amount,
                 color: CLR.wohnbeihilfe,
                 info: benefits.wohnbeihilfe.warning || undefined

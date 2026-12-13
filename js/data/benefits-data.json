@@ -198,21 +198,38 @@
         },
         "lowerAustria": {
             "_source": "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html",
-            "_status": "2026 nicht verifiziert",
-            "_note": "Keine pauschalen Einkommensgrenzen, individuelle Berechnung. Richtwerte für das Näherungsmodell (Befund E: Landesverfahren nicht nachgebaut, Näherung ungeprüft); unverändert aus Rechenstand 2025.",
+            "_sourceRichtlinie": "https://www.noe.gv.at/noe/Bauen-Neubau/NOe_Wohnungsfoerderungsrichtlinien_2019_-_Beilagen.pdf",
+            "_sourceBroschuere": "https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf",
+            "_sourceRechner": "https://www.noe.gv.at/wohnzuschuss-2009-rechner",
+            "_status": "teilweise verifiziert 2026",
+            "_stand": "2026-12-13",
+            "_note": "NÖ Wohnungsförderungsrichtlinien 2019 idF 26. Änderung (LReg-Beschluss 10.2.2026), Abschnitt VIII Subjektförderung: Wohnzuschuss „Modell 2009“ (§ 48, Zumutbarkeitstabelle Abs. 4 und Gewichtungsfaktoren) für geförderte Wohnungen mit Nutzungsvertrag ab 1.7.2009; Wohnungsaufwand = Annuität der Förderungsdarlehen (§ 43 Abs. 1), nicht die Miete; Beträge bis 7 € werden nicht zuerkannt (§ 44 Abs. 2). Gegenprobe: offizieller Wohnzuschuss-Rechner 2009 des Landes (13.12.2026, 248 Fälle, alle gleich; test/fixtures/noe-wz2009-rechner.json). Familieneinkommen = Jahreslohnzettel Kz 245 − Kz 260 (Land: Vorjahr; hier das heutige Einkommen). Ohne „geförderte Wohnung“ oder ohne Annuität gibt es kein Ergebnis (Hinweis). Offen/nicht nachgebaut: Wohnbeihilfe § 46 (Förderung vor 1993), Wohnzuschuss § 47 (Nutzungsvertrag bis 30.6.2009), Mindesteinkommen § 40 Abs. 3, steuerfreie Einkünfte, Behinderung/Junges Wohnen/Wohnheim/Jungbürger, Zusatzförderungen (+2 €/m², +25 %). Ungeklärte Abweichungen: Betriebskostenpauschale 1,00 €/m² (Landesrechner, Broschüre 3/2026) gegen 1,50 € im Richtlinientext (angesetzt: 1,00 €); förderbare Fläche bei 5 Personen 100 m² (Landesrechner, angesetzt) gegen 105 m² (Richtlinie, Broschüre); Deckel 4,00 €/m² angesetzt, 4,50 € bei Benützbarkeit ab 1.1.2009 (Baujahr wird nicht erfragt).",
+            "_uiLabel": "Wohnzuschuss Modell 2009 (§ 48 WFRL 2019) für geförderte Wohnungen mit Annuität nachgebaut und mit dem Landesrechner abgeglichen; Wohnbeihilfe vor 1993 (§ 46) und Wohnzuschuss bis 6/2009 (§ 47), Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale (1,00 € laut Landesrechner, Richtlinie 1,50 €), Deckel 4,50 €/m² und Begünstigungen ungeprüft",
             "name": "Niederösterreich",
-            "incomeLimits": {
-                "1": 1500.0,
-                "2": 2100.0,
-                "3": 2500.0,
-                "4": 2800.0,
-                "5": 3100.0
+            "programName": "Wohnzuschuss Modell 2009",
+            "zumutbarTable": [
+                { "upTo": 14600, "pct": 0 },
+                { "upTo": 16000, "pct": 5 },
+                { "upTo": 16350, "pct": 7.5 },
+                { "upTo": 16700, "pct": 10 },
+                { "upTo": 17200, "pct": 12.5 },
+                { "upTo": 17700, "pct": 15 },
+                { "upTo": 20150, "pct": 17.5 },
+                { "upTo": 22600, "pct": 20 },
+                { "pct": 25 }
+            ],
+            "weights": {
+                "partner": 0.5,
+                "children": [0.30, 0.35, 0.40],
+                "alleinerziehend": 0.10
             },
-            "maxRatePerSqm": 4.0,
-            "maxBenefit": 280,
-            "minHousingCostPercent": 0.25,
-            "_stand": "2026-12-02",
-            "_uiLabel": "Näherung, ungeprüft"
+            "_areaByPersonsNote": "Wohnzuschuss-Rechner des Landes: 5 Personen 100 m²; WFRL-Text und Broschüre: 105 m². Angesetzt ist der niedrigere Wert.",
+            "areaByPersons": { "1": 50, "2": 70, "3": 80, "4": 90, "5": 100 },
+            "areaFromSixPersons": { "sixPersons": 120, "perFurtherPerson": 15 },
+            "aufwandCapPerSqm": { "before2009": 4.0, "from2009": 4.5 },
+            "_betriebskostenPauschaleNote": "Wohnzuschuss-Rechner und Broschüre: 1,00 €/m²; WFRL-Text: 1,50 €/m² (offener Punkt).",
+            "betriebskostenPauschalePerSqm": 1.0,
+            "minAmountExclusive": 7
         },
         "salzburg": {
             "_source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001524",
@@ -1390,12 +1407,14 @@
                 "stand": "2026-12-02"
             },
             "wohnbeihilfe": {
-                "status": "ungeprüft",
-                "label": "Näherung, ungeprüft",
+                "status": "teilweise",
+                "label": "Wohnzuschuss Modell 2009 (§ 48 WFRL 2019) für geförderte Wohnungen mit Annuität nachgebaut und mit dem Landesrechner abgeglichen; Wohnbeihilfe vor 1993 (§ 46) und Wohnzuschuss bis 6/2009 (§ 47), Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale (1,00 € laut Landesrechner, Richtlinie 1,50 €), Deckel 4,50 €/m² und Begünstigungen ungeprüft",
                 "sources": [
-                    "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html"
+                    "https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html",
+                    "https://www.noe.gv.at/noe/Bauen-Neubau/NOe_Wohnungsfoerderungsrichtlinien_2019_-_Beilagen.pdf",
+                    "https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf"
                 ],
-                "stand": "2026-12-02"
+                "stand": "2026-12-13"
             },
             "kinderbetreuung": {
                 "status": "teilweise",

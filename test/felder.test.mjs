@@ -26,13 +26,18 @@ function* grid() {
 }
 const hash = r => createHash('sha256').update(JSON.stringify({ tax: r.tax, partner: r.partner, benefits: r.benefits })).digest('hex').slice(0, 20);
 
+// Niederösterreich ist ausgenommen: Die Näherung wurde bewusst durch den Wohnzuschuss Modell 2009
+// (§ 48 NÖ WFRL 2019) ersetzt, ohne geförderte Wohnung gibt es dort jetzt keinen Wohnzuschuss (test/noe.test.mjs).
+const skipState = federalState => federalState === 'lowerAustria';
+
 function assertSnapshot(extra) {
     let n = 0;
     for (const [key, s] of grid()) {
+        if (skipState(s.federalState)) continue;
         assert.equal(hash(runScenario({ ...s, ...extra })), snapshot[key], `${key} ${JSON.stringify(extra)}`);
         n++;
     }
-    assert.equal(n, Object.keys(snapshot).length);
+    assert.equal(n, Object.keys(snapshot).filter(key => !skipState(key.split('|')[0])).length);
 }
 
 test('Felder leer: Ergebnisse unverändert (Snapshot, ohne neue Schlüssel)', () => assertSnapshot({}));
@@ -219,9 +224,10 @@ test('Burgenland: Betriebskosten → Hauptmietzins = (Miete − BK) / 1,10; gef�
     assert.equal(g.warning, plain.warning + ' Geförderte/gemeinnützige Wohnung: angerechnet wird nach der Richtlinie nur der Finanzierungsanteil (Beilage A); das ist hier nicht nachgebaut, das Ergebnis ist eher zu hoch.');
 });
 
-test('Wien, Steiermark, OÖ, NÖ: Felder werden ignoriert', () => {
+// NÖ liest gefoerdert/annuitaet (Wohnzuschuss Modell 2009, test/noe.test.mjs)
+test('Wien, Steiermark, OÖ: Felder werden ignoriert', () => {
     const filled = { gemeinde: 'Innsbruck', betriebskosten: 150, gefoerdert: true, annuitaet: 300 };
-    for (const federalState of ['vienna', 'steiermark', 'upperAustria', 'lowerAustria']) {
+    for (const federalState of ['vienna', 'steiermark', 'upperAustria']) {
         for (const [, s] of grid()) {
             if (s.federalState !== federalState) continue;
             assert.deepEqual(runScenario({ ...s, ...filled }).benefits, runScenario(s).benefits, federalState);
