@@ -18,11 +18,11 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 | Steiermark | belegt: Sozialunterstützung belegt (StSUG-DVO 2026) | belegt: Wohnunterstützung belegt (StWUG-DVO) | teilweise: Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft |
 | Niederösterreich | belegt: belegt | ungeprüft: Näherung, ungeprüft | teilweise: Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
 | Oberösterreich | belegt: belegt | belegt: belegt (Oö. Wohnbeihilfen-VO 2012) | teilweise: bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft |
-| Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
-| Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | teilweise: Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) belegt; Satz je Gemeinde, Bruttomiete und Behinderung ungeprüft; Wohnbeihilfe für geförderte Wohnungen nicht erfasst | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
-| Vorarlberg | belegt: belegt | teilweise: Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
-| Kärnten | belegt: belegt | teilweise: K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Hauptmietzins-Anteil (61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
-| Burgenland | belegt: belegt | teilweise: Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, anrechenbare Fläche, Deckel) belegt, keine Rechenbeispiele des Landes; Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale 1,908 €/m², 10 % USt), Genossenschaftswohnungen (oft nur EVB), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft | teilweise: Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft |
+| Salzburg | belegt: belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) | teilweise: Verfahren belegt (S.WFG/S.WFV 2025); mit Angabe von Gemeinde und Betriebs-/Heizkosten Hauptmietzins-Grenze belegt, geförderte Mietwohnung mit Finanzierungsbeitrag; ohne Angaben Miete = Bruttomiete und Gemeinde ungeprüft; Jungfamilie und Behinderung ungeprüft | teilweise: ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft |
+| Tirol | belegt: belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) | teilweise: Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) und Wohnbeihilfe für geförderte Wohnungen (WBF-Richtlinie 2026, Punkt 7, mit Annuität) belegt; Satz je Gemeinde laut Beihilfenrechner des Landes; ohne Angaben Satz 4 €/m² und Bruttomiete ungeprüft; Behinderung und Verwaltungskosten ungeprüft | teilweise: 4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft |
+| Vorarlberg | belegt: belegt | teilweise: Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten mit Angabe belegt, ohne Angabe Pauschale 2,80 €/m² ungeprüft; Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft | teilweise: 5-Jährige bis 25 h beitragsfrei (belegt), sonst Schätzwert innerhalb der Landestariftabelle, ungeprüft |
+| Kärnten | belegt: belegt | teilweise: K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Aufteilung Hauptmietzins/Betriebs- und Heizkosten mit Angabe belegt, ohne Angabe Anteil 61,54 % ungeprüft; getrennt bezahlte Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft | teilweise: Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft |
+| Burgenland | belegt: belegt | teilweise: Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, anrechenbare Fläche, Deckel) belegt, keine Rechenbeispiele des Landes; Betriebskosten mit Angabe belegt, ohne Angabe Pauschale 1,908 €/m² ungeprüft; 10 % USt im Hauptmietzins, Genossenschaftswohnungen (nur Finanzierungsanteil, nicht nachgebaut), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft | teilweise: Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft |
 
 ## Details und Quellen je Land
 
@@ -104,7 +104,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 - **Sozialhilfe** (belegt): belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt)
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001585>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000685>
-- **Wohnbeihilfe** (teilweise): Verfahren belegt (S.WFG/S.WFV 2025); Miete = Bruttomiete, Hauptmietzins-Grenze und Gemeinde ungeprüft
+- **Wohnbeihilfe** (teilweise): Verfahren belegt (S.WFG/S.WFV 2025); mit Angabe von Gemeinde und Betriebs-/Heizkosten Hauptmietzins-Grenze belegt, geförderte Mietwohnung mit Finanzierungsbeitrag; ohne Angaben Miete = Bruttomiete und Gemeinde ungeprüft; Jungfamilie und Behinderung ungeprüft
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001524>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001522>
   - <https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029026/Anlage_A.pdf>
@@ -125,7 +125,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000455>
   - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html>
   - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf>
-- **Wohnbeihilfe** (teilweise): Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) belegt; Satz je Gemeinde, Bruttomiete und Behinderung ungeprüft; Wohnbeihilfe für geförderte Wohnungen nicht erfasst
+- **Wohnbeihilfe** (teilweise): Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) und Wohnbeihilfe für geförderte Wohnungen (WBF-Richtlinie 2026, Punkt 7, mit Annuität) belegt; Satz je Gemeinde laut Beihilfenrechner des Landes; ohne Angaben Satz 4 €/m² und Bruttomiete ungeprüft; Behinderung und Verwaltungskosten ungeprüft
   - <https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/>
   - <https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/rl-muab_01-01-2025.pdf>
   - <https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/wbf-richtlinie_01-01-2026.pdf>
@@ -145,7 +145,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 - **Sozialhilfe** (belegt): belegt
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001618>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20001631>
-- **Wohnbeihilfe** (teilweise): Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten (Pauschale 2,80 €/m²), Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft
+- **Wohnbeihilfe** (teilweise): Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten mit Angabe belegt, ohne Angabe Pauschale 2,80 €/m² ungeprüft; Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft
   - <https://vorarlberg.at/-/wohnbeihilfe>
   - <https://vorarlberg.at/documents/302033/26772673/Wohnbeihilferichtlinie+2026.pdf/495e1576-aa99-c4dc-d4fd-0ca735446ecf?t=1767090607766>
   - <https://vorarlberg.at/documents/302033/26772134/Wohnbeihilfe-Rechner+2026+%28unverbindlich%29.xlsx/584fa250-e546-c916-ff1d-278d40a20faf?t=1767090889046>
@@ -166,7 +166,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
 - **Sozialhilfe** (belegt): belegt
   - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000380>
-- **Wohnbeihilfe** (teilweise): K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Hauptmietzins-Anteil (61,54 %), Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft
+- **Wohnbeihilfe** (teilweise): K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Aufteilung Hauptmietzins/Betriebs- und Heizkosten mit Angabe belegt, ohne Angabe Anteil 61,54 % ungeprüft; getrennt bezahlte Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft
   - <https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000951>
   - <https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html>
@@ -188,7 +188,7 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001464>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001445>
   - <https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/>
-- **Wohnbeihilfe** (teilweise): Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, anrechenbare Fläche, Deckel) belegt, keine Rechenbeispiele des Landes; Hauptmietzins aus der Bruttomiete (Betriebskosten-Pauschale 1,908 €/m², 10 % USt), Genossenschaftswohnungen (oft nur EVB), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft
+- **Wohnbeihilfe** (teilweise): Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, anrechenbare Fläche, Deckel) belegt, keine Rechenbeispiele des Landes; Betriebskosten mit Angabe belegt, ohne Angabe Pauschale 1,908 €/m² ungeprüft; 10 % USt im Hauptmietzins, Genossenschaftswohnungen (nur Finanzierungsanteil, nicht nachgebaut), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft
   - <https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/>
   - <https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf>
   - <https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001187>
@@ -204,6 +204,20 @@ Alle unten genannten URLs lieferten am 2026-12-02 bzw. (Wohnbeihilfe Oberösterr
   Wohnbeihilfe: Burgenländisches Wohnbauförderungsgesetz 2018 (Bgld. WFG 2018, LGBl. Nr. 60/2018) § 18 und Richtlinie für die Gewährung von Wohnbeihilfen (rückwirkend ab 1.1.2026; sie löst die Richtlinie vom 23.12.2025 ab) § 2, § 5, § 9, § 10 und Anlage 1: Wohnbeihilfe = anrechenbarer Wohnungsaufwand − zumutbarer Wohnungsaufwand, höchstens 5 € je anrechenbarem m² und 250 € im Monat; Beträge bis 10 € werden nicht gewährt. Anrechenbar ist für nicht gemeinnützige Mietwohnungen nur der Hauptmietzins ohne Umsatzsteuer und ohne Betriebskosten (§ 9 Abs. 2), höchstens der Burgenländische Richtwert (6,15 €/m² ab 1.4.2026, bis 31.3.2026 noch 6,09 €, Statistik Austria). Ist die Wohnung größer als die anrechenbare Fläche, gilt anrechenbar = min(Hauptmietzins / Nutzfläche, Richtwert) × anrechenbare Fläche (§ 10 Abs. 5; Landesseite „Förderbetrachtungsbestandteile“; Landesseite 24.10.2021 zur Vorgängerregelung mit derselben Flächenregel: „Im Falle der Überschreitung der angemessenen Nutzfläche wird die Wohnbeihilfe auf Basis der gesetzmäßigen Nutzfläche berechnet.“). Anrechenbare Fläche: 50 m² (1 Erwachsener) oder 70 m² (mehr als 1 Erwachsener) + 10 m² je Kind, höchstens tatsächliche Größe und 100 m². Zumutbar: Tabelle Anlage 1 nach Personenzahl und Bemessungsgrundlage ÷ 12 (Stufen von 36 €, ab 1.806 € je nach Spalte 20 % der Bemessungsgrundlage; Sprung 1 Person: 1.805,99 € → 218 €, 1.806 € → 361,20 €), −30 % bei mindestens 3 Kindern, für die Familienbeihilfe bezogen wird, behindertem Kind oder Erwerbsminderung ab 55 % (Behinderung und Familienbeihilfe je Kind hier nicht erfasst, der Rechner zählt alle eingegebenen Kinder). Land bietet weder Rechner noch Rechenbeispiele; Gegenprobe nur durch eine unabhängige Nachrechnung des Textes. AUSLEGUNGEN: (1) Das Formular fragt die Bruttomiete inkl. Betriebskosten; Betriebskosten werden mit 1,908 €/m² (Statistik Austria, Mikrozensus 2025, Burgenland, Durchschnitt Hauptmiete inkl. USt) abgezogen, der Rest durch 1,10 geteilt (10 % USt); private Vermieter als Kleinunternehmer verrechnen oft keine USt, die Beihilfe ist dann eher zu niedrig; ein Hauptmietzins-Feld im Rechner fehlt. (2) Richtwertgrenze ohne Zu- und Abschläge. (3) Einkommen = Jahresnetto inkl. Sonderzahlungen ÷ 12 nach Absetzbeträgen (Nettoeinkommen nach § 5 Abs. 2 Z 1 TDBG 2012; Werbungskostenpauschale nicht gesondert abgezogen); das Land liest die Daten aus der Transparenzdatenbank (letztes verfügbares Jahr). (4) Haushalte über 6 Personen: Spalte 6 mit um 73 € je weiterer Person gekürzter Bemessungsgrundlage. (5) Für Genossenschaftswohnungen (WGG) zählt nur der Finanzierungsanteil (§ 9 Abs. 1, Beilage A); bei ausfinanzierten Wohnungen oft nur der Erhaltungsbeitrag, die Beihilfe kann dann deutlich niedriger oder 0 sein; der Rechner behandelt sie wie Mietwohnungen. Nicht erfasst: Staatsbürgerschaft, 2 Jahre Hauptwohnsitz, Befristung unter 3 Jahren, Einliegerwohnung/nahestehende Vermieter, Eigentum anderer Wohnobjekte, Behinderung, Unterhalt, Mietrückstand. Keine Wohnbeihilfe bei Anspruch auf Sozialunterstützung (§ 4 Abs. 3, § 5 Abs. 1 lit. c). Stand 2026-12-07.
 
   Kinderbetreuung: Gratiskindergarten seit 1.11.2019: Kindergarten- und Krippengruppen bis zum Schuleintritt beitragsfrei (Bgld. KBBG § 3 Abs. 7; öffentliche und beauftragte private Einrichtungen). Mittagessen: höchstens kostendeckender Beitrag des Erhalters (§ 4 Abs. 3), kein Landesbetrag – Essensbetrag ist ein Schätzwert, ungeprüft.
+
+## Optionale Eingaben (Stand 13.12.2026)
+
+Drei freiwillige Felder: **Gemeinde** (nur Salzburg und Tirol), **davon Betriebs- und Heizkosten**, **geförderte Wohnung** mit **Finanzierungsbeitrag/Annuität**. Leere Felder ändern kein Ergebnis (Test `test/felder.test.mjs` gegen einen Snapshot von 3.240 Fällen aus dem Stand d886df9).
+
+| Land | Gemeinde | Betriebs-/Heizkosten | geförderte Wohnung + Annuität | Quelle |
+|---|---|---|---|---|
+| Salzburg | Hauptmietzins-Grenze 12,57 €/m² (Stadt Salzburg, 7 Stadtgemeinden, Umlandgemeinden) bzw. 11,17 €/m² | Hauptmietzins = Miete − BK/HK; über der Grenze keine erweiterte Wohnbeihilfe | Wohnbeihilfe § 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025: Finanzierungsbeitrag statt Hauptmietzins, keine Grenze | § 24 Abs. 2 S.WFV 2025; §§ 32, 33 S.WFG 2025 (RIS) |
+| Tirol | Satz je m² laut Beihilfenrechner des Landes (277 Gemeinden, 2,00–6,00 €) | Aufwand = Miete − BK/HK (Punkt 2 Richtlinie MUAB) | Wohnbeihilfe Punkt 7 WBF-Richtlinie 2026: Annuität × min(1, (50 + 20 × (P − 1)) / Fläche) − zumutbar; Beihilfenrechner-Abgleich | tirol.gv.at Richtlinien; portal.tirol.gv.at/FitWeb/beihilfenrechner.show |
+| Vorarlberg | – | Miete ohne BK aus der Eingabe, dann + 2,80 €/m² (§ 7 Abs. 3) | – | Wohnbeihilferichtlinie 2026 |
+| Kärnten | – | Hauptmietzins/Betriebskosten getrennt (§ 3 K-WBHG: BK nach § 21 MRG + Heizkosten) | – | K-WBHG, Wohnbeihilfeverordnung 2026 |
+| Burgenland | – | BK aus der Eingabe statt 1,908 €/m² (USt-Annahme bleibt) | nur Hinweis (Finanzierungsanteil Beilage A nicht nachgebaut) | Wohnbeihilferichtlinie 2026 |
+
+Status je Land unverändert (teilweise): Behinderung und Vermögen bleiben bewusst außerhalb des Formulars; die übrigen offenen Punkte stehen im Label.
 
 ## Wohnbeihilfe: Stand je Land (Verfahren nachgebaut?)
 

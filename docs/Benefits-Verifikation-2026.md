@@ -120,6 +120,20 @@ jetzt die Wohnbeihilfe (395,21 €) günstiger als die Mindestsicherung (271,60 
 | Alleinerz., 2 Kinder (4, 7), 0 € brutto, Miete 800 € | 0,00 | 455,00 | 0,00 | 69,00 | 2.220,52 | 0,00 | 1.944,52 |
 | Paar, 3.000 € + 0 €, 1 Kind (2), Miete 900 €, 75 m² | 2.168,83 | 209,30 | 0,00 | 217,67 | 0,00 | 395,21 | 2.091,01 |
 
+## Optionale Eingaben (Stand 13.12.2026)
+
+Drei freiwillige Felder: **Gemeinde** (nur Salzburg und Tirol), **davon Betriebs- und Heizkosten**, **geförderte Wohnung** mit **Finanzierungsbeitrag/Annuität**. Leere Felder ändern kein Ergebnis (Test `test/felder.test.mjs` gegen einen Snapshot von 3.240 Fällen aus dem Stand d886df9).
+
+| Land | Gemeinde | Betriebs-/Heizkosten | geförderte Wohnung + Annuität | Quelle |
+|---|---|---|---|---|
+| Salzburg | Hauptmietzins-Grenze 12,57 €/m² (Stadt Salzburg, 7 Stadtgemeinden, Umlandgemeinden) bzw. 11,17 €/m² | Hauptmietzins = Miete − BK/HK; über der Grenze keine erweiterte Wohnbeihilfe | Wohnbeihilfe § 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025: Finanzierungsbeitrag statt Hauptmietzins, keine Grenze | § 24 Abs. 2 S.WFV 2025; §§ 32, 33 S.WFG 2025 (RIS) |
+| Tirol | Satz je m² laut Beihilfenrechner des Landes (277 Gemeinden, 2,00–6,00 €) | Aufwand = Miete − BK/HK (Punkt 2 Richtlinie MUAB) | Wohnbeihilfe Punkt 7 WBF-Richtlinie 2026: Annuität × min(1, (50 + 20 × (P − 1)) / Fläche) − zumutbar; Beihilfenrechner-Abgleich | tirol.gv.at Richtlinien; portal.tirol.gv.at/FitWeb/beihilfenrechner.show |
+| Vorarlberg | – | Miete ohne BK aus der Eingabe, dann + 2,80 €/m² (§ 7 Abs. 3) | – | Wohnbeihilferichtlinie 2026 |
+| Kärnten | – | Hauptmietzins/Betriebskosten getrennt (§ 3 K-WBHG: BK nach § 21 MRG + Heizkosten) | – | K-WBHG, Wohnbeihilfeverordnung 2026 |
+| Burgenland | – | BK aus der Eingabe statt 1,908 €/m² (USt-Annahme bleibt) | nur Hinweis (Finanzierungsanteil Beilage A nicht nachgebaut) | Wohnbeihilferichtlinie 2026 |
+
+Status je Land unverändert (teilweise): Behinderung und Vermögen bleiben bewusst außerhalb des Formulars; die übrigen offenen Punkte stehen im Label.
+
 ## 4. Offene Punkte D und E (Wohnbeihilfe-Verfahren)
 
 **Fundstellen:** Commit `b274137` („D und E (Wohnbeihilfe-Verfahren) folgen separat“) und

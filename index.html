@@ -302,6 +302,43 @@
                             </div>
                         </div>
 
+                        <!-- Optionale Angaben für die Wohnbeihilfe (leer = bisherige Schätzung) -->
+                        <div class="form-group full-width" id="gemeindeGroup" style="display: none;">
+                            <label for="gemeinde">Gemeinde <small class="optional-tag">(optional)</small></label>
+                            <select id="gemeinde">
+                                <option value="">keine Angabe</option>
+                            </select>
+                            <small class="input-hint" id="gemeindeHint">Für die Wohnbeihilfe: Mietobergrenze bzw. Satz je m² hängt von der Gemeinde ab.</small>
+                        </div>
+
+                        <div class="form-group full-width" id="betriebskostenGroup">
+                            <label for="betriebskosten">davon Betriebs- und Heizkosten <small class="optional-tag">(optional)</small></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="betriebskosten" min="0" max="3000" step="0.01" inputmode="decimal"
+                                    placeholder="leer = Schätzung" aria-describedby="betriebskostenHint betriebskostenError">
+                                <span class="input-suffix">€/Monat</span>
+                            </div>
+                            <small class="input-hint" id="betriebskostenHint">Teil der oben eingegebenen Miete, der auf Betriebskosten und – falls mit der Miete vorgeschrieben – Heizkosten entfällt (steht auf der Mietvorschreibung). Leer lassen = Schätzung.</small>
+                            <small class="input-error" id="betriebskostenError" role="alert" style="display: none;">Betriebskosten müssen zwischen 0 und der Miete liegen; der Wert wird nicht berücksichtigt.</small>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="gefoerdert">
+                                <span class="checkbox-text">Geförderte Wohnung (Wohnbauförderung, z. B. Genossenschaft)</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group full-width" id="annuitaetGroup" style="display: none;">
+                            <label for="annuitaet">davon Finanzierungsbeitrag / Annuität <small class="optional-tag">(€/Monat, optional)</small></label>
+                            <div class="input-wrapper">
+                                <input type="number" id="annuitaet" min="0" max="3000" step="0.01" inputmode="decimal"
+                                    placeholder="leer = nicht berücksichtigt" aria-describedby="annuitaetHint">
+                                <span class="input-suffix">€/Monat</span>
+                            </div>
+                            <small class="input-hint" id="annuitaetHint">Teil der Miete bzw. Rate für die Rückzahlung der Förderungs- und Baukredite, Eigenmittel und Erhaltungsbeitrag (EVB), ohne Betriebskosten – steht auf der Vorschreibung.</small>
+                        </div>
+
                         <!-- Wiedereinsteiger (default off — no checked attribute) -->
                         <div class="form-group full-width">
                             <label class="checkbox-label">

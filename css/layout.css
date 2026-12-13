@@ -277,6 +277,21 @@ select:hover {
     color: var(--text-muted);
 }
 
+/* Optionale Felder (Wohnbeihilfe) und Eingabeprüfung */
+.optional-tag {
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.input-error {
+    font-size: var(--font-size-xs);
+    color: var(--austria-red);
+}
+
+input[type="number"][aria-invalid="true"] {
+    border-color: var(--austria-red);
+}
+
 /* Remove number input arrows */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {

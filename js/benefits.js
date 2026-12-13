@@ -411,6 +411,14 @@ const BenefitsCalculator = {
      * AUSLEGUNGEN (siehe wohnbeihilfe.salzburg._note): Bruttomiete = Hauptmietzins, höchstens 12,57 €/m² (Obergrenze),
      * Hauptmietzins-Grenze und Gemeinde nicht prüfbar; 25-%-Grenze nach den Abschlägen; Einkommen = Jahresnetto/12.
      */
+    // Gemeinde-Kategorien für die Hauptmietzins-Obergrenze (§ 24 Abs. 2 S.WFV 2025): core = 12,57 €/m², other = 11,17 €/m²
+    SALZBURG_GEMEINDE_CATEGORY: {
+        'sbg-stadt': 'core',
+        'sbg-stadtgemeinde': 'core',
+        'sbg-umland': 'core',
+        'sbg-sonstige': 'other'
+    },
+
     salzburgPercent(config, persons, income) {
         const t = config.zumutbarTable;
         const col = Math.min(persons, 6) - 1;
@@ -463,16 +471,57 @@ const BenefitsCalculator = {
         eligibleArea = Math.min(eligibleArea, sz.max);
         const area = apartmentSize > 0 ? apartmentSize : eligibleArea;
 
-        // maßgeblicher Wohnungsaufwand: Hauptmietzins (Obergrenze 12,57 €/m²), anteilig für die förderbare Fläche
-        const rentCap = config.hauptmietzinsLimit.core * area;
+        const areaShare = Math.min(1, eligibleArea / area);
+        const minReason = benefit => benefit > 0 ? 'Berechneter Betrag unter 5 € (§ 25 Abs. 2 S.WFV 2025)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der maßgebliche';
+
+        // Optionales Feld „Geförderte Wohnung“ + Finanzierungsbeitrag: „Wohnbeihilfe“ für geförderte Mietwohnungen
+        // (§ 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025): maßgeblich ist das Mietentgelt für Bau-, Grund- und Aufschließungskosten
+        // + EVB + Rücklage (§ 14 WGG) = eingegebene Annuität, anteilig für die förderbare Fläche; keine Hauptmietzins-Obergrenze.
+        if (params.gefoerdert && params.annuitaet > 0) {
+            const relevantG = params.annuitaet * areaShare;
+            const benefitG = Math.round((relevantG - reasonable) * 100) / 100;
+            const baseG = {
+                assessableHousingCost: Math.round(relevantG * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed,
+                variant: 'gefoerdert', annuitaet: params.annuitaet,
+                warning: 'Wohnbeihilfe für geförderte Mietwohnungen (§ 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025): Als maßgeblicher Wohnungsaufwand zählt der eingegebene Finanzierungsbeitrag (Bau-, Grund- und Aufschließungskosten, Erhaltungs- und Verbesserungsbeitrag, Rücklage), bei größerer Wohnung anteilig für die förderbare Fläche; Betriebskosten zählen nicht.'
+            };
+            if (benefitG < config.minBenefit) return { eligible: false, amount: 0, reason: minReason(benefitG), ...baseG };
+            return { eligible: true, amount: benefitG, ...baseG };
+        }
+
+        // Optionale Gemeinde: Hauptmietzins-Obergrenze nach § 24 Abs. 2 S.WFV 2025 (Stadt Salzburg, die sieben genannten
+        // Stadtgemeinden und das unmittelbare Umland: 12,57 €/m²; andere Gemeinden: 11,17 €/m²). Ohne Angabe wie bisher 12,57.
+        const category = Object.hasOwn(this.SALZBURG_GEMEINDE_CATEGORY, params.gemeinde ?? '') ? this.SALZBURG_GEMEINDE_CATEGORY[params.gemeinde] : null;
+        const limit = category ? config.hauptmietzinsLimit[category] : config.hauptmietzinsLimit.core;
+        const limitText = limit.toFixed(2).replace('.', ',');
+
+        // Optionale Betriebskosten: Hauptmietzins = Miete − Betriebs-/Heizkosten (Eingabe); über der Obergrenze keine
+        // erweiterte Wohnbeihilfe (§ 33 S.WFG 2025, § 24 S.WFV 2025), sonst maßgeblich = Hauptmietzins anteilig.
+        if (params.betriebskostenInput != null) {
+            const hmz = monthlyRent - params.betriebskostenInput;
+            const relevantH = hmz * areaShare;
+            const benefitH = Math.round((relevantH - reasonable) * 100) / 100;
+            const baseH = {
+                assessableHousingCost: Math.round(relevantH * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed,
+                hauptmietzins: Math.round(hmz * 100) / 100, hauptmietzinsLimit: limit
+            };
+            if (hmz / area > limit) {
+                return { eligible: false, amount: 0, reason: `Hauptmietzins über der Obergrenze von ${limitText} €/m² (§ 24 S.WFV 2025): keine erweiterte Wohnbeihilfe`, ...baseH };
+            }
+            if (benefitH < config.minBenefit) return { eligible: false, amount: 0, reason: minReason(benefitH), ...baseH };
+            return { eligible: true, amount: benefitH, ...baseH };
+        }
+
+        // maßgeblicher Wohnungsaufwand: Hauptmietzins (Obergrenze 12,57 €/m² bzw. nach Gemeinde), anteilig für die förderbare Fläche
+        const rentCap = limit * area;
         const rent = Math.min(monthlyRent, rentCap);
-        const relevant = rent * Math.min(1, eligibleArea / area);
+        const relevant = rent * areaShare;
 
         let benefit = Math.round((relevant - reasonable) * 100) / 100;
         const base = { assessableHousingCost: Math.round(relevant * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed };
         // H5: Die 12,57-€/m²-Grenze ist eine Anspruchsvoraussetzung (Hauptmietzins ohne BK), keine bloße Kappung
-        if (apartmentSize > 0 && monthlyRent / apartmentSize > config.hauptmietzinsLimit.core) {
-            base.warning = 'Bruttomiete über 12,57 €/m²: Die erweiterte Wohnbeihilfe ist dann oft ausgeschlossen (die Grenze gilt für den Hauptmietzins ohne Betriebskosten).';
+        if (apartmentSize > 0 && monthlyRent / apartmentSize > limit) {
+            base.warning = `Bruttomiete über ${limitText} €/m²: Die erweiterte Wohnbeihilfe ist dann oft ausgeschlossen (die Grenze gilt für den Hauptmietzins ohne Betriebskosten).`;
         }
         if (benefit < config.minBenefit) {
             return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 5 € (§ 25 Abs. 2 S.WFV 2025)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der maßgebliche', ...base };
@@ -514,7 +563,10 @@ const BenefitsCalculator = {
         const config = this.getWohnbeihilfeConfig('tyrol');
         const fed = { federalState: 'tyrol', federalStateName: 'Tirol' };
         if (!config || !config.zumutbar) return { eligible: false, amount: 0, reason: 'Keine Daten für Tirol', ...fed };
-        if (housingType && housingType !== 'rent') {
+        // Optionales Feld „Geförderte Wohnung“ + Annuität: „Wohnbeihilfe“ nach WBF-Richtlinie 2026 Punkt 7 statt Mietzinsbeihilfe
+        // (gilt auch für Eigentumswohnungen/Reihenhäuser mit Förderung: „Wohnungsaufwand für Reihenhäuser und Eigentumswohnungen“)
+        const gefoerdert = params.gefoerdert && params.annuitaet > 0 && housingType !== 'owned';
+        if (!gefoerdert && housingType && housingType !== 'rent') {
             return { eligible: false, amount: 0, reason: 'Eigentum: nur Annuitätenbeihilfe (braucht Kreditannuität, nicht erfasst)', ...fed };
         }
 
@@ -538,9 +590,30 @@ const BenefitsCalculator = {
         }
         const pct = Math.max(0, Math.round((tablePct - reduction) * 10) / 10);
         const reasonable = income * pct / 100;
+        const as = config.appropriateSize;
+
+        if (gefoerdert) {
+            // WBF-Richtlinie 2026 Punkt 7: anrechenbar = Annuität × min(1, förderbare Fläche / tatsächliche Fläche),
+            // förderbare Fläche 50 m² + 20 m² je weitere Person (ohne 110-m²-Grenze), kein Satz je m²;
+            // zumutbar wie bei der Mietzinsbeihilfe (Anlage 2); kaufmännisch auf volle €, unter 7 € keine Beihilfe
+            // (Gegenprobe: Beihilfenrechner des Landes, Förderungstyp Wohnbeihilfe)
+            const areaG = as.first + (persons - 1) * as.perAdditional;
+            const shareG = apartmentSize > 0 ? Math.min(1, areaG / apartmentSize) : 1;
+            const assessableG = params.annuitaet * shareG;
+            const benefitG = Math.round(Math.round((assessableG - reasonable) * 100) / 100);
+            const baseG = {
+                assessableHousingCost: Math.round(assessableG * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
+                zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea: areaG, income, ...fed,
+                variant: 'gefoerdert', annuitaet: params.annuitaet,
+                warning: 'Wohnbeihilfe für geförderte Wohnungen (Wohnbauförderungsrichtlinie 2026, Punkt 7): Als Wohnungsaufwand zählt die eingegebene Annuität bzw. der Finanzierungsbeitrag, bei größerer Wohnung anteilig für die förderbare Fläche (50 m² + 20 m² je weitere Person); zumutbarer Aufwand wie bei der Mietzinsbeihilfe.'
+            };
+            if (benefitG < config.minBenefit) {
+                return { eligible: false, amount: 0, reason: benefitG > 0 ? 'Berechneter Betrag unter 7 € (Wohnbauförderungsrichtlinie 2026)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', ...baseG };
+            }
+            return { eligible: true, amount: benefitG, ...baseG };
+        }
 
         // förderbare Nutzfläche (Punkt 2)
-        const as = config.appropriateSize;
         let eligibleArea = Math.min(as.first + (persons - 1) * as.perAdditional, as.max);
         // über 110 m²: tatsächliche Fläche nur bei 5 Personen (höchstens 130 m²) und ab 6 Personen (höchstens 150 m²);
         // bis 4 Personen bleibt es bei 50/70/90/110 m² (Beihilfenrechner des Landes)
@@ -550,16 +623,29 @@ const BenefitsCalculator = {
 
         // anrechenbarer Wohnungsaufwand: Aufwand nur für die förderbare Fläche (bei größerer Wohnung anteilig),
         // höchstens Satz je m² × förderbare Fläche; kleinere Wohnungen werden nicht hochgerechnet (Beihilfenrechner des Landes)
-        const rate = params.tirolRatePerSqm ?? config.ratePerSqm;
+        // Optionale Gemeinde: Satz je m² laut Beihilfenrechner des Landes (wohnbeihilfe.tyrol.gemeindeRates); tirolRatePerSqm hat Vorrang
+        const rates = config.gemeindeRates || {};
+        const gemeinde = params.gemeinde != null && Object.hasOwn(rates, params.gemeinde) ? params.gemeinde : null;
+        const gemeindeRate = params.tirolRatePerSqm == null && gemeinde ? rates[gemeinde] : null;
+        const rate = params.tirolRatePerSqm ?? gemeindeRate ?? config.ratePerSqm;
         const share = apartmentSize > 0 ? Math.min(1, eligibleArea / apartmentSize) : 1;
-        const assessable = Math.min(monthlyRent * share, rate * eligibleArea);
+        // Optionale Betriebskosten: Wohnungsaufwand = Hauptmietzins + Instandhaltung + Verwaltung + USt, ohne Betriebskosten
+        // (Richtlinie Mietzins- und Annuitätenbeihilfe, Punkt 2) = Miete − eingegebene Betriebs-/Heizkosten
+        const housingCost = params.betriebskostenInput != null ? monthlyRent - params.betriebskostenInput : monthlyRent;
+        const assessable = Math.min(housingCost * share, rate * eligibleArea);
 
         const benefit = Math.round(Math.round((assessable - reasonable) * 100) / 100);
+        const warning = gemeindeRate != null
+            ? `Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Anrechenbarer Satz in ${gemeinde}: ${gemeindeRate.toFixed(2).replace('.', ',')} € pro m² (laut Beihilfenrechner des Landes); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.`
+            : 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Höchstsatz der Richtlinie, in 207 von 280 Gemeinden; in 55 Gemeinden niedriger, in 18 höher); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.';
         const base = {
             assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
             zumutbarPercent: pct, tablePercent: tablePct, reductionPercent: reduction, eligibleArea, income, ratePerSqm: rate, ...fed,
-            warning: 'Mietzinsbeihilfe: Förderung von Land (80 %) und Gemeinde (20 %). Der anrechenbare Satz liegt je nach Gemeinde bei 2 bis 6 € pro m² (hier: 4 €, Höchstsatz der Richtlinie, in 207 von 280 Gemeinden; in 55 Gemeinden niedriger, in 18 höher); Voraussetzung u. a. 2 Jahre Hauptwohnsitz in der Gemeinde.'
+            warning: params.betriebskostenInput != null
+                ? warning + ' Wohnungsaufwand: eingegebene Miete ohne Betriebs- und Heizkosten (Richtlinie Punkt 2).'
+                : warning
         };
+        if (gemeindeRate != null) base.gemeinde = gemeinde;
         if (benefit < config.minBenefit) {
             return { eligible: false, amount: 0, reason: benefit > 0 ? 'Berechneter Betrag unter 7 € (Richtlinie Mietzins- und Annuitätenbeihilfe, Punkt 6)' : 'Zumutbarer Wohnungsaufwand nicht niedriger als der anrechenbare', ...base };
         }
@@ -680,10 +766,17 @@ const BenefitsCalculator = {
 
         // Hauptmietzins und Betriebskosten: getrennte Angaben (Tests / amtliche Beispiele) oder Pauschalmiete 61,54 % (§ 6 Abs. 5)
         let hmzCents, bkCents, pauschale;
+        let fromInput = false;
         if (params.hauptmietzins != null && params.betriebskosten != null) {
             hmzCents = this.kaerntenCents(params.hauptmietzins);
             bkCents = this.kaerntenCents(params.betriebskosten);
             pauschale = false;
+        } else if (params.hauptmietzins == null && params.betriebskostenInput != null) {
+            // Optionale Betriebskosten (Formular): tatsächliche Aufteilung statt Pauschalmiete (§ 6 Abs. 5 K-WBHG nur bei Pauschalmiete)
+            hmzCents = this.kaerntenCents(monthlyRent - params.betriebskostenInput);
+            bkCents = this.kaerntenCents(params.betriebskostenInput);
+            pauschale = false;
+            fromInput = true;
         } else {
             const rentCents = this.kaerntenCents(monthlyRent);
             hmzCents = this.kaerntenCents(this.kaerntenShare(monthlyRent, config.pauschalHauptmietzinsShare));
@@ -704,7 +797,11 @@ const BenefitsCalculator = {
         if (pauschale) {
             warnings.push('Angenommen: die Bruttomiete ist eine Pauschale, der Hauptmietzins ist 61,54 % davon (§ 6 Abs. 5); weicht die tatsächliche Aufteilung ab, kann das Ergebnis abweichen.');
         }
-        warnings.push('Das Formular fragt die Heizkosten nicht (Feld „ohne Strom/Heizung“); fehlende Heizkosten senken den förderrelevanten Betriebskostenanteil, die Beihilfe ist eher zu niedrig. Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.');
+        if (fromInput) {
+            warnings.push('Aufteilung laut Eingabe: Hauptmietzins = Miete minus eingegebene Betriebs- und Heizkosten. Heizkosten zählen nur, soweit sie dort enthalten sind. Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.');
+        } else {
+            warnings.push('Das Formular fragt die Heizkosten nicht (Feld „ohne Strom/Heizung“); fehlende Heizkosten senken den förderrelevanten Betriebskostenanteil, die Beihilfe ist eher zu niedrig. Staatsbürgerschaft, Behinderung sowie Arbeitslosengeld, Pension und Sozialhilfe als Einkommen prüft der Rechner nicht.');
+        }
         if (minors > 0) {
             warnings.push('Der Familienbonus Plus zählt nicht zum Einkommen (§ 5 Abs. 3 Z 1 lit. e). Der Kinderabsetzbetrag (§ 33 Abs. 3 EStG, ebenfalls in lit. e genannt) wird nicht abgezogen (Auslegung; wörtlich denkbar, Beihilfe dann höher).');
         }
@@ -789,10 +886,19 @@ const BenefitsCalculator = {
         const rentCents = this.kaerntenCents(monthlyRent);
         const sizeForRent = apartmentSize > 0 ? apartmentSize : area;
         let hmzCents, bkCents, pauschale;
+        let bkFromInput = false;
         if (params.hauptmietzins != null) {
             hmzCents = this.kaerntenCents(params.hauptmietzins);
             bkCents = params.betriebskosten != null ? this.kaerntenCents(params.betriebskosten) : Math.max(0, rentCents - hmzCents);
             pauschale = false;
+        } else if (params.betriebskostenInput != null) {
+            // Optionale Betriebskosten (Formular): tatsächliche Betriebskosten statt 1,908 €/m²; Hauptmietzins ohne USt (§ 9 Abs. 2),
+            // weiterhin mit der Annahme 10 % Umsatzsteuer
+            bkCents = this.kaerntenCents(params.betriebskostenInput);
+            const grossHmz = Math.max(0, rentCents - bkCents);
+            hmzCents = Math.floor((grossHmz * 100 / (100 + config.ust * 100)) + 0.5 + 1e-9);
+            pauschale = false;
+            bkFromInput = true;
         } else {
             bkCents = Math.min(rentCents, this.kaerntenCents(config.betriebskostenPerSqm * sizeForRent));
             const grossHmz = rentCents - bkCents;
@@ -819,7 +925,13 @@ const BenefitsCalculator = {
         if (pauschale) {
             warnings.push('Angenommen: Das Formular fragt die Bruttomiete inklusive Betriebskosten; die Betriebskosten werden mit 1,908 € je m² (Statistik Austria, Burgenland) abgezogen und der Rest durch 1,10 (10 % Umsatzsteuer) geteilt. Private Vermieter als Kleinunternehmer verrechnen oft keine Umsatzsteuer; die Beihilfe ist dann eher zu niedrig. Die Mietvorschreibung (Beilage B) kann abweichen.');
         }
+        if (bkFromInput) {
+            warnings.push('Angenommen: Hauptmietzins = Miete minus eingegebene Betriebskosten, geteilt durch 1,10 (10 % Umsatzsteuer). Private Vermieter als Kleinunternehmer verrechnen oft keine Umsatzsteuer; die Beihilfe ist dann eher zu niedrig. Die Mietvorschreibung (Beilage B) kann abweichen.');
+        }
         warnings.push('Bei Genossenschaftswohnungen zählt nur der Finanzierungsanteil (Beilage A); bei ausfinanzierten Wohnungen oft nur der Erhaltungsbeitrag, die Beihilfe kann dann deutlich niedriger oder 0 sein. Der Rechner behandelt sie wie Mietwohnungen. Das Land liest das Einkommen aus der Transparenzdatenbank (letztes verfügbares Jahr). Staatsbürgerschaft, zwei Jahre Hauptwohnsitz, Mietvertragsdauer, Behinderung und die −30 % nur für Kinder mit Familienbeihilfe, Unterhalt und Mietrückstand prüft der Rechner nicht.');
+        if (params.gefoerdert) {
+            warnings.push('Geförderte/gemeinnützige Wohnung: angerechnet wird nach der Richtlinie nur der Finanzierungsanteil (Beilage A); das ist hier nicht nachgebaut, das Ergebnis ist eher zu hoch.');
+        }
         const base = {
             ...fed, reasonableHousingCost: euro(reasonableCents), eligibleArea: area, income, persons, minorChildren: minors,
             zumutbarPercent: income > 0 ? Math.round(reasonableCents / 100 / income * 1000) / 10 : 0,
@@ -856,7 +968,13 @@ const BenefitsCalculator = {
         const eligibleArea = apartmentSize > 0 ? Math.min(apartmentSize, standardArea) : standardArea;
 
         // anrechenbarer Wohnungsaufwand (§ 7 Abs. 3): m²-Preis (auf Cent gerundet, höchstens 11,50 €) × anrechenbare Nutzfläche
-        const sqmPrice = apartmentSize > 0 ? Math.round(Math.min(config.maxRatePerSqm, monthlyRent / apartmentSize) * 100) / 100 : 0;
+        // Optionale Betriebskosten: m²-Preis = (Miete − eingegebene Betriebs-/Heizkosten) / tatsächliche Fläche + Pauschale 2,80 €
+        // (§ 7 Abs. 3 Wohnbeihilferichtlinie 2026), sonst wird angenommen, dass die Betriebskosten in der Bruttomiete der Pauschale entsprechen
+        const bkInput = apartmentSize > 0 ? params.betriebskostenInput : null;
+        const rawSqm = bkInput != null
+            ? (monthlyRent - bkInput) / apartmentSize + config.betriebskostenPauschale
+            : monthlyRent / apartmentSize;
+        const sqmPrice = apartmentSize > 0 ? Math.round(Math.min(config.maxRatePerSqm, rawSqm) * 100) / 100 : 0;
         const assessable = apartmentSize > 0 ? eligibleArea * sqmPrice : Math.min(monthlyRent, eligibleArea * config.maxRatePerSqm);
 
         // zumutbarer Wohnungsaufwand (§ 9)
@@ -869,7 +987,9 @@ const BenefitsCalculator = {
 
         const benefit = Math.round((assessable - reasonable) * 100) / 100;
         const warnings = [
-            'Nach der Wohnbeihilferichtlinie 2026 gerechnet: Der Betriebskostenanteil im m²-Preis beträgt pauschal 2,80 €/m²; hier wird angenommen, dass die Betriebskosten in der Bruttomiete diesem Anteil entsprechen. Vermögen und Behinderung werden nicht geprüft; die Förderstelle prüft die Angemessenheit der Miete, ein Rechtsanspruch besteht nicht (Richtlinie § 2).'
+            bkInput != null
+                ? 'Nach der Wohnbeihilferichtlinie 2026 gerechnet: m²-Preis = eingegebene Miete ohne Betriebs- und Heizkosten je m² zuzüglich Betriebskostenanteil pauschal 2,80 €/m² (§ 7 Abs. 3), höchstens 11,50 €/m². Vermögen und Behinderung werden nicht geprüft; die Förderstelle prüft die Angemessenheit der Miete, ein Rechtsanspruch besteht nicht (Richtlinie § 2).'
+                : 'Nach der Wohnbeihilferichtlinie 2026 gerechnet: Der Betriebskostenanteil im m²-Preis beträgt pauschal 2,80 €/m²; hier wird angenommen, dass die Betriebskosten in der Bruttomiete diesem Anteil entsprechen. Vermögen und Behinderung werden nicht geprüft; die Förderstelle prüft die Angemessenheit der Miete, ein Rechtsanspruch besteht nicht (Richtlinie § 2).'
         ];
         const base = {
             assessableHousingCost: Math.round(assessable * 100) / 100, reasonableHousingCost: Math.round(reasonable * 100) / 100,
@@ -1249,6 +1369,27 @@ const BenefitsCalculator = {
     },
 
     /**
+     * Optionale Wohn-Felder normalisieren (leer, ungültig oder unpassend = null bzw. false):
+     * gemeinde (String), betriebskostenInput (0 ≤ BK ≤ Miete, nur bei Miete), gefoerdert, annuitaet (nur wenn gefördert, > 0)
+     */
+    optionalHousingFields(situation) {
+        const num = v => {
+            if (v == null || v === '') return null;
+            const n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.'));
+            return Number.isFinite(n) ? n : null;
+        };
+        const gemeinde = typeof situation.gemeinde === 'string' && situation.gemeinde.trim() !== '' ? situation.gemeinde.trim() : null;
+        const rent = situation.monthlyRent || 0;
+        const bk = num(situation.betriebskosten);
+        const isRent = (situation.housingType || 'rent') === 'rent';
+        const betriebskostenInput = isRent && bk != null && bk >= 0 && bk <= rent ? bk : null;
+        const gefoerdert = situation.gefoerdert === true;
+        const ann = num(situation.annuitaet);
+        const annuitaet = gefoerdert && ann != null && ann > 0 ? ann : null;
+        return { gemeinde, betriebskostenInput, gefoerdert, annuitaet };
+    },
+
+    /**
      * Calculate all benefits for a given situation
      */
     calculateAllBenefits(situation) {
@@ -1295,7 +1436,9 @@ const BenefitsCalculator = {
                 weeklyHours: situation.weeklyHours,
                 monthlyGross: situation.monthlyGross,
                 partnerIncome: situation.partnerIncome,
-                familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus
+                familienbeihilfeMonthly: familienbeihilfe.baseAmount + familienbeihilfe.siblingBonus,
+                // Optionale Felder (leer = bisherige Rechnung); nur Salzburg, Tirol, Vorarlberg, Kärnten, Burgenland lesen sie
+                ...this.optionalHousingFields(situation)
             };
 
             switch (federalState) {

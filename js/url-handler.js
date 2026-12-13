@@ -72,6 +72,31 @@ const URLHandler = {
             if (checkbox) checkbox.checked = params.get('wiedereinsteiger') === '1';
         }
 
+        // Optionale Wohn-Felder (fehlen sie in der URL, bleiben sie leer)
+        if (params.has('gemeinde')) {
+            if (typeof FormManager !== 'undefined') FormManager.syncGemeindeOptions();
+            const select = document.getElementById('gemeinde');
+            if (select) {
+                const value = params.get('gemeinde');
+                select.value = [...select.options].some(option => option.value === value) ? value : '';
+            }
+        }
+
+        if (params.has('betriebskosten')) {
+            const input = document.getElementById('betriebskosten');
+            if (input) input.value = params.get('betriebskosten');
+        }
+
+        if (params.has('gefoerdert')) {
+            const checkbox = document.getElementById('gefoerdert');
+            if (checkbox) checkbox.checked = params.get('gefoerdert') === '1';
+        }
+
+        if (params.has('annuitaet')) {
+            const input = document.getElementById('annuitaet');
+            if (input) input.value = params.get('annuitaet');
+        }
+
         if (params.has('kinder')) {
             const ages = params.get('kinder').split(',').map(age => parseInt(age, 10)).filter(age => !Number.isNaN(age));
             const careModes = params.has('betreuung')
@@ -127,6 +152,16 @@ const URLHandler = {
         if (parseFloat(apartmentSize) > 0) params.set('groesse', apartmentSize);
         if (federalState !== 'vienna') params.set('bundesland', federalState);
         if (wiedereinsteiger) params.set('wiedereinsteiger', '1');
+
+        // Optionale Wohn-Felder nur, wenn ausgefüllt (alte Links bleiben gültig)
+        const gemeinde = document.getElementById('gemeinde')?.value || '';
+        const betriebskosten = document.getElementById('betriebskosten')?.value || '';
+        const gefoerdert = document.getElementById('gefoerdert')?.checked;
+        const annuitaet = document.getElementById('annuitaet')?.value || '';
+        if (gemeinde && ['salzburg', 'tyrol'].includes(federalState)) params.set('gemeinde', gemeinde);
+        if (betriebskosten !== '' && parseFloat(betriebskosten) >= 0) params.set('betriebskosten', betriebskosten);
+        if (gefoerdert) params.set('gefoerdert', '1');
+        if (gefoerdert && parseFloat(annuitaet) > 0) params.set('annuitaet', annuitaet);
 
         if (typeof ChildrenManager !== 'undefined') {
             const children = ChildrenManager.getChildren();

@@ -64,6 +64,13 @@ const FormManager = {
             });
         });
 
+        ['betriebskosten', 'annuitaet'].forEach(id => {
+            document.getElementById(id)?.addEventListener('input', () => {
+                this.clearActivePreset();
+                this.calculate();
+            });
+        });
+
         document.getElementById('housingType')?.addEventListener('change', event => {
             this.clearActivePreset();
             UIState.updateHousingLabel(event.target.value);
@@ -177,8 +184,98 @@ const FormManager = {
             monthlyRent: parseFloat(document.getElementById('housingCost')?.value) || 0,
             apartmentSize: parseFloat(document.getElementById('apartmentSize')?.value) || 60,
             federalState: document.getElementById('federalState')?.value || 'vienna',
-            wiedereinsteiger: document.getElementById('wiedereinsteiger')?.checked || false
+            wiedereinsteiger: document.getElementById('wiedereinsteiger')?.checked || false,
+            ...this.getOptionalHousingData()
         };
+    },
+
+    // Optionale Wohn-Felder: Gemeinde nur in Salzburg/Tirol, Betriebskosten nur bei Miete (0 … Miete),
+    // Annuität nur bei geförderter Wohnung. Leer/ungültig = '' (Rechnung wie ohne Angabe).
+    GEMEINDE_STATES: ['salzburg', 'tyrol'],
+
+    SALZBURG_GEMEINDEN: [
+        ['sbg-stadt', 'Stadt Salzburg'],
+        ['sbg-stadtgemeinde', 'Bischofshofen, Hallein, Neumarkt am Wallersee, Saalfelden am Steinernen Meer, Seekirchen am Wallersee, St. Johann im Pongau oder Zell am See'],
+        ['sbg-umland', 'an die Stadt Salzburg unmittelbar angrenzende Gemeinde'],
+        ['sbg-sonstige', 'andere Gemeinde in Salzburg']
+    ],
+
+    GEMEINDE_HINTS: {
+        salzburg: 'Bestimmt die Obergrenze für den Hauptmietzins (12,57 bzw. 11,17 €/m², § 24 S.WFV 2025).',
+        tyrol: 'Bestimmt den Satz je m² der Mietzinsbeihilfe (laut Beihilfenrechner des Landes).'
+    },
+
+    readBetriebskosten() {
+        const raw = document.getElementById('betriebskosten')?.value ?? '';
+        if (raw === '') return { value: null, invalid: false };
+        const value = parseFloat(raw);
+        const housingType = document.getElementById('housingType')?.value || 'rent';
+        const rent = parseFloat(document.getElementById('housingCost')?.value) || 0;
+        if (housingType !== 'rent') return { value: null, invalid: false };
+        const valid = Number.isFinite(value) && value >= 0 && value <= rent;
+        return { value: valid ? value : null, invalid: !valid };
+    },
+
+    getOptionalHousingData() {
+        const federalState = document.getElementById('federalState')?.value || 'vienna';
+        const gemeinde = this.GEMEINDE_STATES.includes(federalState) ? (document.getElementById('gemeinde')?.value || '') : '';
+        const bk = this.readBetriebskosten().value;
+        const gefoerdert = document.getElementById('gefoerdert')?.checked || false;
+        const annuitaet = parseFloat(document.getElementById('annuitaet')?.value);
+        return {
+            gemeinde,
+            betriebskosten: bk != null ? bk : '',
+            gefoerdert,
+            annuitaet: gefoerdert && annuitaet > 0 ? annuitaet : ''
+        };
+    },
+
+    getGemeindeOptions(state) {
+        if (state === 'salzburg') return this.SALZBURG_GEMEINDEN;
+        if (state === 'tyrol') {
+            const rates = (typeof BenefitsCalculator !== 'undefined' && BenefitsCalculator.data?.wohnbeihilfe?.tyrol?.gemeindeRates) || {};
+            return Object.keys(rates).sort((a, b) => a.localeCompare(b, 'de-AT')).map(name => [name, name]);
+        }
+        return [];
+    },
+
+    // Gemeinde-Liste passend zum Bundesland füllen (Wert bleibt, wenn er im neuen Land existiert)
+    syncGemeindeOptions() {
+        const select = document.getElementById('gemeinde');
+        const group = document.getElementById('gemeindeGroup');
+        if (!select) return;
+        const state = document.getElementById('federalState')?.value || 'vienna';
+        const visible = this.GEMEINDE_STATES.includes(state);
+        if (group) group.style.display = visible ? '' : 'none';
+        if (select.dataset.state === state) return;
+        select.dataset.state = state;
+        const current = select.value;
+        const options = this.getGemeindeOptions(state);
+        select.replaceChildren(new Option('keine Angabe', ''), ...options.map(([value, label]) => new Option(label, value)));
+        select.value = options.some(([value]) => value === current) ? current : '';
+        const hint = document.getElementById('gemeindeHint');
+        if (hint && this.GEMEINDE_HINTS[state]) hint.textContent = this.GEMEINDE_HINTS[state];
+    },
+
+    syncOptionalHousingUI() {
+        const housingType = document.getElementById('housingType')?.value || 'rent';
+        const bkGroup = document.getElementById('betriebskostenGroup');
+        if (bkGroup) bkGroup.style.display = housingType === 'rent' ? '' : 'none';
+        const { invalid } = this.readBetriebskosten();
+        const bkInput = document.getElementById('betriebskosten');
+        const bkError = document.getElementById('betriebskostenError');
+        if (bkInput) bkInput.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        if (bkError) bkError.style.display = invalid ? '' : 'none';
+        const annGroup = document.getElementById('annuitaetGroup');
+        if (annGroup) annGroup.style.display = document.getElementById('gefoerdert')?.checked ? '' : 'none';
+    },
+
+    resetOptionalHousingFields() {
+        this.setInputValue('gemeinde', '');
+        this.setInputValue('betriebskosten', '');
+        this.setInputValue('annuitaet', '');
+        const gefoerdert = document.getElementById('gefoerdert');
+        if (gefoerdert) gefoerdert.checked = false;
     },
 
     calculate() {
@@ -187,6 +284,8 @@ const FormManager = {
             URLHandler.setShareStatus('');
         }
 
+        this.syncGemeindeOptions();
+        this.syncOptionalHousingUI();
         const formData = this.getFormData();
         if (formData.incomeMode === 'hours') {
             this.setInputValue('grossIncome', Math.round(formData.monthlyGross));
@@ -377,8 +476,9 @@ const FormManager = {
                 burgenland: 'Burgenland'
             };
             const label = formData.federalState === 'steiermark' ? 'Wohnunterstützung' : 'Wohnbeihilfe';
+            const variant = benefits.wohnbeihilfe.variant === 'gefoerdert' ? ' – geförderte Wohnung' : '';
             rows.push({
-                label: `${label} (${stateNames[formData.federalState] || formData.federalState})`,
+                label: `${label}${variant} (${stateNames[formData.federalState] || formData.federalState})`,
                 value: benefits.wohnbeihilfe.amount,
                 color: CLR.wohnbeihilfe,
                 info: benefits.wohnbeihilfe.warning || undefined
@@ -520,6 +620,7 @@ const FormManager = {
 
         const wiedereinsteiger = document.getElementById('wiedereinsteiger');
         if (wiedereinsteiger) wiedereinsteiger.checked = !!values.wiedereinsteiger;
+        this.resetOptionalHousingFields();
 
         UIState.updateHousingLabel(values.housingType || 'rent');
         ChildrenManager.setChildren(values.children || []);
