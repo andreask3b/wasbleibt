@@ -126,7 +126,7 @@ Drei freiwillige Felder: **Gemeinde** (nur Salzburg und Tirol), **davon Betriebs
 
 | Land | Gemeinde | Betriebs-/Heizkosten | geförderte Wohnung + Annuität | Quelle |
 |---|---|---|---|---|
-| Salzburg | Hauptmietzins-Grenze 12,57 €/m² (Stadt Salzburg, 7 Stadtgemeinden, Umlandgemeinden) bzw. 11,17 €/m² | Hauptmietzins = Miete − BK/HK; über der Grenze keine erweiterte Wohnbeihilfe | Wohnbeihilfe § 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025: Finanzierungsbeitrag statt Hauptmietzins, keine Grenze | § 24 Abs. 2 S.WFV 2025; §§ 32, 33 S.WFG 2025 (RIS) |
+| Salzburg | Hauptmietzins-Grenze 12,57 €/m² (Stadt Salzburg, 7 Stadtgemeinden, Umlandgemeinden) bzw. 11,17 €/m² | Hauptmietzins netto = (Miete − BK/HK) ÷ 1,10 (Annahme 10 % USt; „Hauptmietzins (Nettomiete)“, USt nicht förderfähig); über der Grenze keine erweiterte Wohnbeihilfe | Wohnbeihilfe § 31 Abs. 1 Z 1, § 32 Abs. 2 S.WFG 2025: Finanzierungsbeitrag statt Hauptmietzins, keine Grenze | § 24 Abs. 2 S.WFV 2025; §§ 32, 33 S.WFG 2025 (RIS) |
 | Tirol | Satz je m² laut Beihilfenrechner des Landes (277 Gemeinden, 2,00–6,00 €) | Aufwand = Miete − BK/HK (Punkt 2 Richtlinie MUAB) | Wohnbeihilfe Punkt 7 WBF-Richtlinie 2026: Annuität × min(1, (50 + 20 × (P − 1)) / Fläche) − zumutbar; Beihilfenrechner-Abgleich | tirol.gv.at Richtlinien; portal.tirol.gv.at/FitWeb/beihilfenrechner.show |
 | Vorarlberg | – | Miete ohne BK aus der Eingabe, dann + 2,80 €/m² (§ 7 Abs. 3) | – | Wohnbeihilferichtlinie 2026 |
 | Kärnten | – | Hauptmietzins/Betriebskosten getrennt (§ 3 K-WBHG: BK nach § 21 MRG + Heizkosten) | – | K-WBHG, Wohnbeihilfeverordnung 2026 |

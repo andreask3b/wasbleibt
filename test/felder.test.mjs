@@ -64,17 +64,26 @@ const P = (extra) => ({
 });
 
 test('Salzburg: Betriebskosten + Gemeinde → Hauptmietzins-Obergrenze core 12,57 / other 11,17 (§ 24 S.WFV 2025)', () => {
-    // Hauptmietzins 700 − 100 = 600 € / 50 m² = 12,00 €/m²: unter 12,57, über 11,17
+    // Hauptmietzins netto (700 − 100) / 1,10 = 545,45 € / 50 m² = 10,91 €/m²: unter beiden Grenzen
     const core = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 700, apartmentSize: 50, betriebskostenInput: 100, gemeinde: 'sbg-stadt' }));
     const other = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 700, apartmentSize: 50, betriebskostenInput: 100, gemeinde: 'sbg-sonstige' }));
     const noGemeinde = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 700, apartmentSize: 50, betriebskostenInput: 100 }));
-    assert.equal(core.assessableHousingCost, 600);
+    assert.equal(core.hauptmietzins, 545.45);
+    assert.equal(core.assessableHousingCost, 545.45);
     assert.ok(core.amount > 0);
-    assert.equal(core.warning, undefined);
+    assert.match(core.warning, /1,10 \(10 % Umsatzsteuer\)/);
+    // (780 − 100) / 1,10 = 618,18 € / 50 m² = 12,36 €/m²: unter 12,57 (core), über 11,17 (sonstige Gemeinde)
+    const core2 = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 780, apartmentSize: 50, betriebskostenInput: 100, gemeinde: 'sbg-stadt' }));
+    const other2 = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 780, apartmentSize: 50, betriebskostenInput: 100, gemeinde: 'sbg-sonstige' }));
+    assert.equal(core2.hauptmietzins, 618.18);
+    assert.ok(core2.amount > 0);
+    assert.equal(other2.eligible, false);
+    assert.equal(other2.reason, 'Hauptmietzins über der Obergrenze von 11,17 €/m² (§ 24 S.WFV 2025): keine erweiterte Wohnbeihilfe');
     assert.deepEqual(noGemeinde, core, 'ohne Gemeinde = core');
-    assert.equal(other.eligible, false);
-    assert.equal(other.amount, 0);
-    assert.equal(other.reason, 'Hauptmietzins über der Obergrenze von 11,17 €/m² (§ 24 S.WFV 2025): keine erweiterte Wohnbeihilfe');
+    assert.equal(other.hauptmietzinsLimit, 11.17);
+    assert.equal(other.eligible, true);
+    assert.equal(other.amount, core.amount, 'netto 10,91 €/m² ≤ 11,17: auch in sonstiger Gemeinde Anspruch');
+    assert.equal(other.assessableHousingCost, core.assessableHousingCost);
     // ohne Betriebskosten: nur Kappung und Warnung mit der Gemeinde-Grenze
     const g = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 700, apartmentSize: 50, gemeinde: 'sbg-sonstige' }));
     assert.equal(g.assessableHousingCost, 558.5);
@@ -82,6 +91,19 @@ test('Salzburg: Betriebskosten + Gemeinde → Hauptmietzins-Obergrenze core 12,5
     const ohne = B.calculateWohnbeihilfeSalzburg(P({ monthlyRent: 700, apartmentSize: 50 }));
     assert.equal(ohne.assessableHousingCost, 628.5);
     assert.match(ohne.warning, /^Bruttomiete über 12,57 €\/m²/);
+});
+
+test('Salzburg F1 (Review 81affde): Hauptmietzins netto ohne USt für Obergrenze und Aufwand', () => {
+    // 1 Person, 1.500 € netto, 60 m², Miete 850 € inkl. BK 150 €, andere Gemeinde
+    const r = B.calculateWohnbeihilfeSalzburg(P({ annualNetMonthly: 1500, monthlyNetIncome: 1500, monthlyRent: 850, apartmentSize: 60, gemeinde: 'sbg-sonstige', betriebskostenInput: 150 }));
+    assert.equal(r.hauptmietzins, 636.36, '(850 − 150) / 1,10');
+    assert.ok(r.hauptmietzins / 60 < 11.17, 'netto 10,61 €/m² ≤ 11,17');
+    assert.equal(r.eligibleArea, 55);
+    assert.equal(r.assessableHousingCost, 583.33, '636,36 × 55/60');
+    assert.equal(r.reasonableHousingCost, 180, '12 % von 1.500 €');
+    assert.equal(r.eligible, true);
+    assert.equal(r.amount, 403.33);
+    // ohne USt-Abzug wäre 700 € = 11,67 €/m² > 11,17 → fälschlich ausgeschlossen (Stand 81affde)
 });
 
 test('Salzburg: geförderte Wohnung → Finanzierungsbeitrag, keine Obergrenze (§ 32 Abs. 2 S.WFG 2025)', () => {

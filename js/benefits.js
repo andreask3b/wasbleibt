@@ -495,15 +495,20 @@ const BenefitsCalculator = {
         const limit = category ? config.hauptmietzinsLimit[category] : config.hauptmietzinsLimit.core;
         const limitText = limit.toFixed(2).replace('.', ',');
 
-        // Optionale Betriebskosten: Hauptmietzins = Miete − Betriebs-/Heizkosten (Eingabe); über der Obergrenze keine
-        // erweiterte Wohnbeihilfe (§ 33 S.WFG 2025, § 24 S.WFV 2025), sonst maßgeblich = Hauptmietzins anteilig.
+        // Optionale Betriebskosten: Hauptmietzins (netto) = (Miete − Betriebs-/Heizkosten) ÷ 1,10, kaufmännisch auf Cent;
+        // die Obergrenze gilt für den „vereinbarten Hauptmietzins (§ 15 Abs. 1 Z 1 MRG)“ (§ 33 Abs. 1 Z 4 S.WFG 2025, § 24 S.WFV 2025),
+        // das Land schreibt „Hauptmietzins (Nettomiete)“, die Umsatzsteuer ist nicht förderfähig (Broschüre „Wohnbauförderung Miete“, S. 13/21).
+        // Annahme: 10 % USt (Regelsatz für Wohnraumvermietung); Kleinunternehmer verrechnen keine USt, dort ist der HMZ höher.
+        // Über der Obergrenze keine erweiterte Wohnbeihilfe, sonst maßgeblich = Hauptmietzins netto anteilig.
         if (params.betriebskostenInput != null) {
-            const hmz = monthlyRent - params.betriebskostenInput;
+            const hmzGrossCents = Math.round(monthlyRent * 100) - Math.round(params.betriebskostenInput * 100);
+            const hmz = Math.max(0, Math.floor(hmzGrossCents * 10 / 11 + 0.5 + 1e-9)) / 100;
             const relevantH = hmz * areaShare;
             const benefitH = Math.round((relevantH - reasonable) * 100) / 100;
             const baseH = {
                 assessableHousingCost: Math.round(relevantH * 100) / 100, reasonableHousingCost: reasonable, zumutbarPercent: pct, tablePercent: tablePct, eligibleArea, income, ...fed,
-                hauptmietzins: Math.round(hmz * 100) / 100, hauptmietzinsLimit: limit
+                hauptmietzins: hmz, hauptmietzinsLimit: limit,
+                warning: 'Angenommen: Hauptmietzins (netto) = Miete minus eingegebene Betriebs- und Heizkosten, geteilt durch 1,10 (10 % Umsatzsteuer). Private Vermieter als Kleinunternehmer verrechnen oft keine Umsatzsteuer; dann ist der Hauptmietzins höher und kann über der Obergrenze liegen, die Beihilfe ist hier eher zu hoch.'
             };
             if (hmz / area > limit) {
                 return { eligible: false, amount: 0, reason: `Hauptmietzins über der Obergrenze von ${limitText} €/m² (§ 24 S.WFV 2025): keine erweiterte Wohnbeihilfe`, ...baseH };
