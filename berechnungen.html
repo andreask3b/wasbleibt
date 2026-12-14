@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://was-bleibt.at/og-image.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/main.css?v=20261129-launch">
+    <link rel="stylesheet" href="css/main.css?v=20261214-landnav">
 </head>
 
 <body>
@@ -38,6 +38,24 @@
         </nav>
 
         <main class="main-content">
+            <!-- Bundesland-Auswahl (ohne JavaScript ausgeblendet, dann ist alles sichtbar; js/land-nav.js) -->
+            <nav class="land-nav glass-card" id="landNav" aria-label="Bundesland auswählen" hidden>
+                <label for="landNavSelect">Bundesland:</label>
+                <select id="landNavSelect">
+                    <option value="">Alle Bundesländer anzeigen</option>
+                    <option value="vienna">Wien</option>
+                    <option value="burgenland">Burgenland</option>
+                    <option value="carinthia">Kärnten</option>
+                    <option value="lowerAustria">Niederösterreich</option>
+                    <option value="upperAustria">Oberösterreich</option>
+                    <option value="salzburg">Salzburg</option>
+                    <option value="steiermark">Steiermark</option>
+                    <option value="tyrol">Tirol</option>
+                    <option value="vorarlberg">Vorarlberg</option>
+                </select>
+                <p class="land-nav-status" id="landNavStatus" aria-live="polite"></p>
+            </nav>
+
             <!-- Lohnsteuer Section -->
             <section class="info-section glass-card" id="lohnsteuer">
                 <h2>Lohnsteuer 2026</h2>
@@ -330,6 +348,7 @@
                     ohne Strom und Heizung).
                 </p>
 
+                <div class="land-block" data-land="vienna">
                 <!-- 1. Wien -->
                 <h3>Wien (Wiener Wohnbeihilfegesetz)</h3>
                 <p><strong>Modell (belegt):</strong> Wohnbeihilfe = anrechenbarer Wohnungsaufwand − zumutbarer Wohnungsaufwand
@@ -408,6 +427,10 @@
                     <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">Richtwerte ab 1.4.2026 (Statistik Austria)</a> |
                     <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag" target="_blank" rel="noopener">Stadt Wien – Wohnbeihilfe</a> · Stand 02.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="vienna">Offizielle Seite des Landes: <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag" target="_blank" rel="noopener">Stadt Wien – Wohnbeihilfe (Antrag)</a></p>
+                </div>
+
+                <div class="land-block" data-land="steiermark">
                 <!-- 2. Steiermark -->
                 <h3>Steiermark (Wohnunterstützung)</h3>
                 <p><strong>Modell (belegt):</strong> Wohnunterstützung nach StWUG und Durchführungsverordnung. Einkommen = Jahresnetto
@@ -472,6 +495,10 @@
                 <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326" target="_blank" rel="noopener">StWUG-DVO (RIS)</a> | <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001325" target="_blank" rel="noopener">StWUG (RIS)</a> · Stand 02.12.2026</p>
 
 
+                <p class="source-note land-official" data-land-link="steiermark">Offizielle Seite des Landes: <a href="https://www.soziales.steiermark.at/cms/ziel/108507273/DE/" target="_blank" rel="noopener">Land Steiermark – Wohnunterstützung</a></p>
+                </div>
+
+                <div class="land-block" data-land="upperAustria">
                 <!-- Oberösterreich -->
                 <h3>Oberösterreich (Oö. Wohnbeihilfen-Verordnung)</h3>
                 <p><strong>Modell (belegt):</strong> Wohnbeihilfe = anrechenbarer − zumutbarer Wohnungsaufwand (§ 2 Abs. 1 Oö. WBH-VO 2012).
@@ -568,6 +595,10 @@
                 <p class="source-note">Quellen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000661" target="_blank" rel="noopener">Oö. Wohnbeihilfen-Verordnung 2012 (RIS)</a> | <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=10000366" target="_blank" rel="noopener">Oö. Wohnbauförderungsgesetz 1993 (RIS)</a> |
                     <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">Land OÖ – Wohnbeihilfe</a> · Stand 07.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="upperAustria">Offizielle Seite des Landes: <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">Land Oberösterreich – Wohnbeihilfe</a></p>
+                </div>
+
+                <div class="land-block" data-land="salzburg">
                 <!-- Salzburg -->
                 <h3>Salzburg (S.WFG 2025, S.WFV 2025)</h3>
                 <p><strong>Modell (Verfahren belegt, Eingaben vereinfacht):</strong> Wohnbeihilfe = maßgeblicher − zumutbarer Wohnungsaufwand
@@ -657,6 +688,10 @@
                     <a href="https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe" target="_blank" rel="noopener">Land Salzburg – Wohnbeihilfe</a> | <a href="https://www.salzburg.gv.at/fileadmin/SP-Dateien/bauenwohnen_/Documents/wbf_miete.pdf" target="_blank" rel="noopener">Broschüre Wohnbauförderung Miete (Land Salzburg)</a> ·
                     Richtwert: <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">Statistik Austria</a> · Stand 07.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="salzburg">Offizielle Seite des Landes: <a href="https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe" target="_blank" rel="noopener">Land Salzburg – Wohnbeihilfe</a></p>
+                </div>
+
+                <div class="land-block" data-land="tyrol">
                 <!-- Tirol -->
                 <h3>Tirol (Mietzinsbeihilfe, Richtlinie Mietzins- und Annuitätenbeihilfe)</h3>
                 <p><strong>Modell (Verfahren belegt, Gemeinde-Satz und Eingaben vereinfacht):</strong> Tirol kennt zwei Beihilfen. Die „Wohnbeihilfe“ der
@@ -763,6 +798,10 @@
                     <a href="https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/wbf-richtlinie_01-01-2026.pdf" target="_blank" rel="noopener">Wohnbauförderungsrichtlinie 2026 (Punkt 7, Anlage 2)</a> | <a href="https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/wohnbeihilfe/wohnbeihilfe-information/" target="_blank" rel="noopener">Land Tirol – Wohnbeihilfe, Information</a> |
                     <a href="https://portal.tirol.gv.at/FitWeb/beihilfenrechner.show" target="_blank" rel="noopener">Beihilfenrechner des Landes</a> · Stand 07.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="tyrol">Offizielle Seite des Landes: <a href="https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/" target="_blank" rel="noopener">Land Tirol – Mietzins- und Annuitätenbeihilfe</a></p>
+                </div>
+
+                <div class="land-block" data-land="vorarlberg">
                 <!-- Vorarlberg -->
                 <h3>Vorarlberg (Wohnbeihilferichtlinie 2026)</h3>
                 <p><strong>Modell (Verfahren belegt, einzelne Eingaben vereinfacht):</strong> Die Wohnbeihilfe nach der Wohnbeihilferichtlinie 2026 (Landesregierung,
@@ -860,6 +899,10 @@
                     <a href="https://vorarlberg.at/documents/302033/26772134/Wohnbeihilfe-Rechner+2026+%28unverbindlich%29.xlsx/584fa250-e546-c916-ff1d-278d40a20faf?t=1767090889046" target="_blank" rel="noopener">Wohnbeihilfe-Rechner 2026 des Landes</a> | <a href="https://vorarlberg.at/documents/302033/26796064/Brosch%C3%BCre+Wohnbeihilfe+2026.pdf/99e7aa39-c119-77a7-1a85-2ad498fd9935?t=1767090701005" target="_blank" rel="noopener">Broschüre Wohnbeihilfe 2026</a> |
                     <a href="https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20000363" target="_blank" rel="noopener">RIS – Vorarlberger Wohnbauförderungsgesetz (§§ 15–18)</a> · Stand 07.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="vorarlberg">Offizielle Seite des Landes: <a href="https://vorarlberg.at/-/wohnbeihilfe" target="_blank" rel="noopener">Land Vorarlberg – Wohnbeihilfe</a></p>
+                </div>
+
+                <div class="land-block" data-land="carinthia">
                 <!-- Kärnten -->
                 <h3>Kärnten (Kärntner Wohnbeihilfegesetz)</h3>
                 <p><strong>Modell (Gesetz, Verordnung und Rechenbeispiele des Landes belegt, einzelne Eingaben vereinfacht):</strong> Die Wohnbeihilfe nach dem Kärntner Wohnbeihilfegesetz (K-WBHG) mit der
@@ -996,6 +1039,10 @@
                     <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html" target="_blank" rel="noopener">Wohnbeihilfeverordnung 2027 (LGBl. Nr. 79/2026)</a> | <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58" target="_blank" rel="noopener">Land Kärnten – Wohnbeihilfe und Betriebskostenunterstützung</a> |
                     <a href="https://portal.ktn.gv.at/Forms/Download/BW18" target="_blank" rel="noopener">Informationsbroschüre BW18 (Stand Juli 2026)</a> | <a href="https://portal.ktn.gv.at/Forms/Download/BW491" target="_blank" rel="noopener">Flyer BW491 (Juli 2026)</a> · Stand 07.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="carinthia">Offizielle Seite des Landes: <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58" target="_blank" rel="noopener">Land Kärnten – Wohnbeihilfe und Betriebskostenunterstützung</a></p>
+                </div>
+
+                <div class="land-block" data-land="burgenland">
                 <!-- Burgenland -->
                 <h3>Burgenland (Wohnbauförderungsgesetz 2018, Wohnbeihilferichtlinie 2026)</h3>
                 <p><strong>Modell (Richtlinie des Landes belegt, einzelne Eingaben vereinfacht):</strong> Die Wohnbeihilfe nach § 18 Bgld. WFG 2018 und der Richtlinie für die Gewährung von Wohnbeihilfen
@@ -1369,6 +1416,9 @@
                     <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">Land Burgenland – Wohnbeihilfe</a> | <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">Statistik Austria – Richtwerte ab 1.4.2026</a> |
                     <a href="https://www.statistik.at/fileadmin/pages/351/ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods" target="_blank" rel="noopener">Statistik Austria – Wohnkosten Mikrozensus 2025</a> · Stand 07.12.2026</p>
 
+                <p class="source-note land-official" data-land-link="burgenland">Offizielle Seite des Landes: <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">Land Burgenland – Wohnbeihilfe</a></p>
+                </div>
+
                 <!-- Optionale Angaben -->
                 <h3 id="optionale-angaben">Optionale Angaben: Gemeinde, Betriebs- und Heizkosten, geförderte Wohnung</h3>
                 <p>Das Formular hat drei freiwillige Felder. Ohne sie rechnet der Rechner genau wie vorher (Annahmen wie in den Abschnitten oben). Mit ihnen fallen in fünf Ländern Annahmen weg, und in Niederösterreich sind sie die Voraussetzung für ein Ergebnis:</p>
@@ -1382,6 +1432,7 @@
                 </ul>
                 <p>Wien, Steiermark und Oberösterreich nutzen die Felder nicht. Behinderung und Vermögen fragt der Rechner bewusst nicht ab.</p>
 
+                <div class="land-block" data-land="lowerAustria">
                 <!-- Andere Bundesländer -->
                 <h3 id="wohnzuschuss-noe">Niederösterreich (Wohnzuschuss „Modell 2009“, NÖ Wohnungsförderungsrichtlinien 2019)</h3>
                 <p><strong>Modell (Verfahren belegt, Eingaben vereinfacht):</strong> In Niederösterreich gibt es Wohnzuschuss und Wohnbeihilfe nur für
@@ -1455,6 +1506,8 @@
                     <a href="https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf" target="_blank" rel="noopener">Broschüre Wohnzuschuss / Wohnbeihilfe (3/2026)</a> |
                     <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">Land NÖ: Wohnzuschuss / Wohnbeihilfe</a> ·
                     Wohnzuschuss-Rechner 2009 des Landes (noe.gv.at/wohnzuschuss-2009-rechner) · Stand 13.12.2026</p>
+                <p class="source-note land-official" data-land-link="lowerAustria">Offizielle Seite des Landes: <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">Land Niederösterreich – Wohnzuschuss / Wohnbeihilfe</a></p>
+                </div>
             </section>
 
             <!-- Kinderbetreuung Section -->
@@ -1480,7 +1533,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            <tr data-land="vienna">
                                 <td>Wien</td>
                                 <td>€0</td>
                                 <td>€0</td>
@@ -1488,7 +1541,7 @@
                                 <td>belegt (städtische Kindergärten)</td>
                                 <td><a href="https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="burgenland">
                                 <td>Burgenland</td>
                                 <td>€0</td>
                                 <td>€0</td>
@@ -1496,7 +1549,7 @@
                                 <td>Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="carinthia">
                                 <td>Kärnten</td>
                                 <td>€0</td>
                                 <td>€0</td>
@@ -1504,7 +1557,7 @@
                                 <td>Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.ktn.gv.at/kinderstipendium" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="lowerAustria">
                                 <td>Niederösterreich</td>
                                 <td>€0</td>
                                 <td>€217</td>
@@ -1512,7 +1565,7 @@
                                 <td>Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="upperAustria">
                                 <td>Oberösterreich</td>
                                 <td>€0</td>
                                 <td>€73</td>
@@ -1520,7 +1573,7 @@
                                 <td>bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000460" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="salzburg">
                                 <td>Salzburg</td>
                                 <td>€0</td>
                                 <td>€113</td>
@@ -1528,7 +1581,7 @@
                                 <td>ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="steiermark">
                                 <td>Steiermark</td>
                                 <td>Sozialstaffel</td>
                                 <td>Sozialstaffel</td>
@@ -1536,7 +1589,7 @@
                                 <td>Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="tyrol">
                                 <td>Tirol</td>
                                 <td>€0</td>
                                 <td>€53</td>
@@ -1544,7 +1597,7 @@
                                 <td>4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft</td>
                                 <td><a href="https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/" target="_blank" rel="noopener">Quelle</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="vorarlberg">
                                 <td>Vorarlberg</td>
                                 <td>€49</td>
                                 <td>€100</td>
@@ -1556,6 +1609,7 @@
                     </table>
                 </div>
 
+                <div class="land-block" data-land="steiermark">
                 <h3>Steiermark: Sozialstaffel 2026/27</h3>
                 <p>Gilt, wenn der Träger die Sozialstaffel des Landes anwendet. Maßgeblich ist das monatliche Familiennetto ohne
                     13./14. Bezug und ohne Familienbeihilfe; für jedes weitere Kind wird um eine Stufe zurückgestuft. Halbtags = 5–6
@@ -1660,6 +1714,7 @@
                 <p class="source-note">Quellen: <a href="https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/" target="_blank" rel="noopener">Land Steiermark – Elternbeiträge 2026/27</a> |
                     <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">Sozialstaffel Kindergarten (PDF)</a> | <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">Sozialstaffel unter 3 (PDF)</a> ·
                     Stand 02.12.2026. Essensbeiträge legt der Träger fest: Schätzwert, ungeprüft.</p>
+                </div>
             </section>
 
             <!-- Sozialhilfe Section -->
@@ -1673,6 +1728,7 @@
                     Landeswerte 2026 (siehe unten).
                 </p>
 
+                <div class="land-block" data-land="vienna">
                 <h3>Mindeststandards Wien 2026 (monatlich)</h3>
                 <div class="table-wrapper">
                     <table class="calc-table">
@@ -1743,6 +1799,9 @@
                     angerechnet (§ 7 Abs. 6 Sozialhilfe-Grundsatzgesetz).
                 </div>
 
+                </div>
+
+                <div class="land-block" data-land-others>
                 <h3>Die übrigen Bundesländer (Sozialhilfe/Sozialunterstützung 2026)</h3>
                 <p>Außerhalb Wiens rechnet der Rechner mit den Richtsätzen und Wohnkostenregeln des jeweiligen Landes. Wohnkosten
                     werden bis zur jeweiligen Obergrenze berücksichtigt; Familienbeihilfe und Kinderabsetzbetrag werden nirgends
@@ -1762,7 +1821,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            <tr data-land="burgenland">
                                 <td>Burgenland</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1771,7 +1830,7 @@
                                 <td>35&nbsp;%</td>
                                 <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001445" target="_blank" rel="noopener">Gesetz</a> · <a href="https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/" target="_blank" rel="noopener">Landesinfo</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="carinthia">
                                 <td>Kärnten</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1780,7 +1839,7 @@
                                 <td>35&nbsp;%, max. €245,98</td>
                                 <td><a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000380" target="_blank" rel="noopener">Gesetz</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="lowerAustria">
                                 <td>Niederösterreich</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1789,7 +1848,7 @@
                                 <td>35&nbsp;%</td>
                                 <td><a href="https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&amp;Gesetzesnummer=20001239" target="_blank" rel="noopener">Gesetz</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="upperAustria">
                                 <td>Oberösterreich</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1798,7 +1857,7 @@
                                 <td>35&nbsp;%, max. €245,98</td>
                                 <td><a href="https://www.land-oberoesterreich.gv.at/23004.htm" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001049" target="_blank" rel="noopener">Gesetz</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="salzburg">
                                 <td>Salzburg</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1807,7 +1866,7 @@
                                 <td>€221,38 bei Erwerbstätigkeit</td>
                                 <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20001585" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20000685" target="_blank" rel="noopener">Gesetz</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="steiermark">
                                 <td>Steiermark</td>
                                 <td>€1.168,40</td>
                                 <td>€817,88</td>
@@ -1816,7 +1875,7 @@
                                 <td>35&nbsp;%, max. €233,68</td>
                                 <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001661" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001656" target="_blank" rel="noopener">Gesetz</a> · <a href="https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/" target="_blank" rel="noopener">Landesinfo</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="tyrol">
                                 <td>Tirol</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1825,7 +1884,7 @@
                                 <td>35&nbsp;%, max. €430,46</td>
                                 <td><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&amp;Gesetzesnummer=20000455" target="_blank" rel="noopener">Quelle</a> · <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html" target="_blank" rel="noopener">Ausgangsbetrag</a> · <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf" target="_blank" rel="noopener">Wohn-VO</a></td>
                             </tr>
-                            <tr>
+                            <tr data-land="vorarlberg">
                                 <td>Vorarlberg</td>
                                 <td>€1.229,89</td>
                                 <td>€860,92</td>
@@ -1845,6 +1904,7 @@
                     Pflichtschulalters; der Rechner wendet ihn nur an, wenn der Wiedereinsteiger-Haken gesetzt ist (konservativ).
                     Nicht berücksichtigt: Zuschläge bei Behinderung, Vermögen, Unterhalt und Sonderbedarfe. Stand 02.12.2026.
                 </p>
+                </div>
                 <p class="source-note">Quellen:
                     <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf"
                         target="_blank" rel="noopener">WMG-VO 2026 (LGBl. für Wien Nr. 72/2025)</a> |
@@ -1878,63 +1938,63 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr id="land-vienna">
+                            <tr id="land-vienna" data-land="vienna">
                                 <td>Wien</td>
                                 <td>belegt (WMG-VO 2026) <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf" target="_blank" rel="noopener">[1]</a></td>
                                 <td>belegt (WrWbG) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&amp;Gesetzesnummer=20000697" target="_blank" rel="noopener">[1]</a> <a href="https://www.wien.gv.at/amtswege/wohnbeihilfe-antrag" target="_blank" rel="noopener">[2]</a> <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">[3]</a></td>
                                 <td>belegt (städtische Kindergärten) <a href="https://www.wien.gv.at/bildung/kindergarten-staedtisch-kosten-oeffnungszeiten" target="_blank" rel="noopener">[1]</a></td>
                                 <td>02.12.2026</td>
                             </tr>
-                            <tr id="land-burgenland">
+                            <tr id="land-burgenland" data-land="burgenland">
                                 <td>Burgenland</td>
                                 <td>belegt <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001445" target="_blank" rel="noopener">[2]</a> <a href="https://www.burgenland.at/themen/soziales/burgenlaendische-sozialunterstuetzung/anspruch/" target="_blank" rel="noopener">[3]</a></td>
                                 <td><strong>Wohnbeihilferichtlinie 2026 (Anlage 1, Richtwert, anrechenbare Fläche, Deckel) belegt, keine Rechenbeispiele des Landes; Betriebskosten mit Angabe belegt, ohne Angabe Pauschale 1,908 €/m² ungeprüft; 10 % USt im Hauptmietzins, Genossenschaftswohnungen (nur Finanzierungsanteil, nicht nachgebaut), Einkommen laut Transparenzdatenbank, Behinderung und Staatsbürgerschaft ungeprüft</strong> <a href="https://www.burgenland.at/themen/wohnen/wohnbeihilfe-1/" target="_blank" rel="noopener">[1]</a> <a href="https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001187" target="_blank" rel="noopener">[3]</a> <a href="https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf" target="_blank" rel="noopener">[4]</a> <a href="https://www.statistik.at/fileadmin/pages/351/ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods" target="_blank" rel="noopener">[5]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20001464" target="_blank" rel="noopener">[6]</a></td>
                                 <td><strong>Betreuung beitragsfrei (belegt), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.burgenland.at/themen/gesellschaft/familie/informationen-fuer-eltern/gratiskindergarten/" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&amp;Gesetzesnummer=20000713" target="_blank" rel="noopener">[2]</a></td>
                                 <td>07.12.2026</td>
                             </tr>
-                            <tr id="land-carinthia">
+                            <tr id="land-carinthia" data-land="carinthia">
                                 <td>Kärnten</td>
                                 <td>belegt <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/GS-L67" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000380" target="_blank" rel="noopener">[2]</a></td>
                                 <td><strong>K-WBHG und Wohnbeihilfeverordnung 2026 belegt (Gegenprobe Informationsbroschüre BW18 und Flyer BW491); Aufteilung Hauptmietzins/Betriebs- und Heizkosten mit Angabe belegt, ohne Angabe Anteil 61,54 % ungeprüft; getrennt bezahlte Heizkosten, Kinderabsetzbetrag, Behinderung, Staatsbürgerschaft und AMS-/Pensionseinkommen ungeprüft</strong> <a href="https://www.ktn.gv.at/Service/Formulare-und-Leistungen/BW-L58" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&amp;Gesetzesnummer=20000951" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20251127_72/LGBLA_KA_20251127_72.html" target="_blank" rel="noopener">[3]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_KA_20261202_79/LGBLA_KA_20261202_79.html" target="_blank" rel="noopener">[4]</a> <a href="https://portal.ktn.gv.at/Forms/Download/BW18" target="_blank" rel="noopener">[5]</a> <a href="https://portal.ktn.gv.at/Forms/Download/BW491" target="_blank" rel="noopener">[6]</a></td>
                                 <td><strong>Betreuung beitragsfrei (belegt, Übergang bis Ende 2026), Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ktn.gv.at/kinderstipendium" target="_blank" rel="noopener">[1]</a></td>
                                 <td>07.12.2026</td>
                             </tr>
-                            <tr id="land-lowerAustria">
+                            <tr id="land-lowerAustria" data-land="lowerAustria">
                                 <td>Niederösterreich</td>
                                 <td>belegt <a href="https://www.noe.gv.at/noe/Sozialhilfe/Richtsaetze_Sozialhilfe.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&amp;Gesetzesnummer=20001239" target="_blank" rel="noopener">[2]</a></td>
                                 <td><strong>Wohnzuschuss Modell 2009 (§ 48 WFRL 2019) für geförderte Wohnungen mit Annuität nachgebaut und mit dem Landesrechner abgeglichen; Wohnbeihilfe vor 1993 (§ 46) und Wohnzuschuss bis 6/2009 (§ 47), Vorjahreseinkommen, Mindesteinkommen, Betriebskostenpauschale (1,00 € laut Landesrechner, Richtlinie 1,50 €), Deckel 4,50 €/m² und Begünstigungen ungeprüft</strong> <a href="https://www.noe.gv.at/noe/wohnen-leben/foerd_wohnzuschuss_wohnbeihilfe.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.noe.gv.at/noe/Bauen-Neubau/NOe_Wohnungsfoerderungsrichtlinien_2019_-_Beilagen.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.noe.gv.at/noe/Wohnen-Leben/WEB_WBF_26_008_WZWBH-Broschuere_20260311.pdf" target="_blank" rel="noopener">[3]</a></td>
                                 <td><strong>Vormittag beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.noe.gv.at/noe/Kindergaerten-Schulen/Elternfragen_zum_Thema_Kindergarten.html" target="_blank" rel="noopener">[1]</a> <a href="https://www.noe.gv.at/noe/Kinderbetreuung/Noe_Kinderbetreuungsbeitrag.html" target="_blank" rel="noopener">[2]</a></td>
                                 <td>13.12.2026 (Wohnbeihilfe), 02.12.2026 (übrige)</td>
                             </tr>
-                            <tr id="land-upperAustria">
+                            <tr id="land-upperAustria" data-land="upperAustria">
                                 <td>Oberösterreich</td>
                                 <td>belegt <a href="https://www.land-oberoesterreich.gv.at/23004.htm" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001049" target="_blank" rel="noopener">[2]</a></td>
                                 <td>belegt (Oö. Wohnbeihilfen-VO 2012) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000661" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=10000366" target="_blank" rel="noopener">[2]</a> <a href="https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm" target="_blank" rel="noopener">[3]</a></td>
                                 <td><strong>bis 13 Uhr beitragsfrei (belegt), Nachmittag und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20000460" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&amp;Gesetzesnummer=20001301" target="_blank" rel="noopener">[2]</a></td>
                                 <td>02.12.2026</td>
                             </tr>
-                            <tr id="land-salzburg">
+                            <tr id="land-salzburg" data-land="salzburg">
                                 <td>Salzburg</td>
                                 <td>belegt (regionale Wohnkosten-Obergrenze nicht berücksichtigt) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20001585" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20000685" target="_blank" rel="noopener">[2]</a></td>
                                 <td><strong>Verfahren belegt (S.WFG/S.WFV 2025); mit Angabe von Gemeinde und Betriebs-/Heizkosten Hauptmietzins-Grenze belegt (Hauptmietzins netto = (Miete − BK/HK) ÷ 1,10, Annahme 10 % USt, Kleinunternehmer ungeprüft), geförderte Mietwohnung mit Finanzierungsbeitrag; ohne Angaben Miete = Bruttomiete und Gemeinde ungeprüft; Jungfamilie und Behinderung ungeprüft</strong> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20001524" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&amp;Gesetzesnummer=20001522" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029026/Anlage_A.pdf" target="_blank" rel="noopener">[3]</a> <a href="https://www.salzburg.gv.at/themen/bauen-wohnen/wohnbeihilfe" target="_blank" rel="noopener">[4]</a> <a href="https://www.salzburg.gv.at/fileadmin/SP-Dateien/bauenwohnen_/Documents/wbf_miete.pdf" target="_blank" rel="noopener">[5]</a></td>
                                 <td><strong>ab 3 Jahren 20 h beitragsfrei (belegt), darüber und Essen: Schätzwert, ungeprüft</strong> <a href="https://www.salzburg.gv.at/fileadmin/Dateien/Soziales/Kinder-und-Jugendhilfe/Eltern_und_Kind_Tarife_2026.pdf" target="_blank" rel="noopener">[1]</a></td>
                                 <td>02.12.2026</td>
                             </tr>
-                            <tr id="land-steiermark">
+                            <tr id="land-steiermark" data-land="steiermark">
                                 <td>Steiermark</td>
                                 <td>Sozialunterstützung belegt (StSUG-DVO 2026) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001661" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001656" target="_blank" rel="noopener">[2]</a> <a href="https://www.soziales.steiermark.at/cms/beitrag/12706097/61183307/" target="_blank" rel="noopener">[3]</a></td>
                                 <td>Wohnunterstützung belegt (StWUG-DVO) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001326" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&amp;Gesetzesnummer=20001325" target="_blank" rel="noopener">[2]</a></td>
                                 <td><strong>Sozialstaffel 2026/27 belegt, Essen: Schätzwert, ungeprüft</strong> <a href="https://www.verwaltung.steiermark.at/cms/beitrag/11684917/153162395/" target="_blank" rel="noopener">[1]</a> <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/40e640ad/Sozialstaffel%20Erhalter_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.verwaltung.steiermark.at/cms/dokumente/11684917_153162395/a95c3c6d/sozialstaffel%20Erhalter%20U3_inst.KBE%202026_27.pdf" target="_blank" rel="noopener">[3]</a></td>
                                 <td>02.12.2026</td>
                             </tr>
-                            <tr id="land-tyrol">
+                            <tr id="land-tyrol" data-land="tyrol">
                                 <td>Tirol</td>
                                 <td>belegt (bezirksweise Wohnkosten-Höchstbeträge nicht berücksichtigt) <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&amp;Gesetzesnummer=20000455" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20251229_98/LGBLA_TI_20251229_98.html" target="_blank" rel="noopener">[2]</a> <a href="https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_TI_20260629_45/LGBLA_TI_20260629_45.pdf" target="_blank" rel="noopener">[3]</a></td>
                                 <td><strong>Mietzinsbeihilfe (Richtlinie Ausgabe 1.1.2025) und Wohnbeihilfe für geförderte Wohnungen (WBF-Richtlinie 2026, Punkt 7, mit Annuität) belegt; Satz je Gemeinde laut Beihilfenrechner des Landes; ohne Angaben Satz 4 €/m² und Bruttomiete ungeprüft; Behinderung und Verwaltungskosten ungeprüft; Punkt 7: 4-€-Deckel (vor 1.10.1996), Zinsobergrenze, Eigenheim, Staatsbürgerschaft/Wohnsitz nicht nachgebaut</strong> <a href="https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/mietzins-und-annuitaetenbeihilfe/" target="_blank" rel="noopener">[1]</a> <a href="https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/rl-muab_01-01-2025.pdf" target="_blank" rel="noopener">[2]</a> <a href="https://www.tirol.gv.at/fileadmin/themen/bauen-wohnen/wohnbaufoerderung/downloads_2019/wbf-richtlinie_01-01-2026.pdf" target="_blank" rel="noopener">[3]</a> <a href="https://www.tirol.gv.at/bauen-wohnen/wohnbaufoerderung/beihilfe/wohnbeihilfe/wohnbeihilfe-information/" target="_blank" rel="noopener">[4]</a> <a href="https://portal.tirol.gv.at/FitWeb/beihilfenrechner.show" target="_blank" rel="noopener">[5]</a></td>
                                 <td><strong>4- und 5-Jährige halbtags beitragsfrei (belegt), sonst Schätzwert, ungeprüft</strong> <a href="https://www.tirol.gv.at/bildung/elementarbildung/foerderungen/gratis-kindergarten/" target="_blank" rel="noopener">[1]</a></td>
                                 <td>02.12.2026</td>
                             </tr>
-                            <tr id="land-vorarlberg">
+                            <tr id="land-vorarlberg" data-land="vorarlberg">
                                 <td>Vorarlberg</td>
                                 <td>belegt <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20001618" target="_blank" rel="noopener">[1]</a> <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20001631" target="_blank" rel="noopener">[2]</a></td>
                                 <td><strong>Wohnbeihilferichtlinie 2026 belegt (Rechner des Landes als Gegenprobe); Betriebskosten mit Angabe belegt, ohne Angabe Pauschale 2,80 €/m² ungeprüft; Behinderung, Vermögen und Teilzeit-Ausnahmen ungeprüft</strong> <a href="https://vorarlberg.at/-/wohnbeihilfe" target="_blank" rel="noopener">[1]</a> <a href="https://vorarlberg.at/documents/302033/26772673/Wohnbeihilferichtlinie+2026.pdf/495e1576-aa99-c4dc-d4fd-0ca735446ecf?t=1767090607766" target="_blank" rel="noopener">[2]</a> <a href="https://vorarlberg.at/documents/302033/26772134/Wohnbeihilfe-Rechner+2026+%28unverbindlich%29.xlsx/584fa250-e546-c916-ff1d-278d40a20faf?t=1767090889046" target="_blank" rel="noopener">[3]</a> <a href="https://vorarlberg.at/documents/302033/26796064/Brosch%C3%BCre+Wohnbeihilfe+2026.pdf/99e7aa39-c119-77a7-1a85-2ad498fd9935?t=1767090701005" target="_blank" rel="noopener">[4]</a> <a href="https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&amp;Gesetzesnummer=20000363" target="_blank" rel="noopener">[5]</a></td>
@@ -1982,6 +2042,7 @@
             </p>
         </footer>
     </div>
+    <script src="js/land-nav.js?v=20261214-landnav" defer></script>
 </body>
 
 </html>

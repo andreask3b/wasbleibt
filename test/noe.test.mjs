@@ -201,7 +201,7 @@ test('berechnungen.html: NÖ-Abschnitt nennt Tabelle, Gewichtung, Gegenprobe (An
     // #laender: Label = Daten, Zeile mit Stand
     const lt = textOf(sectionById(html, 'laender'));
     assert.ok(lt.includes(st.label));
-    const row = html.match(/<tr id="land-lowerAustria">[\s\S]*?<\/tr>/)[0];
+    const row = html.match(/<tr id="land-lowerAustria"[^>]*>[\s\S]*?<\/tr>/)[0];
     assert.ok(textOf(row).includes('13.12.2026'));
     for (const u of st.sources) assert.ok(row.includes(u.replace(/&/g, '&amp;')), `Zeile Quelle ${u}`);
     // Einleitung und Näherungstabelle

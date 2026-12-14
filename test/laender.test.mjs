@@ -2118,7 +2118,7 @@ test('berechnungen.html: Burgenland-Wohnbeihilfe mit Quellen, Stand, Tabelle aus
     assert.ok(!/Niederösterreich und im Burgenland/.test(lt));
     assert.match(textOf(sec.slice(0, sec.indexOf('<h3'))), /Kärnten und das Burgenland bildet der Rechner/);
     // #laender: Burgenland-Zeile mit aktuellem Stand
-    const row = html.match(/<tr id="land-burgenland">[\s\S]*?<\/tr>/)[0];
+    const row = html.match(/<tr id="land-burgenland"[^>]*>[\s\S]*?<\/tr>/)[0];
     assert.ok(textOf(row).includes('07.12.2026'));
 });
 

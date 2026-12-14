@@ -157,3 +157,83 @@
 .info-note a:hover {
     text-decoration: underline;
 }
+
+/* ===========================
+   Bundesland-Auswahl (berechnungen.html, js/land-nav.js)
+   Ohne JavaScript bleibt die Leiste [hidden] und alle Inhalte sichtbar;
+   ausgeblendet wird nur per hidden-Attribut aus dem Skript.
+   =========================== */
+.land-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xs) var(--spacing-md);
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-secondary);
+    box-shadow: var(--shadow-md);
+}
+
+.land-nav[hidden] {
+    display: none;
+}
+
+.land-nav label {
+    font-weight: 700;
+    font-size: var(--font-size-base);
+}
+
+.land-nav select {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+    max-width: 22rem;
+    min-height: 44px;
+    font-size: var(--font-size-base);
+}
+
+.land-nav-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.land-nav-status:empty {
+    display: none;
+}
+
+/* Sprungziele unterhalb der klebenden Leiste */
+.land-nav:not([hidden]) ~ .info-section,
+.land-nav:not([hidden]) ~ .info-section :is([id], .land-block) {
+    scroll-margin-top: 5rem;
+}
+
+/* overflow-x: hidden auf html und body macht body zum Scroll-Container,
+   dann klebt position: sticky nicht. clip schneidet ebenso ab, ohne das. */
+body:has(.land-nav:not([hidden])) {
+    overflow-x: clip;
+}
+
+@media (max-width: 600px) {
+    .land-nav {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        gap: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .land-nav select {
+        max-width: none;
+    }
+
+    /* Leiste ist auf schmalen Screens höher (Label, Auswahl, Status untereinander) */
+    .land-nav:not([hidden]) ~ .info-section,
+    .land-nav:not([hidden]) ~ .info-section :is([id], .land-block) {
+        scroll-margin-top: 9.5rem;
+    }
+
+
+}
