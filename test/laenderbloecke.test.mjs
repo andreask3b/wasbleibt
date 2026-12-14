@@ -90,6 +90,13 @@ function sentences(text) {
         if (/(?:^|\s)(?:z\. ?B|bzw|inkl|ca|Nr|Abs|u\. ?a|d\. ?h|vgl)$/.test(before)) continue;
         n++;
     }
+    // ein Satzende direkt nach einer Zahl („… 551,10.“) zählt mit, wenn danach ein neuer Satz mit Großbuchstaben beginnt
+    for (const m of t.matchAll(/\d[.!?](?=$|\s+[A-ZÄÖÜ„"(])/g)) {
+        const rest = t.slice(m.index + m[0].length).trimStart();
+        // Ordnungszahlen („1. Juli“, „2. Kind“) sind kein Satzende
+        const ordinal = /^\d{1,2}$/.test(m[0].slice(0, -1)) && /^(?:Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Kind|Person|Erwachsene)/.test(rest);
+        if (rest === '' || (!ordinal && /^(?:[A-ZÄÖÜ][a-zäöüß]{2,}|„)/.test(rest) && !/^(?:Abs|Z|Nr|Bzw)\b/.test(rest))) n++;
+    }
     return n;
 }
 
@@ -222,4 +229,144 @@ test('Länderblöcke: Anker eindeutig, 9 wohlgeformte <details> im Abschnitt', (
     assert.equal((html.match(/<summary>/g) || []).length, (html.match(/<\/summary>/g) || []).length);
     // Platzhalter alle ersetzt
     assert.doesNotMatch(html, /LAND-SUMMARY/);
+});
+
+/**
+ * Kontextprüfung der Zahlen (Review-Hinweis E): Eine Zahl im Kurzteil muss im selben Zusammenhang in den Details
+ * stehen, nicht irgendwo. Je Eintrag: [Textstück des Kurzteils, Textstück der Details]. Beide müssen wörtlich
+ * (normalisierter Klartext) vorkommen; jede Zahl des Kurzteils muss in mindestens einem Kurzteil-Textstück stehen.
+ * Eine Zahl, die woanders in den Details vorkommt (z. B. Wien €8,67 für Jänner–März statt €8,76 ab April), fällt damit auf.
+ */
+const CONTEXT = {
+    vienna: [
+        ['Höchstsatz je m² €8,76 (ab April 2026)', 'Wohnungsaufwand: €8,76 / m² ab April 2026'],
+        ['Angemessene Fläche 60 m² (1 Person) bis 105 m² (5 Personen)', '1 Person €922,42 60 m² €1.706,29'],
+        ['105 m² (5 Personen)', '5 Personen €2.379,84 105 m²'],
+        ['Höchsthaushaltseinkommen, 1 Person €1.706,29', 'Höchsthaushaltseinkommen 1 Person €922,42 60 m² €1.706,29'],
+        ['Mindesteinkommen, 1 Person €1.229,89', 'Mindesteinkommen: €1.229,89'],
+        ['Auszahlung ab €5', 'Unter €5 wird keine Wohnbeihilfe ausbezahlt']
+    ],
+    steiermark: [
+        ['Anteil = 1 bis €1.308,39 gewichtetes Einkommen', 'Ist das gewichtete Einkommen unter €1.308,39, gibt es den vollen Höchstbetrag'],
+        ['sinkt bis €1.680,00 linear auf 0', 'bis €1.680,00 sinkt er linear auf 0'],
+        ['Höchstbetrag, 1 Person €196,91', 'Höchstbetrag Wohnunterstützung 1 Person €196,91'],
+        ['Höchstbetrag, 8 und mehr Personen €324,89', '8 und mehr Personen €324,89'],
+        ['Voller Höchstbetrag bis €1.308,39 gewichtetes Einkommen', 'Ist das gewichtete Einkommen unter €1.308,39, gibt es den vollen Höchstbetrag'],
+        ['Keine Wohnunterstützung ab €1.680,00 gewichtetes Einkommen', 'bis €1.680,00 sinkt er linear auf 0'],
+        ['Gewichtung 0,5 Haushalt + 0,5 je Erwachsenem + 0,3 je Kind', 'Gewichtung: 0,5 für den Haushalt + 0,5 je erwachsener Person + 0,3 je minderjährigem Kind'],
+        ['Freibetrag je Kind €130,00 / €175,00 / €220,00', 'Freibetrag je minderjährigem Kind (€130,00 / €175,00 / €220,00'],
+        ['Auszahlung erst über €10', 'Beträge bis €10 werden nicht ausbezahlt']
+    ],
+    upperAustria: [
+        ['Anrechenbar sind die Wohnkosten höchstens mit €3,70 je m² der angemessenen Fläche', 'Anrechenbar sind die Wohnkosten, höchstens €3,70 je m² für die angemessene Nutzfläche'],
+        ['höchstens €300,00 im Monat. Anrechenbar', 'Höchstens €300,00 im Monat'],
+        ['eigenes Einkommen über €551,10', 'eigenem Einkommen über 551,10 €'],
+        ['(höchstens €300,00)', 'Höchstens €300,00 im Monat'],
+        ['Höchstens anrechenbar €3,70 je m² der angemessenen Fläche', 'höchstens €3,70 je m² für die angemessene Nutzfläche'],
+        ['Angemessene Fläche 45 m² + 15 m² je weitere Person', '(45 m² für die erste, 15 m² für jede weitere Person'],
+        ['Faktor nach Haushaltsgröße × €580,00 + €100,00', 'Summe der Gewichtungsfaktoren × €580,00 + €100,00'],
+        ['Einkommensobergrenze, 1 Person €1.674,70', '1 Person 2,44 €1.515,20 45 m² €166,50 €1.674,70'],
+        ['Höchstbetrag €300,00 im Monat', 'Höchstens €300,00 im Monat'],
+        ['Auszahlung ab €7,00', 'unter €7,00 wird nichts ausbezahlt']
+    ],
+    salzburg: [
+        ['höchstens 25 %', 'beträgt höchstens 25 %'],
+        ['Förderbare Fläche 55/65/80/90 m² + 10 m² je weitere Person, höchstens 150 m²', '55/65/80/90 m² + 10 m² je weitere Person'],
+        ['Zumutbarer Prozentsatz höchstens 25 %', 'beträgt höchstens 25 %'],
+        ['Abschläge 4 Prozentpunkte je Kind, 3 für Alleinerziehende, 1 bei mindestens 3 Kindern', 'Der Prozentsatz sinkt um 4 Prozentpunkte je Kind, 3 für Alleinerziehende und 1 bei mindestens 3 Kindern'],
+        ['Mietgrenze (nicht gefördert) €12,57 bzw. €11,17 je m²', 'höchstens €12,57 je m² (Stadt Salzburg, Umland und größere Orte'],
+        ['€11,17 je m²', 'bzw. €11,17 je m² (übrige Gemeinden'],
+        ['Auszahlung ab €5,00', 'Ausbezahlt wird ab €5,00']
+    ],
+    tyrol: [
+        ['Satz je m² €4,00 ohne Gemeinde-Angabe (je Gemeinde 2,00 bis 6,00 €)', 'Ohne Angabe der Gemeinde nimmt der Rechner €4,00'],
+        ['je Gemeinde 2,00 bis 6,00 €', '277 Gemeinde-Einträge 2,00 bis 6,00 € je m²'],
+        ['Förderbare Fläche 50 m² + 20 m² je weitere Person', 'förderbare Fläche 50 m² + 20 m² je weitere Person'],
+        ['Mietzinsbeihilfe höchstens 110 m²', 'je weitere Person, höchstens 110 m²'],
+        ['ab 5 Personen bei größerer Wohnung bis 130 bzw. 150 m²', 'bei 5 Personen die tatsächliche Fläche bis 130 m², ab 6 Personen bis 150 m²'],
+        ['Wohnbeihilfe für geförderte Wohnungen ohne diese Grenze', 'förderbare Fläche 50 m² + 20 m² je weitere Person'],
+        ['Zumutbarer Prozentsatz ab €1.300,00 (1 Person) mit 0,1 %', 'Er beginnt bei €1.300,00 (1 Person) mit 0,1 %'],
+        ['höchstens 23 %', 'beträgt höchstens 23 % (1 Person)'],
+        ['Familien 6 Prozentpunkte weniger bis €2.799,99', 'sinkt er bis €2.799,99 um 6 Prozentpunkte'],
+        ['Kosten 80 % Land, 20 % Gemeinde', 'Die Kosten tragen zu 80 % das Land und zu 20 % die Gemeinde'],
+        ['Auszahlung ab €7,00', 'unter €7,00 wird sie nicht gewährt']
+    ],
+    vorarlberg: [
+        ['sonst pauschal €2,80 je m²', 'Betriebskostenanteil von €2,80'],
+        ['über €551,10 im Monat', 'Geringfügigkeitsgrenze (551,10 €/Monat)'],
+        ['Kind unter 6 oder ab 3 Kindern', 'Kind unter 6 bzw. 3+ Kindern'],
+        ['min(Miete je m², €11,50)', 'höchstens €11,50'],
+        ['Anrechenbare Fläche 50 / 70 / 80 m² (1 / 2 / 3 Personen), +10 m² je weitere Person', '50 m² bei 1 Person, 70 m² bei 2, 80 m² bei 3 und +10 m² je weitere Person'],
+        ['Höchster m²-Preis €11,50 inkl. €2,80 Betriebskosten', 'inklusive Betriebskostenanteil von €2,80, höchstens €11,50'],
+        ['Zumutbarer Prozentsatz 1 % bis €1.265,00 (1 Person)', 'bis €1.265,00 (1 Person) immer 1 %'],
+        ['1 Prozentpunkt mehr je €22,00', 'danach je €22,00 mehr Einkommen 1 Prozentpunkt mehr'],
+        ['Abschläge 10 Prozentpunkte ab 3 Kindern, 5 für Alleinerziehende', 'sinkt der Prozentsatz um 10 Prozentpunkte, bei Alleinerziehenden um 5'],
+        ['Mindestfläche 25 m²', 'unter 25 m² gibt es keine Wohnbeihilfe'],
+        ['Auszahlung ab €7,00 im Monat', 'unter €7,00 im Monat wird sie nicht ausgezahlt'],
+        ['Gültig bis 31.12.2026', 'gültig 1.1.–31.12.2026']
+    ],
+    carinthia: [
+        ['höchstens €500 im Monat', 'höchstens €500 im Monat'],
+        ['sonst zählt der Rechner 61,54 % der Miete als Hauptmietzins', 'Hauptmietzins von 61,54 % der Miete'],
+        ['min(Hauptmietzins, €4,00 × förderbare Fläche) + min(Betriebs- und Heizkosten, €2,50 × förderbare Fläche)', 'höchstens €4,00 je förderbarem m², plus die tatsächlichen Betriebs- und Heizkosten, höchstens €2,50 je förderbarem m²'],
+        ['Höchstens angerechnet €4,00 je m² Hauptmietzins + €2,50 je m² Betriebs- und Heizkosten', 'höchstens €4,00 je förderbarem m², plus die tatsächlichen Betriebs- und Heizkosten, höchstens €2,50 je förderbarem m²'],
+        ['Förderbare Fläche tatsächliche Fläche, höchstens 50 m² + 10 m² je weitere Person (kleinere Wohnungen zählen mit 50 m²)', 'höchstens 50 m² für eine Person und 10 m² für jede weitere Person'],
+        ['kleinere Wohnungen zählen mit 50 m²', 'kleinere Wohnungen zählen fiktiv mit 50 m²'],
+        ['Zumutbar 0 % bis €1.027,00 (ohne Kind)', 'bis €1.027,00 bis €1.227,00 bis €1.427,00 0 %'],
+        ['darüber 30 % bis 70 % je Einkommensteil', '30 %'],
+        ['Keine Wohnbeihilfe Hauptmietzins über €11,66 je m²', 'wenn der Hauptmietzins über €11,66 je m² liegt'],
+        ['Höchstbetrag €500 im Monat', 'höchstens €500 im Monat'],
+        ['Auszahlung ab €5 im Monat', 'Beträge unter €5 im Monat werden nicht geleistet']
+    ],
+    burgenland: [
+        ['sonst zieht der Rechner €1,908 je m² ab und teilt den Rest durch 1,10', 'Betriebskosten von €1,908 je m² Wohnfläche ab'],
+        ['teilt den Rest durch 1,10', 'teilt den Rest durch 1,10 (10 % Umsatzsteuer)'],
+        ['Richtwert €6,15 je m² (seit 1.4.2026)', 'Richtwert von €6,15 je m² (seit 1.4.2026'],
+        ['Anrechenbare Fläche 50 m² (1 Erwachsener), 70 m² (mehr Erwachsene), + 10 m² je Kind, höchstens die tatsächliche Wohnungsgröße und 100 m²', 'beträgt 50 m² für einen Erwachsenen und 70 m² für mehr als einen Erwachsenen, dazu 10 m² je Kind, höchstens die tatsächliche Wohnungsgröße und 100 m²'],
+        ['Zumutbarer Aufwand keiner unter €1.230 im Monat', 'unter €1.230 ist kein Aufwand zumutbar'],
+        ['Höchstbetrag €5 je m², höchstens €250 im Monat', 'höchstens €5 je anrechenbarem m² und €250 im Monat'],
+        ['Auszahlung ab €10,01', 'Beträge bis €10 im Monat werden nicht gewährt (§ 10 Abs. 3), €10,01 schon']
+    ],
+    lowerAustria: [
+        ['Nutzungsverträge ab 1. Juli 2009', 'Nutzungsvertrag ab dem 1. Juli 2009'],
+        ['Höchstens anerkennbar €4,00 je m² (€4,50 bei Benützbarkeit ab 2009)', 'höchstens bis €4,00 je m² Nutzfläche (€4,50 bei baubehördlicher Benützbarkeit ab 1.1.2009)'],
+        ['Förderbare Fläche 50 m² (1 Person) bis 105 m² (5 Personen), ab 6 Personen 120 m² + 15 m² je weitere Person', 'beträgt 50 m² für 1 Person, 70 m² für 2, 80 m² für 3, 90 m² für 4, 105 m² für 5 Personen und ab 6 Personen 120 m² plus 15 m² je weitere Person'],
+        ['Betriebskostenpauschale €1,00 je m² (Richtlinientext: €1,50, siehe Details)', 'Die Betriebskostenpauschale beträgt €1,00 je m²'],
+        ['Richtlinientext: €1,50', 'der Richtlinientext nennt €1,50'],
+        ['Zumutbar 0 % bis 25 % des Familieneinkommens ÷ 12', 'bis €14.600,00 0 %'],
+        ['0 % bis 25 %', 'ab €22.600,01 25 %'],
+        ['Gilt für Nutzungsverträge ab dem 1. Juli 2009', 'Nutzungsvertrag ab dem 1. Juli 2009'],
+        ['Auszahlung über €7,00', 'Beträge bis €7,00 werden nicht zuerkannt']
+    ]
+};
+
+/** Klartext des Kurzteils mit Tabellenzeilen als „Größe Wert“ */
+function topText(p) {
+    return plainText(p.top);
+}
+
+test('Länderblöcke: jede Zahl des Kurzteils steht im selben Zusammenhang in den Details (Kontextprüfung)', () => {
+    for (const key of KEYS) {
+        const p = parts(key);
+        assert.ok(p, key);
+        const top = topText(p);
+        const details = plainText(detailsBody(p.details));
+        const rules = CONTEXT[key];
+        assert.ok(rules && rules.length, `${key}: Kontextregeln fehlen`);
+        const covered = [];
+        for (const [topFrag, detFrag] of rules) {
+            assert.ok(top.includes(topFrag), `${key}: Kurzteil enthält „${topFrag}“ nicht (mehr)`);
+            assert.ok(details.includes(detFrag), `${key}: Details enthalten „${detFrag}“ nicht`);
+            covered.push(topFrag);
+        }
+        // jede Zahl des Kurzteils muss in einem Kurzteil-Textstück einer Regel stehen
+        const numsTop = [...top.matchAll(/\d+(?:[.,]\d+)*/g)];
+        const spans = [];
+        for (const frag of covered) {
+            let i = top.indexOf(frag);
+            while (i !== -1) { spans.push([i, i + frag.length]); i = top.indexOf(frag, i + 1); }
+        }
+        const uncovered = numsTop.filter(m => !spans.some(([a, b]) => m.index >= a && m.index + m[0].length <= b)).map(m => m[0]);
+        assert.deepEqual(uncovered, [], `${key}: Zahlen ohne Kontextregel`);
+    }
 });

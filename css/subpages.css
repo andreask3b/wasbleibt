@@ -319,6 +319,16 @@ body:has(.land-nav:not([hidden])) {
 /* klein genug für 360 px: keine Mindestbreite, Zeilenumbruch erlaubt */
 .calc-table.land-facts {
     min-width: 0;
+    font-size: var(--font-size-sm); /* 14 px */
+}
+
+/* mobil setzt die globale Regel .calc-table auf 11 px (Kopf 10 px); die Eckwerte bleiben lesbar bei ≥ 14 px */
+@media (max-width: 600px) {
+    .calc-table.land-facts,
+    .calc-table.land-facts th,
+    .calc-table.land-facts td {
+        font-size: 0.875rem;
+    }
 }
 
 .calc-table.land-facts caption {
