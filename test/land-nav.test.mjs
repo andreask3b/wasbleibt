@@ -90,7 +90,8 @@ test('land-nav: Auswahlleiste mit 9 Ländern + „Alle“, ohne JS hidden', () =
     assert.ok(sel, 'select#landNavSelect fehlt');
     const values = [...sel[1].matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)].map(m => m[1]);
     assert.deepEqual(values, ['', ...KEYS]);
-    assert.match(sel[1], /<option value="">Alle Bundesländer anzeigen<\/option>/);
+    // kurzer Text, damit er im geschlossenen Select auf schmalen Screens (360–390 px) nicht abgeschnitten wird
+    assert.match(sel[1], /<option value="">Alle Länder<\/option>/);
     // vor dem ersten Abschnitt
     assert.ok(html.indexOf('class="land-nav') < html.indexOf('<section'), 'Leiste steht vor dem ersten Abschnitt');
 });
@@ -140,14 +141,15 @@ const OFFICIAL = {
 };
 const LAND_HOST = /^https:\/\/(www\.)?(wien\.gv\.at|burgenland\.at|ktn\.gv\.at|noe\.gv\.at|land-oberoesterreich\.gv\.at|salzburg\.gv\.at|soziales\.steiermark\.at|tirol\.gv\.at|vorarlberg\.at)\//;
 
-test('Offizielle Landesseite: jedes der 9 Länder hat denselben Hinweis am Ende seines Wohnbeihilfe-Blocks', () => {
+test('Offizielle Landesseite: jedes der 9 Länder hat denselben Hinweis direkt unter der Überschrift seines Wohnbeihilfe-Blocks', () => {
     const page = readPage('berechnungen.html');
     const wb = sectionById(page, 'wohnbeihilfe');
     for (const key of KEYS) {
         const blocks = landDivs(wb, key);
         assert.equal(blocks.length, 1, key);
-        const m = blocks[0].match(new RegExp(`<p class="source-note land-official" data-land-link="${key}">Offizielle Seite des Landes: <a href="([^"]+)" target="_blank" rel="noopener">([^<]+)</a></p>\\s*</div>\\s*$`));
-        assert.ok(m, `einheitlicher Hinweis „Offizielle Seite des Landes“ am Blockende von ${key}`);
+        const m = blocks[0].match(new RegExp(`^<div class="land-block" data-land="${key}">\\s*(<!--[\\s\\S]*?-->\\s*)?<h3\\b[^>]*>[^<]*</h3>\\s*<p class="source-note land-official" data-land-link="${key}">Offizielle Seite des Landes: <a href="([^"]+)" target="_blank" rel="noopener">([^<]+)</a></p>`));
+        assert.ok(m, `einheitlicher Hinweis „Offizielle Seite des Landes“ direkt nach der h3 von ${key}`);
+        m.splice(1, 1); // optionaler Kommentar
         assert.equal(m[1], OFFICIAL[key], `URL ${key}`);
         assert.match(m[1], LAND_HOST, `amtliche Landesseite ${key}`);
     }

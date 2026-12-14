@@ -3,8 +3,10 @@
    Progressive Enhancement: Ohne JavaScript bleibt die Leiste [hidden] und alle
    Inhalte sind sichtbar. Mit JavaScript blendet die Auswahl alle Elemente mit
    data-land eines anderen Landes per hidden-Attribut aus.
-   Deep Links: #land-<key> (z. B. #land-tyrol) wählt das Land; andere Anker
-   zeigen alles und scrollen wie gewohnt.
+   Deep Links: #land-<key> (z. B. #land-tyrol) wählt das Land. Andere Anker
+   behalten die Auswahl, solange das Ziel sichtbar ist; liegt es in einem
+   ausgeblendeten Bereich, wird die Auswahl aufgehoben.
+   Die Auswahl wird nicht gespeichert: ohne Hash zeigt die Seite alle Länder.
    =========================== */
 (function () {
     'use strict';
@@ -20,7 +22,6 @@
         tyrol: 'Tirol',
         vorarlberg: 'Vorarlberg'
     };
-    var STORAGE_KEY = 'wasbleibt.landNav';
 
     var nav = document.getElementById('landNav');
     var select = document.getElementById('landNavSelect');
@@ -52,22 +53,6 @@
         }
     }
 
-    function save(key) {
-        try {
-            if (key) window.localStorage.setItem(STORAGE_KEY, key);
-            else window.localStorage.removeItem(STORAGE_KEY);
-        } catch (e) { /* Speicher nicht verfügbar: ignorieren */ }
-    }
-
-    function load() {
-        try {
-            var key = window.localStorage.getItem(STORAGE_KEY);
-            return isKey(key) ? key : '';
-        } catch (e) {
-            return '';
-        }
-    }
-
     /** Zeigt nur das Land `key` (leer = alle). */
     function show(key) {
         var i;
@@ -93,7 +78,6 @@
     select.addEventListener('change', function () {
         var key = isKey(select.value) ? select.value : '';
         show(key);
-        save(key);
         if (window.history && window.history.replaceState) {
             window.history.replaceState(window.history.state, '', key ? '#land-' + key : urlWithoutHash());
         }
@@ -107,9 +91,13 @@
             scrollToEl(wohnbeihilfeBlock(key));
             return;
         }
-        // anderer Anker: alles zeigen, damit das Ziel sichtbar ist, und es danach erneut ansteuern
-        var wasFiltered = !!select.value;
-        show('');
+        // ungültiger Land-Hash (z. B. #land-foo): wie bisher alles zeigen
+        if (/^#land-/.test(window.location.hash)) {
+            show('');
+            return;
+        }
+        // anderer Anker: Auswahl nur aufheben, wenn das Ziel ausgeblendet ist,
+        // und es danach erneut ansteuern. Sichtbare Ziele scrollt der Browser selbst.
         var id = '';
         try {
             id = decodeURIComponent(window.location.hash.slice(1));
@@ -117,7 +105,9 @@
             id = window.location.hash.slice(1);
         }
         var target = id && document.getElementById(id);
-        if (target && wasFiltered) target.scrollIntoView(true);
+        if (!target || !select.value || !target.closest('[hidden]')) return;
+        show('');
+        target.scrollIntoView(true);
     });
 
     // Start
@@ -129,8 +119,5 @@
         window.addEventListener('load', function () {
             if (select.value === initial) scrollToEl(wohnbeihilfeBlock(initial));
         });
-    } else if (!window.location.hash) {
-        var stored = load();
-        if (stored) show(stored);
     }
 }());
