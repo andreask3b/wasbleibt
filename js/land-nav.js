@@ -5,7 +5,9 @@
    data-land eines anderen Landes per hidden-Attribut aus.
    Deep Links: #land-<key> (z. B. #land-tyrol) wählt das Land. Andere Anker
    behalten die Auswahl, solange das Ziel sichtbar ist; liegt es in einem
-   ausgeblendeten Bereich, wird die Auswahl aufgehoben.
+   ausgeblendeten Bereich, wird die Auswahl aufgehoben. Liegt ein Ziel in
+   geschlossenen <details class="land-details">, werden diese geöffnet.
+   Zurück zu einer URL ohne Hash zeigt wieder alle Länder.
    Die Auswahl wird nicht gespeichert: ohne Hash zeigt die Seite alle Länder.
    =========================== */
 (function () {
@@ -75,6 +77,30 @@
         return window.location.pathname + window.location.search;
     }
 
+    /** Element zum Hash (#id), sonst null; ungültige Prozent-Kodierung wird roh genommen. */
+    function hashTarget(hash) {
+        var id = (hash || '').slice(1);
+        if (!id) return null;
+        try {
+            id = decodeURIComponent(id);
+        } catch (e) { /* roh verwenden */ }
+        return document.getElementById(id);
+    }
+
+    /** Öffnet die geschlossenen <details class="land-details"> um `el` (Deep Link in die Details). */
+    function openDetailsAround(el) {
+        var d = el && el.closest ? el.closest('details.land-details') : null;
+        var opened = false;
+        while (d) {
+            if (!d.hasAttribute('open')) {
+                d.setAttribute('open', '');
+                opened = true;
+            }
+            d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details.land-details') : null;
+        }
+        return opened;
+    }
+
     select.addEventListener('change', function () {
         var key = isKey(select.value) ? select.value : '';
         show(key);
@@ -85,29 +111,32 @@
     });
 
     window.addEventListener('hashchange', function () {
-        var key = landFromHash(window.location.hash);
+        var hash = window.location.hash;
+        // Zurück zu einer URL ohne Hash (bzw. nur „#“): wieder alle Länder, ohne zu scrollen
+        if (hash === '' || hash === '#') {
+            show('');
+            return;
+        }
+        var key = landFromHash(hash);
         if (key) {
             show(key);
             scrollToEl(wohnbeihilfeBlock(key));
             return;
         }
         // ungültiger Land-Hash (z. B. #land-foo): wie bisher alles zeigen
-        if (/^#land-/.test(window.location.hash)) {
+        if (/^#land-/.test(hash)) {
             show('');
             return;
         }
-        // anderer Anker: Auswahl nur aufheben, wenn das Ziel ausgeblendet ist,
-        // und es danach erneut ansteuern. Sichtbare Ziele scrollt der Browser selbst.
-        var id = '';
-        try {
-            id = decodeURIComponent(window.location.hash.slice(1));
-        } catch (e) {
-            id = window.location.hash.slice(1);
-        }
-        var target = id && document.getElementById(id);
-        if (!target || !select.value || !target.closest('[hidden]')) return;
-        show('');
-        target.scrollIntoView(true);
+        // anderer Anker: liegt das Ziel in geschlossenen Details, diese öffnen.
+        // Auswahl nur aufheben, wenn das Ziel ausgeblendet ist. In beiden Fällen
+        // das Ziel danach erneut ansteuern; sonst scrollt der Browser selbst.
+        var target = hashTarget(hash);
+        if (!target) return;
+        var opened = openDetailsAround(target);
+        var hiddenTarget = !!select.value && !!target.closest('[hidden]');
+        if (hiddenTarget) show('');
+        if (opened || hiddenTarget) target.scrollIntoView(true);
     });
 
     // Start
@@ -119,5 +148,13 @@
         window.addEventListener('load', function () {
             if (select.value === initial) scrollToEl(wohnbeihilfeBlock(initial));
         });
+    } else {
+        // Deep Link in geschlossene Details (z. B. #beispiel-wohnbeihilfe-wien): öffnen und nach dem Laden hinscrollen
+        var initialTarget = hashTarget(window.location.hash);
+        if (openDetailsAround(initialTarget)) {
+            window.addEventListener('load', function () {
+                initialTarget.scrollIntoView(true);
+            });
+        }
     }
 }());
