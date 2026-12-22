@@ -894,3 +894,18 @@ input[type="number"] {
     gap: var(--spacing-xs);
     cursor: pointer;
 }
+
+/* Touch: größere Trefferflächen (mind. 44 px) */
+@media (pointer: coarse), (max-width: 700px) {
+    .children-stepper .child-btn {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+
+    .period-option,
+    .income-mode-toggle .period-option span,
+    .period-toggle .period-option span {
+        min-height: 44px;
+    }
+}

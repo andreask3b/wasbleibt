@@ -647,8 +647,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
     padding: var(--spacing-sm);
     background: rgba(255, 255, 255, 0.18);
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -766,11 +766,9 @@
     }
 
     .hero-formula {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-formula strong {
-        display: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
     }
 }
 
