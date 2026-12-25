@@ -105,7 +105,17 @@
     border-radius: var(--radius-sm);
 }
 
-.hero-formula span:last-child {
+/* Operator + folgender Term: auf Desktop/Tablet unsichtbar (display: contents) */
+.hero-formula .hero-formula-part {
+    display: contents;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+.hero-formula > span:last-child,
+.hero-formula-part:last-child > span {
     color: var(--c-was-bleibt);
 }
 
@@ -769,6 +779,14 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+    }
+
+    /* Operator bleibt beim folgenden Term, nie allein am Zeilenende */
+    .hero-formula .hero-formula-part {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        white-space: nowrap;
     }
 }
 

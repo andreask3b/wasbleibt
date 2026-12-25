@@ -236,3 +236,9 @@ a:focus-visible {
         padding: 0.75rem 0.25rem;
     }
 }
+
+/* Footer: Trennzeichen bleibt beim vorherigen Link, nie allein am Zeilenanfang */
+.footer-links .footer-item {
+    display: inline;
+    white-space: nowrap;
+}
